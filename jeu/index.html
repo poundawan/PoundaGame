@@ -96,6 +96,7 @@ select,input{background:var(--panel2);border:1px solid var(--line);border-radius
 <div class="legend" id="legend"></div>
 </section>
 <aside class="side">
+<div class="card" id="brume" hidden></div>
 <div class="card" id="active"></div>
 <div class="card"><h3>Le groupe</h3><div class="roster" id="roster"></div></div>
 <div class="card" id="foes"></div>
@@ -165,6 +166,16 @@ const CRE={chenille:{n:'Chenille de lueur',att:9,def:0,pv:3,dmg:4,mv:3,xp:1,c:'#
  cracheur:{n:'Cracheur de spores',att:11,def:2,pv:5,dmg:4,mv:0,xp:3,rng:3,c:'#5f9a8c'},vesse:{n:'Vesse-de-loup',att:0,def:0,pv:4,dmg:6,mv:0,xp:2,c:'#e09a5a'},
  blaireau:{n:'Blaireau des souches',att:13,def:3,pv:13,dmg:8,mv:4,xp:6,c:'#6b5a46'},lumivore:{n:'Lumivore',att:12,def:3,pv:23,dmg:6,mv:0,xp:15,boss:1,c:'#2c5a46'},
  leurre:{n:'Leurre',att:0,def:5,pv:6,dmg:0,mv:0,xp:3,fixed:1,c:'#ffd35c'}};
+// Rangs des créatures et coût d'invocation pour la Brume
+const RANG={normale:{n:'normale',c:1},elite:{n:'élite',c:3},boss:{n:'boss',c:5}};
+const RANG_OF={chenille:'normale',vesse:'normale',cracheur:'normale',phalene:'elite',blaireau:'elite',lumivore:'boss',leurre:'boss'};
+const INVOC=['chenille','vesse','cracheur','phalene','blaireau']; // le boss ne s'invoque pas dans cette mission
+// Créatures conseillées en plus du socle fixe (= les rencontres équilibrées par les simulations)
+const CONS={ruines:['chenille','chenille','chenille'],saulaie:['phalene'],champi:['cracheur','blaireau'],boss:[],boss2:['cracheur','cracheur']};
+const EVENTS={fougeres:{n:'Les fougères s’agitent',t:'3 Chenilles de lueur surgissent : un combat commence',tiles:['t2']},
+ epaisse:{n:'Brume épaisse',t:'le prochain départ coûte 1 charge de plus'},
+ racines:{n:'Racines',t:'bloque une sortie jusqu’au prochain repos'},
+ lueur:{n:'Lueur trompeuse',t:'un héros teste son Instinct ; raté, il perd 2 Éclats'}};
 // PV des créatures selon le nombre de héros (2, 3, 4, 5) : table du bestiaire, issue des simulations
 const PVT={chenille:[3,3,5,7],phalene:[4,5,9,11],cracheur:[4,5,9,11],vesse:[3,4,7,9],blaireau:[11,14,22,29],lumivore:[20,31,55,78]};
 const DECK0=['seve','seve','seve','seve','seve','cristal','cristal','cristal','cristal','eclat','eclat','eclat','eclat','bulle','bulle','talisman','bottes','pierre','bourse','curio','curio','curio','curio'];
@@ -216,10 +227,11 @@ function bfsField(tx,ty,u){ // distance à pied depuis la cible (ignore les unit
 function roll(score,label){const r=d(20);const ok=r===1||(r!==20&&r<=score);log(`${label} : d20 = ${r} ${ok?'≤':'>'} ${score} → ${ok?'réussi':'raté'}`,'r');return ok;}
 
 /* ================= Mise en place ================= */
-function newGame(cfg){
+function newGame(cfg,bmode){
  const n=cfg.length;
  G={tile:'t1',from:null,mode:'explore',round:0,charge:(TUNE.start??32),log:[],units:[],order:[],turn:0,acts:0,sel:null,pending:null,deck:shuffle(DECK0.slice()),searched:{},flowers:0,
-  armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,rapport:{eau:false,borne:false,lumiere:false,predateur:false},stats:{tiles:[],fights:[],kills:{},items:[],secrets:0}};
+  armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,rapport:{eau:false,borne:false,lumiere:false,predateur:false},stats:{tiles:[],fights:[],kills:{},items:[],secrets:0},
+  brume:{mode:bmode==='joueur'?'joueur':'auto',pts:0,gained:0,spent:0,ev:(TUNE.bEv??3),evT:{}},bphase:null,roots:null,thick:false,canDive:false};
  cfg.forEach((h,i)=>{const C=CLASSES[h.cls];const duo=n===2;
   const u={id:'h'+i,side:'h',name:h.name||('Héros '+(i+1)),race:h.race,cls:h.cls,fam:h.fam,pv0:C.pv+(duo?3:0),def:C.def,mai:C.mai,e0:C.ecl,inst:C.inst,
    mv:h.race==='oiseau'?4:3,dmgb:duo?1:0,bag:['soin','souffle'],eq:[],x:0,y:0,down:false,free:true,atout:0,famRound:-1,famRest:-1,
@@ -254,16 +266,15 @@ function enterTile(id,side){
    if(hs.some((h)=>roll(h.inst-3,'Instinct de '+h.name))){log(`Secret découvert : ${T.secret.nom} (niveau ${T.secret.niveau} ${T.secret.danger}). Noté dans le Carnet.`,'good');G.carnet.push(T.secret);G.stats.secrets++;}
    else log('Rien de plus… pour cette fois.','');}}
  let foes=[];
- if(T.event==='chenilles'&&Math.random()<0.5){log('Les fougères s’agitent : trois Chenilles de lueur !','bad');foes=far(3).map(([x,y])=>spawn('chenille',x,y));}
- if(T.fight==='ruines'){const S=[];T.g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='S')S.push([x,y]);}));
-  const pos=S.concat(far(6));const used=new Set();const pick=()=>{for(const p of pos){const k=key(p[0],p[1]);if(!used.has(k)&&!unitAt(p[0],p[1])){used.add(k);return p;}}return far(1)[0];};
-  for(let i=0;i<5;i++){const p=pick();spawn('chenille',p[0],p[1]);}const p=pick();spawn('phalene',p[0],p[1]);}
- if(T.fight==='saulaie'){const S=[];T.g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='S')S.push([x,y]);}));spawn('phalene',S[0][0],S[0][1]);
-  for(let i=1;i<(TUNE.sauleP??2);i++){const p=far(1)[0];if(p)spawn('phalene',p[0],p[1]);}for(let i=0;i<(TUNE.sauleC??0);i++){const p=far(1)[0];if(p)spawn('chenille',p[0],p[1]);}}
- if(T.fight==='champi'){let nk=0,nv=0;T.g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='K'&&nk++<(TUNE.champK??2))spawn('cracheur',x,y);if(c==='V'&&nv++<(TUNE.champV??1))spawn('vesse',x,y);}));
-  if(Math.random()<(TUNE.blairP??1)){const p=far(1)[0];spawn('blaireau',p[0],p[1]);log('Le sol se soulève : le Blaireau des souches surgit !','bad');}}
+ if(T.event==='chenilles'&&!BJ()&&G.brume.ev>0&&Math.random()<(TUNE.chenP??0.5)){G.brume.ev--;G.brume.evT[id]=true;log('Les fougères s’agitent : trois Chenilles de lueur !','bad');far(3).forEach(([x,y])=>spawn('chenille',x,y));}
+ // socle fixe de chaque rencontre ; la Brume ajoute le reste avec ses points d'invocation
+ const marks=(ch)=>{const S=[];T.g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c===ch)S.push([x,y]);}));return S;};
+ const put=(kind,pref)=>{const p=(pref||[]).find(([x,y])=>!unitAt(x,y))||far(1)[0];if(p)spawn(kind,p[0],p[1]);};
+ if(T.fight==='ruines'){put('chenille',marks('S'));put('chenille',marks('S'));put('phalene',marks('S'));}
+ if(T.fight==='saulaie')put('phalene',marks('S'));
+ if(T.fight==='champi'){put('cracheur',marks('K'));put('vesse',marks('V'));}
  if(T.fight==='boss'){let zx=9,zy=9,gx=0,gy=0;T.g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='Z'&&zx===9){zx=x;zy=y;}if(c==='G'){gx=x;gy=y;}}));
-  spawn('lumivore',zx,zy);spawn('leurre',gx,gy);G.phase2=false;G.diving=false;G.dark=0;}
+  spawn('lumivore',zx,zy);spawn('leurre',gx,gy);G.phase2=false;G.diving=false;G.dark=0;G.canDive=false;}
  if(alive('c').length)startCombat();else{G.mode='explore';heroes().forEach((h)=>{h.free=true;});}}
 
 /* ================= Combat ================= */
@@ -272,12 +283,14 @@ function startCombat(){
  const hs=alive('h');hs.forEach((h)=>{h.atout=0;h.famRest=-1;h.famRound=-1;h.ini=d(6);h.riposte=false;h.light=0;h.dodge=false;h.immune=false;h.hitb=0;h.dmgx=false;});
  hs.sort((a,b)=>a.ini-b.ini||b.inst-a.inst||b.mai-a.mai||b.pv-a.pv);
  G.order=hs.map((h)=>h.id);G.stats.fights.push({tile:G.tile,foes:alive('c').map((c)=>c.name),rounds:0,down:0});log('Combat ! Initiative au d6 : '+hs.map((h)=>`${h.name} ${h.ini}`).join(', ')+'.','bad');
- G.turn=-1;nextHero();}
+ G.brume.pts+=bGain();G.brume.gained+=bGain();G.turn=-1;
+ if(BJ()){G.bphase={step:'setup'};log('La Brume prépare ses créatures…','bad');return;}
+ autoInvoke(CONS[tile().fight]||[]);nextHero();}
 function curHero(){return G.mode==='combat'?byId(G.order[G.turn]):byId(G.sel);}
 function nextHero(){
  G.pending=null;
  while(true){if(!alive('h').length){checkEnd();return;}G.turn++;
-  if(G.turn>=G.order.length){voilePhase();if(G.over||G.mode!=='combat')return;G.round++;G.turn=0;}
+  if(G.turn>=G.order.length){if(BJ()){startBrumePhase();return;}voilePhase();if(G.over||G.mode!=='combat')return;G.round++;G.turn=0;}
   const h=byId(G.order[G.turn]);if(h&&!h.down){startHeroTurn(h);return;}}}
 function startHeroTurn(h){
  G.sel=h.id;G.acts=2;h.e=Math.min(h.e0,h.e+1);if(!TUNE.riposteLong)h.riposte=false;h.dodge=false;h.moved=false;
@@ -294,8 +307,7 @@ function hurt(t,n,src){
   t.pv-=n;if(G.stats){G.stats.dmgTaken=(G.stats.dmgTaken||0)+n;const r=Math.max(0,t.pv)/t.pv0;G.stats.minR=Math.min(G.stats.minR??1,r);if(r<=0.25)G.stats.close=(G.stats.close||0)+1;}log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'bad');if(t.pv<=0){t.pv=0;t.down=true;log(`${t.name} est à terre !`,'bad');}return;}
  t.pv-=n;log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'good');
  if(t.pv<=0)kill(t,src);
- else if(t.kind==='lumivore'&&!G.phase2&&t.pv<=t.pv0/2){G.phase2=true;G.diving=true;log('Le Lumivore plonge dans le mycélium ! La clairière s’assombrit, des champignons poussent.','bad');
-  G.dark=2;tile().g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='*'&&!unitAt(x,y))spawn('cracheur',x,y);}));}}
+ else if(t.kind==='lumivore'&&!G.phase2&&t.pv<=t.pv0/2){if(BJ()){if(!G.canDive){G.canDive=true;log('Le Lumivore, blessé, pourrait plonger dans le mycélium…','bad');}}else dive(t);}}
 function kill(t,src){t.pv=0;log(`${t.name} est vaincu.`,'good');
  if(src&&src.side==='h'){G.xp[src.id]+=CRE[t.kind].xp;G.stats.kills[src.id]=(G.stats.kills[src.id]||0)+1;}
  if(t.kind==='vesse'){log('La Vesse-de-loup explose !','bad');const dmg=d(6);G.units.filter((u)=>u!==t&&u.pv>0&&!u.down&&dist(u,t)===1).forEach((u)=>hurt(u,dmg,null));}
@@ -312,7 +324,7 @@ function checkEnd(){
   if(G.tile==='t7'){const F=G.stats.fights[G.stats.fights.length-1];if(F){F.rounds=G.round;F.down=heroes().filter((h)=>h.down).length;}G.over='victoire';log('Le Lumivore est vaincu ! La lumière de la Lisière est sauvée.','good');return true;}
   endCombat();return true;}
  return false;}
-function endCombat(){const F=G.stats.fights[G.stats.fights.length-1];if(F){F.rounds=G.round;F.down=heroes().filter((h)=>h.down).length;}G.mode='explore';G.pending=null;G.dark=0;
+function endCombat(){G.bphase=null;const F=G.stats.fights[G.stats.fights.length-1];if(F){F.rounds=G.round;F.down=heroes().filter((h)=>h.down).length;}G.mode='explore';G.pending=null;G.dark=0;
  alive('h').forEach((h)=>{h.free=true;h.malus=0;h.light=0;});
  log('Le combat est fini. Pour soigner ses blessures, le groupe devra se reposer (et dépenser de la lumière).','good');
  if(G.tile==='t6'&&!G.chest){G.chest=true;gainItem(drawEquip(),alive('h')[0],'Sous un champignon, un coffre contient');}
@@ -385,6 +397,9 @@ function voilePhase(){
   const reachA=c.kind==='cracheur'?3:1;if(dist(c,tgt)>reachA)continue;
   creatureAttack(c,tgt);}
  if(G.over)return;
+ voileUpkeep();}
+function voileUpkeep(){
+ const boss=alive('c').find((c)=>c.kind==='lumivore');const leurre=alive('c').find((c)=>c.kind==='leurre');
  // entretien de la lumière
  let loss=1+(tile().brume?1:0);if(leurre&&leurre.pv>0&&boss&&boss.pv>0){loss++;log('Le leurre dévore la lumière : −1 charge.','bad');}
  if(G.dark>0){loss++;G.dark--;log('La clairière est plongée dans le noir : −1 charge.','bad');}
@@ -400,19 +415,114 @@ function creatureAttack(c,t){
  if(roll(s,`${c.name} attaque ${t.name}`)){hurt(t,d(c.dmg),c);
   if(c.kind==='phalene'){G.charge--;log('La Phalène aspire la lumière : −1 charge.','bad');}
   if(c.kind==='cracheur'){t.malusNext=2;log(`Les spores troublent ${t.name} : −2 en Maîtrise à son prochain tour.`,'');}}}
-function bossTurn(b,leurre){
- if(G.diving){G.diving=false;log('Le Lumivore reste sous le mycélium…','');return;}
- const hs=alive('h');if(!hs.length)return;
- if(leurre&&leurre.pv>0){const farH=hs.slice().sort((a,c)=>dist(c,b)-dist(a,b))[0];
-  if(!roll(farH.inst,`${farH.name} résiste à l’attraction du leurre (Instinct)`)){const F=bfsField(b.x,b.y,farH);
-   for(let i=0;i<2;i++){const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[farH.x+dx,farH.y+dy]).filter(([x,y])=>!unitAt(x,y)&&stepCost(farH,cell(x,y))<99).sort((p,q)=>(F.get(key(p[0],p[1]))??99)-(F.get(key(q[0],q[1]))??99));
-    if(opts[0]){farH.x=opts[0][0];farH.y=opts[0][1];}}log(`${farH.name} avance, fasciné, vers la lumière.`,'bad');}}
- const inr=hs.filter((h)=>dist(h,b)<=4);if(!inr.length){log('Le Lumivore guette, immobile.','');return;}
- const t=inr.sort((a,c)=>a.pv-c.pv)[0];
+function lureHero(b,farH){
+ if(!roll(farH.inst,`${farH.name} résiste à l’attraction du leurre (Instinct)`)){const F=bfsField(b.x,b.y,farH);
+  for(let i=0;i<2;i++){const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[farH.x+dx,farH.y+dy]).filter(([x,y])=>!unitAt(x,y)&&stepCost(farH,cell(x,y))<99).sort((p,q)=>(F.get(key(p[0],p[1]))??99)-(F.get(key(q[0],q[1]))??99));
+   if(opts[0]){farH.x=opts[0][0];farH.y=opts[0][1];}}log(`${farH.name} avance, fasciné, vers la lumière.`,'bad');}}
+function langue(b,t){
  if(roll(b.att-t.def-(Object.values(G.armor).includes(t.id)?(TUNE.armor??2):0)-(t.dodge?2:0)-(b.blind?3:0),`Langue du Lumivore sur ${t.name}`)){hurt(t,d(6),b);
   if(!t.down&&dist(t,b)>1){const spot=freeCells((x,y)=>dist({x,y},b)===1&&stepCost(t,cell(x,y))<99).sort((p,q)=>(Math.abs(p[0]-t.x)+Math.abs(p[1]-t.y))-(Math.abs(q[0]-t.x)+Math.abs(q[1]-t.y)))[0];
    if(spot){t.x=spot[0];t.y=spot[1];log(`${t.name} est tiré contre le Lumivore !`,'bad');}}}}
+function dive(b){G.phase2=true;G.diving=true;G.canDive=false;G.dark=2;log('Le Lumivore plonge dans le mycélium ! La clairière s’assombrit, des champignons poussent.','bad');
+ if(!BJ()){const n=CONS.boss2.length;let k=0;tile().g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='*'&&!unitAt(x,y)&&k<n&&G.brume.pts>=cost('cracheur')){k++;invoke('cracheur',x,y);}}));}}
+function bossTurn(b,leurre){
+ if(G.diving){G.diving=false;log('Le Lumivore reste sous le mycélium…','');return;}
+ const hs=alive('h');if(!hs.length)return;
+ if(leurre&&leurre.pv>0){const farH=hs.slice().sort((a,c)=>dist(c,b)-dist(a,b))[0];lureHero(b,farH);}
+ const inr=hs.filter((h)=>dist(h,b)<=4);if(!inr.length){log('Le Lumivore guette, immobile.','');return;}
+ langue(b,inr.sort((a,c)=>a.pv-c.pv)[0]);}
 
+/* ================= La Brume : invocations, joueur Brume, événements ================= */
+const BJ=()=>!!(G&&G.brume&&G.brume.mode==='joueur'&&!SIM.auto);
+const cost=(k)=>RANG[RANG_OF[k]].c;
+const bGain=()=>TUNE.bGain??5;
+function invokeCells(){const hs=alive('h');return freeCells((x,y,ch)=>(G.phase2&&ch==='*')||hs.every((h)=>dist({x,y},h)>=3));}
+function invoke(kind,x,y){G.brume.pts-=cost(kind);G.brume.spent+=cost(kind);const u=spawn(kind,x,y);
+ const F=G.stats.fights[G.stats.fights.length-1];if(F&&G.mode==='combat')F.foes.push(u.name);
+ log(`La brume s’épaissit : ${u.name} surgit !`,'bad');return u;}
+function placeCell(kind){const ok=invokeCells();const mk=kind==='cracheur'?'K':kind==='vesse'?'V':'S';
+ const okK=new Set(ok.map(([x,y])=>key(x,y)));const marked=[];tile().g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c===mk&&okK.has(key(x,y)))marked.push([x,y]);}));
+ if(marked.length)return marked[0];const hs=alive('h');const far4=shuffle(ok.filter(([x,y])=>hs.every((h)=>dist({x,y},h)>=4)));return far4[0]||shuffle(ok)[0]||null;}
+function autoInvoke(list){list.forEach((k)=>{if(G.brume.pts<cost(k))return;const p=placeCell(k);if(p)invoke(k,p[0],p[1]);});}
+function brumeXP(){const b=G.brume;const down=heroes().filter((h)=>h.down).length;return {base:10,pts:b.pts,down,total:10+b.pts+5*down};}
+// Phase de la Brume jouée par un joueur : renforts, puis chaque créature agit sur ses ordres
+function startBrumePhase(){G.pending=null;log('— Phase de la Brume —','bad');G.bphase={step:'renfort'};render();}
+function brumeAct(){G.pending=null;G.bphase={step:'act',q:alive('c').filter((c)=>c.kind!=='vesse'&&c.kind!=='leurre').map((c)=>c.id),i:-1,cur:null,did:{}};nextCreature();}
+function endCreature(c){if(!c||c.kind==='lumivore')return;c.slow=0;if(c.stuck)c.stuck--;}
+function nextCreature(){G.pending=null;const B=G.bphase;if(!B)return;
+ while(true){if(G.over)return render();B.i++;if(B.i>=B.q.length){finishBrumePhase();return;}
+  const c=byId(B.q[B.i]);if(!c||c.pv<=0)continue;B.cur=c.id;B.did={};
+  if(c.kind==='lumivore'){if(G.diving){G.diving=false;log('Le Lumivore resurgit du mycélium !','bad');}render();return;}
+  if(c.sleep){c.sleep=0;log(`${c.name} dort.`,'');continue;}
+  if(c.lured){const owner=byId(c.lured);c.lured=null;if(owner&&!owner.down){if(roll(c.att-2,`${c.name} attaque le Lynx de ${owner.name}`)){owner.famRest=G.round+1;log('Le Lynx est touché : il se repose un round.','bad');}continue;}}
+  render();return;}}
+function finishBrumePhase(){G.bphase=null;G.pending=null;voileUpkeep();if(G.over||G.mode!=='combat'){render();return;}G.round++;G.turn=-1;nextHero();render();}
+function curCreature(){return G.bphase&&G.bphase.cur?byId(G.bphase.cur):null;}
+function cMoveTo(c,x,y){c.x=x;c.y=y;const tr=G.traps.findIndex((t)=>t.x===c.x&&t.y===c.y);
+ if(tr>=0){G.traps.splice(tr,1);log(`${c.name} déclenche un Piège runique !`,'good');hurt(c,d(8),null);if(c.pv>0)c.stuck=2;}}
+function cAtkTargets(c){const R=c.kind==='cracheur'?3:1;return alive('h').filter((h)=>dist(c,h)<=R);}
+function burrowSpot(t){return [[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[t.x+dx,t.y+dy]).find(([x,y])=>{const ch=cell(x,y);return !solid(ch)&&!'OZ#'.includes(ch)&&!unitAt(x,y);});}
+function eventOk(k){const b=G.brume;if(!BJ()||G.mode!=='explore'||G.over||b.ev<=0||b.evT[G.tile])return false;const E=EVENTS[k];if(E.tiles&&!E.tiles.includes(G.tile))return false;
+ if(k==='epaisse'&&G.thick)return false;if(k==='racines')return exitsOf().length>0;return true;}
+function exitsOf(){const T=tile();return Object.keys(T.exits).filter((dd)=>!(T.hidden&&!G.altar));}
+function useEvent(k){G.brume.ev--;G.brume.evT[G.tile]=true;log(`La Brume : ${EVENTS[k].n} !`,'bad');}
+function brumeEvent(k,arg){
+ if(k==='fougeres'){useEvent(k);log('Les fougères s’agitent : trois Chenilles de lueur !','bad');far(3).forEach(([x,y])=>spawn('chenille',x,y));if(alive('c').length)startCombat();render();return;}
+ if(k==='epaisse'){useEvent(k);G.thick=true;log('Une brume épaisse se lève : le prochain départ coûtera 1 charge de plus.','bad');render();return;}
+ if(k==='racines'){useEvent(k);G.roots={t:G.tile,d:arg};log(`Des racines jaillissent et ferment le chemin du ${DIRN[arg]}, jusqu’au prochain repos.`,'bad');render();return;}
+ if(k==='lueur'){setPending({type:'lueur',targets:alive('h')});return;}}
+function brumeClick(P,x,y){
+ const c=curCreature();
+ if(P.type==='move'){if(!P.cells.has(key(x,y))||!c)return;G.pending=null;cMoveTo(c,x,y);G.bphase.did.move=true;if(c.pv<=0){nextCreature();return;}render();return;}
+ const match=P.targets.find((t)=>Array.isArray(t)?(t[0]===x&&t[1]===y):cellsOf(t).some(([a,b])=>a===x&&b===y));if(!match)return;G.pending=null;
+ if(P.type==='invoke'){invoke(P.kind,match[0],match[1]);render();return;}
+ if(P.type==='lueur'){useEvent('lueur');log(`Une lueur danse au loin et appelle ${match.name}…`,'story');if(!roll(match.inst,`${match.name} résiste à la lueur (Instinct)`)){match.e=Math.max(0,match.e-2);log(`${match.name} s’épuise à la suivre : −2 Éclats.`,'bad');}render();return;}
+ if(!c)return;
+ if(P.type==='catk'){creatureAttack(c,match);if(G.over)return render();endCreature(c);nextCreature();return;}
+ if(P.type==='burrow'){const sp=burrowSpot(match);if(sp){c.x=sp[0];c.y=sp[1];log('Le Blaireau s’enterre et ressort à côté de '+match.name+' !','bad');}G.bphase.did.move=true;render();return;}
+ if(P.type==='lure'){lureHero(c,match);G.bphase.did.lure=true;render();return;}
+ if(P.type==='langue'){langue(c,match);if(G.over)return render();nextCreature();return;}}
+function drawBrume(){const el=$('brume');if(!BJ()){el.hidden=true;return;}el.hidden=false;const b=G.brume;const B=G.bphase;const X=brumeXP();
+ let s=`<h3>La Brume <span class="mini">écran du joueur Brume</span></h3><div class="stats"><span class="stat">🌫️ ${b.pts} point${b.pts>1?'s':''} d’invocation</span><span class="stat">⚡ ${b.ev} événement${b.ev>1?'s':''}</span><span class="stat">✨ XP prévue ${X.total}</span></div>`;
+ let a='';
+ if(G.mode==='explore'){
+  s+=`<p class="hint">Exploration : un événement au plus par tuile${b.evT[G.tile]?' (déjà utilisé ici)':''}. La Brume reçoit ${bGain()} points à chaque combat ; ceux qu’elle garde passent au suivant.</p>`;
+  Object.keys(EVENTS).forEach((k)=>{const E=EVENTS[k];if(E.tiles&&!E.tiles.includes(G.tile))return;
+   if(k==='racines'){exitsOf().forEach((dd)=>{a+=bbtn(`Racines : fermer le ${DIRN[dd]}`,E.t,'ev:racines:'+dd,!eventOk(k));});return;}
+   a+=bbtn(E.n,E.t,'ev:'+k,!eventOk(k));});}
+ else if(B&&(B.step==='setup'||B.step==='renfort')){
+  const cons=B.step==='setup'?(CONS[tile().fight]||[]):(G.phase2&&tile().fight==='boss'?CONS.boss2:[]);
+  s+=`<p class="hint">${B.step==='setup'?'Mise en place du combat':'Renforts'} : clique une créature puis une case encadrée (à 3 cases ou plus des héros).${cons.length?' <b>Conseillé</b> : + '+esc(consText(cons))+' ('+cons.reduce((t,k)=>t+cost(k),0)+' points).':''}</p>`;
+  const cells=invokeCells().length;
+  INVOC.forEach((k)=>{a+=bbtn(`${CRE[k].n} (${cost(k)} pt${cost(k)>1?'s':''})`,`rang ${RANG[RANG_OF[k]].n} · att ${CRE[k].att} · déf ${CRE[k].def} · d${CRE[k].dmg}`,'inv:'+k,b.pts<cost(k)||!cells,G.pending&&G.pending.kind===k?'on':'');});
+  a+=bbtn(B.step==='setup'?'Commencer le combat':'Faire agir les créatures','','go',false,'main');}
+ else if(B&&B.step==='act'){const c=curCreature();
+  if(c){s+=`<p class="hint">Au tour de <b>${esc(c.name)}</b> (${c.pv}/${c.pv0} PV${c.stuck?' · immobilisé':''}).</p>`;
+   if(c.kind==='lumivore'){const le=alive('c').find((u)=>u.kind==='leurre');
+    if(le)a+=bbtn('Leurre : attirer un héros','test d’Instinct ; raté, il avance de 2 cases vers le Lumivore','lure',!!B.did.lure);
+    a+=bbtn('Langue','portée 4, d6, tire la cible contre le Lumivore','langue',!alive('h').some((h)=>dist(h,c)<=4));
+    if(G.canDive&&!G.phase2)a+=bbtn('Plonger dans le mycélium','intouchable jusqu’à son prochain tour, la clairière s’assombrit','dive',false);}
+   else{const mp=Math.max(0,c.mv-(c.slow?1:0));
+    if(c.kind==='blaireau'&&G.round%2===0)a+=bbtn('S’enterrer','ressort à côté du héros choisi','burrow',!!B.did.move);
+    if(mp>0)a+=bbtn('Se déplacer',`${mp} cases`,'cmove',!!B.did.move||!!c.stuck);
+    a+=bbtn('Attaquer',`att ${c.att} · d${c.dmg}${c.kind==='cracheur'?' · portée 3':' · au contact'}`,'catk',!cAtkTargets(c).length);}
+   a+=bbtn('Créature suivante','','next',false,'main');}}
+ else if(G.mode==='combat')s+=`<p class="hint">Les Explorateurs jouent. La Brume agira en fin de round.</p>`;
+ el.innerHTML=s+`<div class="acts">${a}</div>`;}
+function consText(list){const m={};list.forEach((k)=>{m[k]=(m[k]||0)+1;});return Object.entries(m).map(([k,n])=>n+' × '+CRE[k].n).join(', ');}
+function bbtn(label,sub,act,dis,cls){return `<button type="button" class="btn ${cls||''}" data-b="${esc(act)}" ${dis?'disabled':''}>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</button>`;}
+$('brume').addEventListener('click',(ev)=>{const bt=ev.target.closest('button[data-b]');if(!bt||bt.disabled||!G||G.over)return;const a=bt.dataset.b;const B=G.bphase;const c=curCreature();
+ if(a.startsWith('inv:')){setPending({type:'invoke',kind:a.slice(4),targets:invokeCells()});return;}
+ if(a==='go'){G.pending=null;if(B.step==='setup'){G.bphase=null;nextHero();render();}else brumeAct();return;}
+ if(a.startsWith('ev:')){const[,k,arg]=a.split(':');brumeEvent(k,arg);return;}
+ if(!c)return;
+ if(a==='cmove'){setPending({type:'move',who:c.id,cells:reach(c,Math.max(0,c.mv-(c.slow?1:0)))});return;}
+ if(a==='catk'){setPending({type:'catk',targets:cAtkTargets(c)});return;}
+ if(a==='burrow'){setPending({type:'burrow',targets:alive('h').filter((h)=>burrowSpot(h))});return;}
+ if(a==='lure'){setPending({type:'lure',targets:alive('h')});return;}
+ if(a==='langue'){setPending({type:'langue',targets:alive('h').filter((h)=>dist(h,c)<=4)});return;}
+ if(a==='dive'){dive(c);nextCreature();return;}
+ if(a==='next'){endCreature(c);nextCreature();return;}});
 
 const NB=['','un','deux','trois','quatre','cinq'];
 function introParas(hs){
@@ -476,11 +586,12 @@ function useItem(h,it){const i=h.bag.indexOf(it);if(i<0)return;h.bag.splice(i,1)
  if(G.mode==='combat'){G.acts--;afterAction();}else{h.free=false;render();}}
 function advance(dir){
  const T=tile();const to=T.exits[dir];if(!to)return;
- const cost=1+((TILES[to].brume||T.brume)?1:0);G.charge-=cost;
+ if(G.roots&&G.roots.t===G.tile&&G.roots.d===dir)return;
+ const cost=1+((TILES[to].brume||T.brume)?1:0)+(G.thick?1:0);G.charge-=cost;if(G.thick){G.thick=false;log('La brume épaisse ralentit le groupe.','bad');}G.roots=null;
  alive('h').forEach((h)=>{h.free=true;});
  log(`Le groupe part vers le ${DIRN[dir]} (−${cost} charge${cost>1?'s':''}).`,'');
  if(checkEnd())return render();enterTile(to,OPP[dir]);if(!checkEnd())render();else render();}
-function rest(){G.charge--;const pv=TUNE.restPV??3;alive('h').forEach((h)=>{h.e=Math.min(h.e0,h.e+1);h.pv=Math.min(h.pv0,h.pv+pv);h.free=true;});log(`Le groupe se repose un tour : +1 Éclat et +${pv} PV chacun, −1 charge.`,'');checkEnd();render();}
+function rest(){G.charge--;if(G.roots){G.roots=null;log('Pendant le repos, les racines se retirent.','');}const pv=TUNE.restPV??3;alive('h').forEach((h)=>{h.e=Math.min(h.e0,h.e+1);h.pv=Math.min(h.pv0,h.pv+pv);h.free=true;});log(`Le groupe se repose un tour : +1 Éclat et +${pv} PV chacun, −1 charge.`,'');checkEnd();render();}
 
 /* ================= Interaction plateau ================= */
 function setPending(p){G.pending=p;render();}
@@ -497,6 +608,7 @@ function targetsFor(h,S,sid){
  return out;}
 function clickCell(x,y){
  if(G.over)return;const P=G.pending;
+ if(P&&(P.who||['invoke','catk','burrow','lure','langue','lueur'].includes(P.type))){brumeClick(P,x,y);return;}
  if(!P){const u=unitAt(x,y);if(u&&u.side==='h'&&G.mode==='explore'){G.sel=u.id;render();}return;}
  const h=curHero();
  if(P.type==='move'){const k=key(x,y);if(!P.cells.has(k))return;h.x=x;h.y=y;G.pending=null;if(G.mode==='combat'){G.acts--;h.moved=true;afterAction();}else render();return;}
@@ -510,7 +622,7 @@ function render(){
  $('lfill').style.width=Math.max(0,Math.min(100,G.charge/(TUNE.start??32)*100))+'%';$('lnum').textContent=Math.max(0,G.charge);
  $('mode').textContent=G.mode==='combat'?`Combat · round ${G.round}`:'Exploration';
  const T=tile();$('tilename').textContent=T.name;$('tilerole').textContent=T.role+(T.brume?' · −1 charge':'');
- drawBoard();drawActive();drawRoster();drawFoes();
+ drawBoard();drawBrume();drawActive();drawRoster();drawFoes();
  $('log').innerHTML=G.log.slice().reverse().map((l)=>`<p class="${l.cls}">${esc(l.t)}</p>`).join('');
  if(G.over&&!SIM.auto&&!SIM.replay)showEnd();
  window.claude?.hot?.snapshot?.(()=>Object.assign({},G,{pending:null}));}
@@ -526,7 +638,7 @@ function creatureSVG(u,px,py,S){
   [0,1,2,3,4].map((i)=>`<circle cx="${bx+22+i*17}" cy="${by+W/2-12+(i%2)*6}" r="5" fill="#cfe9d8"/>`).join('')+`<ellipse cx="${bx+W/2-20}" cy="${by+W/2}" rx="7" ry="5" fill="#ffe08a"/><ellipse cx="${bx+W/2+20}" cy="${by+W/2}" rx="7" ry="5" fill="#ffe08a"/><path d="M${bx+22} ${by+W/2+20} q${W/2-22} 16 ${W-44} 0" stroke="#10251c" stroke-width="4" fill="none"/>`;}
  return s;}
 function drawBoard(){$('board').innerHTML=boardSVG();
- $('tip').textContent=G.pending?(G.pending.type==='move'?'Clique une case dorée pour te déplacer (Échap pour annuler).':'Clique une cible encadrée (Échap pour annuler).'):'';}
+ $('tip').textContent=G.pending?(G.pending.type==='invoke'?'Clique une case encadrée pour faire surgir la créature (Échap pour annuler).':G.pending.type==='move'?'Clique une case dorée pour te déplacer (Échap pour annuler).':'Clique une cible encadrée (Échap pour annuler).'):'';}
 function boardSVG(){
  const S=60,P=10,W=8*S+2*P;const T=tile();const h=curHero();const P_=G.pending;let s=`<rect x="0" y="0" width="${W}" height="${W}" rx="12" fill="#22402e"/>`;
  T.g.forEach((row,y)=>[...row].forEach((ch,x)=>{const px=P+x*S,py=P+y*S;s+=`<rect x="${px}" y="${py}" width="${S}" height="${S}" fill="${COL[ch]||COL['.']}" stroke="rgba(0,0,0,.2)" data-x="${x}" data-y="${y}"/>`;
@@ -546,7 +658,8 @@ function boardSVG(){
  G.blocks.forEach((k)=>{const[x,y]=k.split(',').map(Number);s+=`<circle cx="${P+x*S+30}" cy="${P+y*S+30}" r="20" fill="#8d8a80" stroke="#fff" stroke-width="2" pointer-events="none"/>`;});
  G.traps.forEach((t)=>{s+=`<circle cx="${P+t.x*S+30}" cy="${P+t.y*S+30}" r="14" fill="none" stroke="#9ed38a" stroke-width="3" stroke-dasharray="4 3" pointer-events="none"/>`;});
  // surbrillance
- if(P_){if(P_.type==='move')P_.cells.forEach((v,k)=>{const[x,y]=k.split(',').map(Number);if(x===h.x&&y===h.y)return;s+=`<rect x="${P+x*S+3}" y="${P+y*S+3}" width="${S-6}" height="${S-6}" rx="8" fill="#f2c14b" opacity=".38" pointer-events="none"/>`;});
+ const bc=G.bphase&&G.bphase.cur?byId(G.bphase.cur):null;if(bc&&bc.pv>0){const wB=bc.big?2*S:S;s+=`<rect x="${P+bc.x*S+2}" y="${P+bc.y*S+2}" width="${wB-4}" height="${wB-4}" rx="10" fill="none" stroke="#e2675b" stroke-width="3" stroke-dasharray="6 4" pointer-events="none"/>`;}
+ if(P_){const me=P_.who?byId(P_.who):h;if(P_.type==='move')P_.cells.forEach((v,k)=>{const[x,y]=k.split(',').map(Number);if(me&&x===me.x&&y===me.y)return;s+=`<rect x="${P+x*S+3}" y="${P+y*S+3}" width="${S-6}" height="${S-6}" rx="8" fill="#f2c14b" opacity=".38" pointer-events="none"/>`;});
   else P_.targets.forEach((t)=>{const cs=Array.isArray(t)?[t]:cellsOf(t);cs.forEach(([x,y])=>{s+=`<rect x="${P+x*S+3}" y="${P+y*S+3}" width="${S-6}" height="${S-6}" rx="8" fill="none" stroke="#ffd97a" stroke-width="4" pointer-events="none"/>`;});});}
  // unités
  G.units.forEach((u)=>{if(u.pv<=0&&u.side==='c')return;const px=P+u.x*S,py=P+u.y*S;
@@ -560,6 +673,7 @@ function boardSVG(){
 function heroLine(h){return `${CLASSES[h.cls].n} · ${RACES[h.race].n} · ${FAMS[h.fam].n}`;}
 function btn(label,sub,act,dis,cls){return `<button type="button" class="btn ${cls||''}" data-act="${esc(act)}" ${dis?'disabled':''}>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</button>`;}
 function drawActive(){
+ if(G.bphase){$('active').innerHTML=`<h3>Tour de la Brume</h3><p class="hint">${G.bphase.step==='setup'?'La Brume place ses créatures avant le combat.':'La Brume fait agir ses créatures.'}</p>`;return;}
  const h=curHero();if(!h){$('active').innerHTML='';return;}
  if(SIM.auto||SIM.replay){$('active').innerHTML=`<h3>${esc(h.name)} <span class="mini">${esc(heroLine(h))}</span></h3><div class="stats"><span class="stat">❤️ ${h.pv}/${h.pv0}</span><span class="stat">🛡️ Déf ${h.def}</span><span class="stat">🎯 Maît ${h.mai}</span><span class="stat">💎 ${h.e}/${h.e0}</span><span class="stat">👣 ${h.mv}</span></div><p class="hint">${SIM.replay?'Replay : utilise la barre en haut pour avancer action par action.':'Simulation en cours : l’IA joue tous les héros.'}</p>`;return;}
  let s=`<h3>${esc(h.name)} <span class="mini">${esc(heroLine(h))}</span></h3>`;
@@ -590,7 +704,7 @@ function drawActive(){
  $('active').innerHTML=s+`<div class="acts">${a}</div>`+(G.mode==='explore'?groupActions():'');}
 function groupActions(){const T=tile();let a='';
  const ex=Object.keys(T.exits).filter((dd)=>!(T.hidden&&!G.altar));
- ex.forEach((dd)=>{const to=TILES[T.exits[dd]];const cost=1+((to.brume||T.brume)?1:0);a+=btn(`Partir vers le ${DIRN[dd]}`,`−${cost} charge${cost>1?'s':''}`,'go:'+dd,false,'main');});
+ ex.forEach((dd)=>{const to=TILES[T.exits[dd]];const cost=1+((to.brume||T.brume)?1:0)+(G.thick?1:0);const rb=G.roots&&G.roots.t===G.tile&&G.roots.d===dd;a+=btn(`Partir vers le ${DIRN[dd]}`,rb?'des racines bloquent le chemin : reposez-vous':`−${cost} charge${cost>1?'s':''}`,'go:'+dd,rb,'main');});
  if(T.hidden&&!G.altar)a+=`<p class="hint">La brume cache les sorties. Interagissez avec la borne (!).</p>`;
  a+=btn('Se reposer un tour','−1 charge · +1 Éclat et +3 PV chacun (seul moyen de récupérer en exploration)','rest');
  if(G.peek)a+=`<p class="hint">${esc(G.peek)}</p>`;
@@ -768,7 +882,7 @@ async function exportVideo(){
 /* Accès pour les tests automatisés : joue une partie complète sans affichage */
 window.PG_HEADLESS=function(cfg,route){const keep=G;SIM.forceRoute=route||null;SIM.silent=true;SIM.auto=true;SIM.noSnap=true;newGame(cfg);let n=0;while(aiStep()&&n<5000)n++;
  const r={over:G.over||'bloque',cause:G.over==='victoire'?'':(alive('h').length?'lanterne':'heros'),charge:Math.max(0,G.charge),route:G.visited.t6?'detour':'raccourci',last:G.tile,
-  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,rapport:G.rapport?Object.values(G.rapport).filter(Boolean).length:0,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n};
+  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,rapport:G.rapport?Object.values(G.rapport).filter(Boolean).length:0,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n,bPts:G.brume.pts,bSpent:G.brume.spent};
  SIM.silent=false;SIM.auto=false;SIM.noSnap=false;SIM.forceRoute=null;G=keep;return r;};
 function showSummary(){
  const win=G.over==='victoire';const hs=heroes();const st=G.stats;
@@ -777,6 +891,7 @@ function showSummary(){
  const heroRows=hs.map((h)=>`<tr><td>${esc(h.name)}</td><td>${esc(CLASSES[h.cls].n)}</td><td>${h.down?'à terre':'debout ('+h.pv+'/'+h.pv0+')'}</td><td>${st.kills[h.id]||0}</td><td>${G.xp[h.id]}</td></tr>`).join('');
  $('dialog').innerHTML=`<h2>${win?'Victoire de la simulation':G.over==='arret'?'Simulation arrêtée':'La simulation échoue'}</h2>
  <p class="hint">${SIM.frames.length} actions jouées · charges restantes : ${Math.max(0,G.charge)} · objets trouvés : ${st.items.length} · secrets découverts : ${st.secrets} · rapport : ${G.rapport?Object.values(G.rapport).filter(Boolean).length:0}/4</p>
+ <p class="hint">Brume (jouée par l’appli) : ${G.brume.gained} points reçus, ${G.brume.spent} dépensés, ${G.brume.pts} gardés · ${(TUNE.bEv??3)-G.brume.ev} événement(s).</p>
  <h3 style="margin-top:12px">Le parcours</h3><div style="overflow-x:auto"><table class="sumt"><thead><tr><th>Tuile</th><th>Lanterne</th><th>Combats</th><th>Créatures</th></tr></thead><tbody>${tileRows}</tbody></table></div>
  <h3 style="margin-top:12px">Les héros</h3><div style="overflow-x:auto"><table class="sumt"><thead><tr><th>Héros</th><th>Classe</th><th>Fin</th><th>Créatures vaincues</th><th>XP combats</th></tr></thead><tbody>${heroRows}</tbody></table></div>
  ${st.items.length?`<p class="hint">Objets : ${esc(st.items.join(', '))}</p>`:''}
@@ -789,14 +904,16 @@ function showSetup(){
  const def=[['Aube','humain','rempart','tatou'],['Brin','marque','tisseur','panda'],['Cyr','oiseau','elementaliste','gecko'],['Dune','loutre','pisteur','hibou'],['Éole','astreen','lamesort','chacal']];
  const opt=(arr,M,v)=>arr.map((k)=>`<option value="${k}" ${k===v?'selected':''}>${esc(M[k].n)}</option>`).join('');
  let rows='';for(let i=0;i<5;i++){const d0=def[i];rows+=`<div class="srow" id="row${i}"><input id="nm${i}" value="${d0[0]}" maxlength="14" aria-label="Nom du héros ${i+1}"><select id="ra${i}" aria-label="Race">${opt(races,RACES,d0[1])}</select><select id="cl${i}" aria-label="Classe">${opt(cls,CLASSES,d0[2])}</select><select id="fa${i}" aria-label="Familier">${opt(fams,FAMS,d0[3])}</select></div>`;}
- $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.2 : les règles figées de la bible, les dés lancés automatiquement. Tous les joueurs partagent cet écran.</p>
+ $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.3 : les règles figées de la bible, les dés lancés automatiquement.</p>
+ <label style="display:flex;gap:10px;align-items:center;margin-top:10px">La Brume <select id="bm" style="width:auto"><option value="auto">jouée par l’appli</option><option value="joueur">jouée par un joueur</option></select></label><p class="hint" id="bmh"></p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4,5].map((n)=>`<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></label>
  <div class="setup">${rows}</div><p class="hint">À 2 héros : +1 aux dégâts et +3 PV chacun. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="go">Entrer dans le Voile</button><button type="button" class="btn" id="simfull">Simuler la partie<small>l’IA joue, tu regardes tout</small></button><button type="button" class="btn" id="simfast">Simulation rapide<small>résultat et résumé, puis replay</small></button><label class="btn" for="rpfile" style="cursor:pointer">Ouvrir un replay<small>fichier .json téléchargé</small></label><input type="file" id="rpfile" accept=".json,application/json" hidden></div><p class="hint" id="rperr"></p>`;
  $('overlay').hidden=false;
  const upd=()=>{const n=+$('nb').value;for(let i=0;i<5;i++)$('row'+i).hidden=i>=n;};$('nb').onchange=upd;upd();
+ const bmu=()=>{$('bmh').textContent=$('bm').value==='joueur'?'Seul le joueur Brume regarde l’écran : les Explorateurs jouent sur le plateau et lui annoncent leurs actions, il les saisit. Les simulations jouent toujours la Brume par l’appli.':'Les Explorateurs partagent l’écran ; ce que prépare la Brume (points, événements) reste caché.';};$('bm').onchange=bmu;bmu();
  const cfgOf=()=>{const n=+$('nb').value;const cfg=[];for(let i=0;i<n;i++)cfg.push({name:$('nm'+i).value.trim()||('Héros '+(i+1)),race:$('ra'+i).value,cls:$('cl'+i).value,fam:$('fa'+i).value});return cfg;};
- $('go').onclick=()=>{stopSim();$('overlay').hidden=true;newGame(cfgOf());showIntro(()=>render());};
+ $('go').onclick=()=>{stopSim();$('overlay').hidden=true;newGame(cfgOf(),$('bm').value);showIntro(()=>render());};
  $('simfull').onclick=()=>{$('overlay').hidden=true;startSim(cfgOf(),false);};
  $('simfast').onclick=()=>{$('overlay').hidden=true;startSim(cfgOf(),true);};
  $('rpfile').onchange=(ev)=>{const f=ev.target.files[0];if(f)loadReplay(f);};}
@@ -807,6 +924,7 @@ function showEnd(){
  $('dialog').innerHTML=`<h2>${win?'Victoire !':'La mission échoue'}</h2><p class="hint">${win?'Le Lumivore est vaincu et la Lisière respire à nouveau.':'La brume reprend ses droits… mais vous reviendrez.'} Charges restantes : ${Math.max(0,G.charge)}.</p>
  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:14px"><thead><tr><th align="left">Héros</th><th align="left">État</th><th align="left">XP combats</th><th align="left">Mission</th><th align="left">Charges</th><th align="left">Rapport</th><th align="left">Total</th></tr></thead><tbody>${rows}</tbody></table></div>
  ${G.carnet.length?`<p class="hint">Carnet d’exploration : ${esc(G.carnet.map((c)=>c.nom+' (niveau '+c.niveau+' '+c.danger+')').join(' ; '))}</p>`:''}
+ ${G.brume&&G.brume.mode==='joueur'?(()=>{const X=brumeXP();return `<h3 style="margin-top:12px">La Brume</h3><p class="hint">XP de la Brume : 10 pour la mission + ${X.pts} point${X.pts>1?'s':''} d’invocation gardé${X.pts>1?'s':''} + 5 × ${X.down} héros à terre = <b>${X.total} XP</b>.</p>`;})():''}
  <p class="hint">Rapport de reconnaissance : ${nR}/4 informations rapportées${G.rapport?' ('+Object.keys(RAPPORT).filter((k)=>G.rapport[k]).map((k)=>RAPPORT[k][0]).join(', ')+')':''}.</p><p class="hint">XP provisoire : combats + 10 pour la mission réussie (héros debout) + 1 par charge restante + ${RAPPORT_XP} par information du rapport (héros debout).</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="again">Nouvelle partie</button>${SIM.frames.length?'<button type="button" class="btn" id="rp">Voir le replay</button>':''}</div>`;
  $('overlay').hidden=false;$('again').onclick=()=>{stopSim();showSetup();};if($('rp'))$('rp').onclick=()=>{$('overlay').hidden=true;startReplay();};}

@@ -1,7 +1,6 @@
 # La Brume jouée — règles de travail (v0.1)
 
-> Proposition à valider. Les chiffres sont tirés des rencontres actuelles de la mission 1
-> et devront être confirmés par les simulations.
+> Règles codées dans la mission 1 jouable (`jeu/index.html`, v0.3). Les chiffres sont à confirmer par les tests.
 
 ## 1. Le rôle
 
@@ -25,6 +24,7 @@ En mode auto, l'appli suit exactement les mêmes règles, budget compris.
 | Élite | 3 | Phalène mange-lumière, Blaireau des souches |
 | Boss | 5 | Lumivore (avec son Leurre) |
 
+- Le boss ne s'invoque pas ailleurs que dans sa tuile dans cette mission (peut-être plus tard).
 - **Quand invoquer** : au début du combat, puis au début de chaque Phase de la Brume (renforts).
 - **Où** : sur une case libre, praticable, à **3 cases ou plus** de tout héros
   (ou sur les cases d'apparition de la tuile).
@@ -63,16 +63,16 @@ Cracheurs gratuits : la Brume les paie avec ses points.
 
 ## 5. Les événements d'exploration
 
-Hors combat, la Brume agit **à l'entrée de chaque tuile** : elle peut déclencher
-**un événement** prévu pour cette tuile. Elle dispose de **3 événements pour la mission**
-(compteur séparé des points d'invocation). Exemples pour la mission 1 :
+Pendant l'exploration, la Brume peut déclencher **un événement par tuile**, quand elle veut.
+Elle dispose de **3 événements pour la mission** (compteur séparé des points d'invocation) :
 
-- **Les fougères s'agitent** (Sous-bois) : 3 Chenilles surgissent, un combat commence.
-- **Brume épaisse** : le prochain passage de tuile coûte +1 charge.
-- **Racines** : une sortie est bloquée jusqu'au prochain repos.
-- **Lueur trompeuse** : un héros fait un test d'Instinct ou s'avance de 2 cases vers la sortie la plus dangereuse.
+- **Les fougères s'agitent** (Sous-bois seulement) : 3 Chenilles surgissent, un combat commence
+  (la Brume reçoit ses points de combat comme d'habitude).
+- **Brume épaisse** : le prochain départ coûte +1 charge.
+- **Racines** : la Brume ferme une sortie de son choix jusqu'au prochain repos.
+- **Lueur trompeuse** : la Brume choisit un héros, qui teste son Instinct ; raté, il perd 2 Éclats.
 
-Liste à compléter tuile par tuile.
+En mode auto, l'appli n'utilise que « Les fougères s'agitent », une fois sur deux, comme avant.
 
 ## 6. L'expérience de la Brume
 
@@ -92,9 +92,21 @@ La Brume dépense son XP entre deux missions, comme les héros. Pistes de branch
 
 Il faut d'abord une sauvegarde de campagne (héros et Brume).
 
-## 8. Questions ouvertes
+## 8. Dans l'appli
+
+- Écran de préparation : « La Brume : jouée par l'appli / jouée par un joueur ».
+- Joueur Brume : une carte « La Brume » montre ses points, ses événements restants et l'XP prévue.
+  Au combat : mise en place (invocations, nombre conseillé), puis à chaque Phase de la Brume :
+  renforts, puis chaque créature à son tour (se déplacer, attaquer, s'enterrer pour le Blaireau ;
+  Leurre, Langue et plongée pour le Lumivore). Les créatures endormies ou attirées par le Lynx
+  agissent seules, comme le veut la règle.
+- Mode auto : la carte est cachée ; l'appli invoque le nombre conseillé et garde le reste.
+  Les simulations jouent toujours la Brume en mode auto.
+- Simulations (240 parties par cas) : taux de victoire de 76 à 91 % selon le groupe et le chemin,
+  comme avant le changement ; la Brume auto finit avec environ 9 points gardés.
+
+## 9. Questions ouvertes
 
 - Le nombre de points par combat variera-t-il avec le nombre d'Explorateurs ? À fixer par les tests.
-- Le Lumivore (rang Boss) peut-il être invoqué ailleurs que dans la Clairière ?
 
 Nom retenu pour le rôle : **la Brume** (le « Voile » reste le nom des lieux).
