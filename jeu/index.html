@@ -143,8 +143,9 @@ const RACES={humain:{n:'Humain',t:'Inventeur : 1 fois par phase d’exploration,
 const GADGETS={fusee:{n:'Fusée éclairante',txt:'−2 à l’attaque des créatures à 2 cases pendant 1 round'},filet:{n:'Filet lesté',txt:'une créature (hors boss) à 4 cases ne bouge plus pendant 1 round'},onguent:{n:'Onguent',txt:'+3 PV à toi ou à un allié adjacent'}};
 const UPGRADE={soin:'soinplus',seve:'seveplus',eclat:'eclatplus'};
 // Talent Révélations (Marqués) : révélations de mission, tirées au hasard (liste provisoire)
-const REVEL={respire:{n:'Le Voile respire',txt:'le Lumignon gagne 2 charges'},brume:{n:'Lire la brume',txt:'+1 en Instinct pour tout le groupe'},
- failles:{n:'Les failles des créatures',txt:'+1 pour toucher les créatures'},halte:{n:'Halte lumineuse',txt:'se reposer rend 2 PV de plus'}};
+const REVEL={respire:{n:'Le Voile respire',txt:'le Lumignon regagne 2 charges'},yeux:{n:'Les yeux du Voile',txt:'+1 aux tests d’Instinct de tout le groupe'},
+ seve:{n:'La sève qui guérit',txt:'chaque tour de repos rend 1 PV de plus'},faille:{n:'La faille du prédateur',txt:'+1 pour toucher le Lumivore et son leurre'}};
+const preyBonus=(t)=>(G.revel.includes('faille')&&(t.kind==='lumivore'||t.kind==='leurre'))?1:0;
 const FAMS={gecko:{n:'Gecko',m:'Passe-muraille : fouille un point de fouille à distance (exploration)',a:'Éclat aveuglant : créatures à 2 cases −3 à l’attaque ce round'},
  hibou:{n:'Hibou',m:'Vigie : regarde ce qui attend derrière une sortie (exploration)',a:'Piqué : +2 à la prochaine attaque'},
  lynx:{n:'Lynx',m:'Bond : d4 à une créature à 4 cases, elle attaque le Lynx à son tour',a:'Insaisissable : −2 pour être touché jusqu’au prochain tour'},
@@ -229,7 +230,7 @@ function bfsField(tx,ty,u){ // distance à pied depuis la cible (ignore les unit
   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;const ch=cell(nx,ny);if(ch==='#')continue;if(stepCost(u,ch)>=99)continue;
    if(!f.has(key(nx,ny))){f.set(key(nx,ny),c+1);q.push([nx,ny]);}}}
  return f;}
-function instOf(h){return h.inst+(G.revel&&G.revel.includes('brume')?1:0);}
+function instOf(h){return h.inst+(G.revel&&G.revel.includes('yeux')?1:0);}
 function roll(score,label){const r=d(20);const ok=r===1||(r!==20&&r<=score);log(`${label} : d20 = ${r} ${ok?'≤':'>'} ${score} → ${ok?'réussi':'raté'}`,'r');return ok;}
 
 /* ================= Mise en place ================= */
@@ -305,7 +306,7 @@ function attackScore(h,t){let s=h.mai-h.malus-t.def;
  if(Object.entries(G.force).some(([c,id])=>id===h.id&&byId(c)&&!byId(c).down))s+=2;
  if(Object.values(G.illum).includes(t.id))s+=(TUNE.illum??1);
  if(h.hitb){s+=h.hitb;}
- if(t.side==='c'&&G.revel.includes('failles'))s+=1;
+ s+=preyBonus(t);
  if(h.cls==='rempart'&&TUNE.ramp&&G.mode==='combat')s+=Math.min(TUNE.ramp,G.round-1);
  return s;}
 function hurt(t,n,src){
@@ -369,7 +370,7 @@ function famMission(h,tgt){G.acts--;h.famRound=G.round;const F=h.fam;
  else if(F==='tatou'){G.blocks.push(key(tgt[0],tgt[1]));log('Le Tatou se roule en boule et bloque une case.','good');}
  else if(F==='panda'){tgt.sleep=1;log(`La berceuse du Panda endort ${tgt.name}.`,'good');}
  afterAction();}
-function heroAttackFam(h,t,label){if(roll(h.mai-h.malus-t.def+(G.revel.includes('failles')?1:0),label+' sur '+t.name))hurt(t,d(4)+h.dmgb,h);}
+function heroAttackFam(h,t,label){if(roll(h.mai-h.malus-t.def+preyBonus(t),label+' sur '+t.name))hurt(t,d(4)+h.dmgb,h);}
 function useAtout(h){const F=h.fam;h.atout++;
  if(F==='gecko'){alive('c').filter((c)=>dist(c,h)<=2).forEach((c)=>{c.blind=1;});log('Éclat aveuglant du Gecko : −3 à l’attaque des créatures proches ce round.','good');}
  if(F==='hibou'){h.hitb=2;log('Le Hibou pique : +2 à la prochaine attaque.','good');}
@@ -540,7 +541,7 @@ function advance(dir){
  alive('h').forEach((h)=>{h.free=true;});
  log(`Le groupe part vers le ${DIRN[dir]} (−${cost} charge${cost>1?'s':''}).`,'');
  if(checkEnd())return render();enterTile(to,OPP[dir]);if(!checkEnd())render();else render();}
-function rest(){resolveOffer();G.charge--;const pv=(TUNE.restPV??3)+(G.revel.includes('halte')?2:0);alive('h').forEach((h)=>{h.e=Math.min(h.e0,h.e+1);h.pv=Math.min(h.pv0,h.pv+pv);h.free=true;});log(`Le groupe se repose un tour : +1 Éclat et +${pv} PV chacun, −1 charge.`,'');checkEnd();render();}
+function rest(){resolveOffer();G.charge--;const pv=(TUNE.restPV??3)+(G.revel.includes('seve')?1:0);alive('h').forEach((h)=>{h.e=Math.min(h.e0,h.e+1);h.pv=Math.min(h.pv0,h.pv+pv);h.free=true;});log(`Le groupe se repose un tour : +1 Éclat et +${pv} PV chacun, −1 charge.`,'');checkEnd();render();}
 
 /* ================= Interaction plateau ================= */
 function setPending(p){G.pending=p;render();}
