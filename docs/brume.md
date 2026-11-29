@@ -17,18 +17,15 @@ En mode auto, l'appli suit exactement les mêmes règles, budget compris.
 
 - À **chaque combat**, la Brume reçoit **5 points d'invocation**.
 - Les points non dépensés **sont gardés** et s'ajoutent à ceux du combat suivant.
-- Coût d'une créature = sa valeur d'XP actuelle :
+- Coût selon le rang de la créature :
 
-| Créature | Coût |
-|---|---|
-| Chenille de lueur | 1 |
-| Vesse-de-loup | 2 |
-| Cracheur de spores | 3 |
-| Phalène mange-lumière | 4 |
-| Blaireau des souches | 6 |
+| Rang | Coût | Créatures (mission 1) |
+|---|---|---|
+| Normale | 1 | Chenille de lueur, Vesse-de-loup, Cracheur de spores |
+| Élite | 3 | Phalène mange-lumière, Blaireau des souches |
+| Boss | 5 | Lumivore (avec son Leurre) |
 
-- Le Lumivore et son Leurre ne s'invoquent pas : ils sont la rencontre fixe du boss.
-- **Quand invoquer** : au début du combat, puis au début de chaque Phase du Voile (renforts).
+- **Quand invoquer** : au début du combat, puis au début de chaque Phase de la Brume (renforts).
 - **Où** : sur une case libre, praticable, à **3 cases ou plus** de tout héros
   (ou sur les cases d'apparition de la tuile).
 
@@ -37,15 +34,16 @@ En mode auto, l'appli suit exactement les mêmes règles, budget compris.
 Les rencontres fixes sont réduites à un **socle**. L'appli affiche le **total conseillé**,
 qui correspond aux rencontres actuelles (déjà équilibrées par les simulations).
 
-| Tuile | Socle fixe | Conseillé (total) | Points à ajouter pour le conseillé |
+| Tuile | Socle fixe | Conseillé (total) | Points pour atteindre le conseillé |
 |---|---|---|---|
 | Chaos de pierres | 2 Chenilles + 1 Phalène | 5 Chenilles + 1 Phalène | 3 |
-| Saulaie brumeuse | 1 Phalène | 2 Phalènes | 4 |
-| Champignonnière | 1 Cracheur + 1 Vesse | 2 Cracheurs + 1 Vesse + Blaireau | 9 |
-| Clairière du Lumivore | Lumivore + Leurre | + 2 Cracheurs en phase 2 | 6 |
+| Saulaie brumeuse | 1 Phalène | 2 Phalènes | 3 |
+| Champignonnière | 1 Cracheur + 1 Vesse | 2 Cracheurs + 1 Vesse + Blaireau | 4 |
+| Clairière du Lumivore | Lumivore + Leurre | + 2 Cracheurs en phase 2 | 2 |
 
-Avec 5 points par combat et le report, le groupe qui suit le chemin « Champignonnière »
-voit à peu près la même partie qu'aujourd'hui si la Brume suit les conseils.
+Avec 5 points par combat, une Brume qui suit les conseils garde des points à chaque combat
+(environ 6 en fin de mission). Une Brume qui dépense tout rend la mission nettement plus dure.
+Le bon nombre de points sera fixé par les tests.
 
 ## 4. Le boss
 
@@ -53,6 +51,15 @@ La Brume contrôle le Lumivore : elle choisit la cible de la Langue (portée 4),
 qui le Leurre tente d'attirer, et **quand plonger** dans le mycélium une fois sous la
 moitié de ses PV (au lieu d'une plongée automatique). La phase 2 n'invoque plus de
 Cracheurs gratuits : la Brume les paie avec ses points.
+
+## 4 bis. Qui voit l'écran
+
+- **Brume jouée par un joueur** : il est **le seul à voir l'écran**. Les Explorateurs jouent
+  sur le plateau physique et lui annoncent leurs actions et leurs dés ; il les saisit dans l'appli,
+  qui lui montre en plus ses points, ses événements et ses créatures.
+- **Brume en mode auto** : les Explorateurs partagent l'écran, et **tout ce qui concerne la
+  Brume est caché** (points restants, événements encore disponibles, intentions des créatures).
+  On ne voit que ce qui arrive sur le plateau.
 
 ## 5. Les événements d'exploration
 
@@ -87,7 +94,7 @@ Il faut d'abord une sauvegarde de campagne (héros et Brume).
 
 ## 8. Questions ouvertes
 
-- L'écran est partagé : la réserve de points de la Brume est-elle visible de tous ?
-- Le nombre de points par combat varie-t-il avec le nombre d'Explorateurs ?
-  (Les PV des créatures, eux, s'adaptent déjà.)
-- Nom du rôle : « Brume », « Nature » ou « Voile » ?
+- Le nombre de points par combat variera-t-il avec le nombre d'Explorateurs ? À fixer par les tests.
+- Le Lumivore (rang Boss) peut-il être invoqué ailleurs que dans la Clairière ?
+
+Nom retenu pour le rôle : **la Brume** (le « Voile » reste le nom des lieux).

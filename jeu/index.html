@@ -360,9 +360,9 @@ function useAtout(h){const F=h.fam;h.atout++;
  if(F==='panda'){h.e=Math.min(h.e0,h.e+1);const o=alive('h').filter((u)=>u!==h&&dist(u,h)<=2).sort((a,b)=>a.e-b.e)[0];if(o)o.e=Math.min(o.e0,o.e+1);log('Rêve partagé : +1 Éclat'+(o?' pour '+h.name+' et '+o.name:'')+'.','good');}
  render();}
 
-/* ================= Phase du Voile ================= */
+/* ================= Phase de la Brume ================= */
 function voilePhase(){
- log('— Phase du Voile —','bad');
+ log('— Phase de la Brume —','bad');
  const boss=alive('c').find((c)=>c.kind==='lumivore');const leurre=alive('c').find((c)=>c.kind==='leurre');
  for(const c of alive('c').slice()){
   if(G.over)return;if(c.pv<=0)continue;
