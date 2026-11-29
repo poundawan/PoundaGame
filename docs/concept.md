@@ -32,7 +32,7 @@ pour retrouver des villages disparus, sauver des égarés et percer le secret de
 1. **Mise en place** : l'appli indique la tuile de départ, les figurines et les cartes à préparer.
 2. **Tour des Héros** : chaque héros dispose de **2 actions** parmi :
    - *Se déplacer* · *Attaquer* · *Fouiller* · *Interagir* (PNJ, objet, porte…) · *Compétence*
-3. **Tour de la Brume** (géré par l'appli) :
+3. **Tour de la Brume** (joué par l'appli ou par un joueur Brume, voir [brume.md](brume.md)) :
    - la Lanterne perd de la lumière ;
    - les ennemis s'activent (l'appli indique leurs mouvements et attaques) ;
    - un éventuel événement narratif survient.
@@ -86,6 +86,11 @@ grandit au fil de la campagne.
 - **Adaptation automatique** au nombre de joueurs (1 à 6) : nombre d'ennemis, PV, lumière
 - Sauvegarde de campagne (progression, inventaire, choix narratifs)
 
+### Brume jouée par un joueur
+- Un joueur incarne la Brume : il déclenche les événements, contrôle les créatures et le boss,
+  avec un budget de points d'invocation par combat (cumulable). Il gagne son propre XP et a un
+  arbre de progression. Règles de travail : [brume.md](brume.md).
+
 ### Mode MJ incarné
 - L'appli devient un tableau de bord pour le MJ : script du scénario, stats des ennemis,
   tirages aléatoires, possibilité de modifier/ignorer ce que propose l'appli.
@@ -126,6 +131,7 @@ de Brumeval, disparus dans la nuit.
 - **Héros vaincu** : il est « à terre » pour le reste de la mission, mais **peut faire la mission suivante** ;
   il gagne **moins d'expérience** (ex. moitié).
 - **Ton** : à décider plus tard.
+- **La Brume** peut être jouée par l'appli ou par un joueur, avec les mêmes règles (budget d'invocation par combat, cumulable).
 
 ## 11. Questions ouvertes
 
