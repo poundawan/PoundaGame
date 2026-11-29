@@ -82,15 +82,17 @@ En mode auto, l'appli n'utilise que « Les fougères s'agitent », une fois sur 
 - **+1 XP par point d'invocation non dépensé** ;
 - **+5 XP par héros à terre**.
 
-## 7. L'arbre de progression (à définir)
+## 7. L'arbre de progression
 
-La Brume dépense son XP entre deux missions, comme les héros. Pistes de branches :
+Cadre validé : voir [progression.md](progression.md) §7. La Brume a des niveaux (même courbe
+que les héros, plafonnée au héros le plus haut) et un arbre sur le même modèle, avec 3 branches :
 
-- **Croissance** : invocations moins chères, nouvelles créatures disponibles.
-- **Obscurité** : événements plus forts, vol de lumière.
-- **Cœur du Voile** : nouveaux pouvoirs pour les boss.
+- **Croissance** : créatures (nouvelles espèces, variantes, invocations).
+- **Obscurité** : événements plus forts, vol de lumière et de Souffle.
+- **Cœur du Voile** : nouveaux pouvoirs et phases pour les boss.
 
-Il faut d'abord une sauvegarde de campagne (héros et Brume).
+L'arbre n'augmente jamais le budget d'invocation (fixé par la profondeur). Les réductions de coût
+valent 1 point par combat au plus. La Brume appartient à la campagne, pas au joueur.
 
 ## 8. Dans l'appli
 
