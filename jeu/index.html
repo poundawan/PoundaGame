@@ -219,7 +219,7 @@ function roll(score,label){const r=d(20);const ok=r===1||(r!==20&&r<=score);log(
 function newGame(cfg){
  const n=cfg.length;
  G={tile:'t1',from:null,mode:'explore',round:0,charge:(TUNE.start??32),log:[],units:[],order:[],turn:0,acts:0,sel:null,pending:null,deck:shuffle(DECK0.slice()),searched:{},flowers:0,
-  armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,stats:{tiles:[],fights:[],kills:{},items:[],secrets:0}};
+  armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,rapport:{eau:false,borne:false,lumiere:false,predateur:false},stats:{tiles:[],fights:[],kills:{},items:[],secrets:0}};
  cfg.forEach((h,i)=>{const C=CLASSES[h.cls];const duo=n===2;
   const u={id:'h'+i,side:'h',name:h.name||('Héros '+(i+1)),race:h.race,cls:h.cls,fam:h.fam,pv0:C.pv+(duo?3:0),def:C.def,mai:C.mai,e0:C.ecl,inst:C.inst,
    mv:h.race==='oiseau'?4:3,dmgb:duo?1:0,bag:['soin','souffle'],eq:[],x:0,y:0,down:false,free:true,atout:0,famRound:-1,famRest:-1,
@@ -301,7 +301,7 @@ function kill(t,src){t.pv=0;log(`${t.name} est vaincu.`,'good');
  if(t.kind==='vesse'){log('La Vesse-de-loup explose !','bad');const dmg=d(6);G.units.filter((u)=>u!==t&&u.pv>0&&!u.down&&dist(u,t)===1).forEach((u)=>hurt(u,dmg,null));}
  if(t.kind==='blaireau')gainItem(drawEquip(),src&&src.side==='h'?src:alive('h')[0],'Le Blaireau laisse');
  if(t.kind==='leurre')log('Le leurre s’éteint : le Lumivore ne peut plus voler votre lumière.','good');
- if(t.kind==='lumivore'){G.units.filter((u)=>u.side==='c').forEach((u)=>{u.pv=0;});gainItem(drawEquip(),alive('h')[0],'Le Lumivore laisse');gainItem(drawEquip(),alive('h')[1]||alive('h')[0],'Le Lumivore laisse');}
+ if(t.kind==='lumivore'){noteRapport('predateur');G.units.filter((u)=>u.side==='c').forEach((u)=>{u.pv=0;});gainItem(drawEquip(),alive('h')[0],'Le Lumivore laisse');gainItem(drawEquip(),alive('h')[1]||alive('h')[0],'Le Lumivore laisse');}
  G.units=G.units.filter((u)=>u.side==='h'||u.pv>0);
  Object.keys(G.illum).forEach((k)=>{if(G.illum[k]===t.id)delete G.illum[k];});
  checkEnd();}
@@ -442,11 +442,21 @@ function speakIntro(ps){const out=$('introtime');if(!window.speechSynthesis){out
   speechSynthesis.speak(u);});}
 function logIntro(){const ps=introParas(heroes());ps.forEach((p)=>log(p,'story'));}
 
+
+/* ================= Rapport de reconnaissance ================= */
+const RAPPORT={eau:['L’eau du ruisseau','claire et potable : un camp pourra vivre ici'],borne:['La borne et la porte scellée','des signes inconnus : quelqu’un est venu avant nous'],
+ lumiere:['La lumière du Voile','le Voile produit sa propre lumière (cristaux, fleurs-lanternes)'],predateur:['Le prédateur de lumière','la lueur dorée était l’appât du Lumivore']};
+const RAPPORT_XP=3;
+function noteRapport(k){if(!G.rapport||G.rapport[k])return;G.rapport[k]=true;log(`📜 Rapport de reconnaissance : ${RAPPORT[k][0]}, ${RAPPORT[k][1]}.`,'good');}
+function doEau(h){h.free=false;log(`${h.name} prélève et goûte l’eau du ruisseau.`,'story');noteRapport('eau');render();}
+function doSignes(h){G.tried=G.tried||{};G.tried['signes|'+h.id]=true;
+ if(roll(h.inst+(h.race==='humain'?1:0),`${h.name} recopie les signes de la borne (Instinct)`))noteRapport('borne');else log('Les signes se brouillent sous les yeux… un autre peut essayer.','');render();}
+
 /* ================= Exploration ================= */
 function drawCard(){return G.deck.length?G.deck.pop():null;}
 function drawEquip(){const i=G.deck.findIndex((c)=>EQUIP.includes(c));return i>=0?G.deck.splice(i,1)[0]:null;}
 function gainItem(it,h,why){if(!it||!h)return;G.stats.items.push(ITEMS[it]);
- if(it==='cristal'){G.charge+=2;log(`${why} un Cristal de lumière : +2 charges.`,'good');return;}
+ if(it==='cristal'){G.charge+=2;log(`${why} un Cristal de lumière : +2 charges.`,'good');noteRapport('lumiere');return;}
  if(EQUIP.includes(it)){h.eq.push(it);if(it==='talisman')h.def++;if(it==='pierre')h.mai++;if(it==='bourse'){h.e0++;h.e++;}if(it==='bottes')h.mv++;log(`${why} : ${ITEMS[it]}, équipé par ${h.name}.`,'good');return;}
  const taker=[h].concat(alive('h')).find((u)=>u.bag.length<3);if(taker){taker.bag.push(it);log(`${why} : ${ITEMS[it]} (dans le sac de ${taker.name}).`,'good');}else log(`${why} : ${ITEMS[it]}, mais les sacs sont pleins.`,'');}
 function searchPoints(who){const pts=[];tile().g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='P')pts.push([x,y]);}));return pts.filter(([x,y])=>!G.searched[G.tile+key(x,y)]&&!(who&&G.tried&&G.tried[G.tile+key(x,y)+'|'+who]));}
@@ -572,6 +582,8 @@ function drawActive(){
   if(h.fam==='gecko'){const gp=searchPoints('g'+h.id);a+=btn('Mission : Gecko','fouille à distance · sa propre tentative','gecko',!gp.length);}
   if(h.fam==='hibou')Object.keys(tile().exits).forEach((dd)=>{if(tile().hidden&&!G.altar)return;a+=btn('Hibou : vigie '+DIRN[dd],'ce qui attend là-bas','peek:'+dd,false);});
   if(tile().g.some((r)=>r.includes('A'))&&!(G.tile==='t4'&&G.altar)&&!(G.tile==='t1'&&G.altarT1))a+=btn('Interagir avec la borne',G.tile==='t4'?'près de la porte scellée':'la dernière borne de Lugdon','altar',false);
+  if(G.tile==='t3'&&!G.rapport.eau)a+=btn('Analyser l’eau du ruisseau','rapport de reconnaissance','eau',false);
+  if(G.tile==='t4'&&!G.rapport.borne)a+=btn('Recopier les signes de la borne','test d’Instinct, une tentative par héros','signes',!!(G.tried||{})['signes|'+h.id]);
   if(G.tile==='t6'&&G.flowers<4)a+=btn('Cueillir une fleur-lanterne',`+2 charges (${4-G.flowers} restantes)`,'flower',false);
   if(h.cls==='tisseur')a+=btn('Lien de vie (1💎)','soigne d6 un allié','heal',h.e<1);
   h.bag.forEach((it)=>{a+=btn('Utiliser : '+ITEMS[it],'',('item:'+it),false);});}
@@ -591,6 +603,7 @@ function famTargets(h){const F=h.fam;
 function drawRoster(){
  $('roster').innerHTML=heroes().map((h)=>{const cur=curHero()&&curHero().id===h.id;
   return `<div class="hero ${cur?'cur':''} ${h.down?'down':''}" data-hero="${h.id}"><span class="dot" style="background:${h.color}">${esc(h.name.slice(0,2))}</span><div><b>${esc(h.name)}</b> <span class="mini">${esc(CLASSES[h.cls].n)}${G.mode==='combat'&&h.ini?' · init '+h.ini:''}</span><div class="hp"><div style="width:${100*Math.max(0,h.pv)/h.pv0}%"></div></div></div><span class="mini">❤️${h.pv} 💎${h.e}${h.bag.length?' 🎒'+h.bag.length:''}</span></div>`;}).join('')+
+  (G.rapport?`<p class="hint" style="margin-top:8px"><b>Rapport de reconnaissance</b> (${Object.values(G.rapport).filter(Boolean).length}/4) : `+Object.keys(RAPPORT).map((k)=>(G.rapport[k]?'✔ ':'☐ ')+esc(RAPPORT[k][0])).join(' · ')+'</p>':'')+
   (G.carnet.length?`<p class="hint">Carnet : ${esc(G.carnet.map((c)=>c.nom+' (niv. '+c.niveau+')').join(', '))}</p>`:'');}
 function drawFoes(){const cs=alive('c');
  $('foes').innerHTML=`<h3>${cs.length?'Créatures':'Aucune créature en vue'}</h3>`+cs.map((c)=>`<div class="hero"><span class="dot" style="background:${CRE[c.kind].c}"></span><div><b>${esc(c.name)}</b> <span class="mini">att ${c.att} · déf ${c.def} · d${c.dmg}${c.sleep?' · endormi':''}${c.stuck?' · immobilisé':''}</span><div class="hp"><div style="width:${100*c.pv/c.pv0}%;background:#e2675b"></div></div></div><span class="mini">${c.pv}/${c.pv0}</span></div>`).join('');}
@@ -650,7 +663,9 @@ function aiExploreStep(){
   if(searchPoints(h.id).length){doSearch(h,false);return;}
   if(h.fam==='gecko'&&searchPoints('g'+h.id).length){doSearch(h,true);return;}
   if(T.g.some((r)=>r.includes('A'))&&((G.tile==='t4'&&!G.altar)||(G.tile==='t1'&&!G.altarT1))){G.sel=h.id;const b={dataset:{act:'altar'}};h.free=false;if(G.tile==='t1'){G.altarT1=true;log('La borne s’allume une dernière fois.','story');}else{G.altar=true;log('Les signes de la borne s’embrasent : la brume recule et révèle deux chemins, au nord et à l’est. La porte reste scellée.','story');}render();return;}
-  if(G.tile==='t6'&&G.flowers<4){h.free=false;G.flowers++;G.charge+=2;log(`${h.name} cueille une fleur-lanterne : +2 charges.`,'good');render();return;}
+  if(G.tile==='t6'&&G.flowers<4){h.free=false;G.flowers++;G.charge+=2;log(`${h.name} cueille une fleur-lanterne : +2 charges.`,'good');noteRapport('lumiere');render();return;}
+  if(G.tile==='t3'&&!G.rapport.eau){doEau(h);return;}
+  if(G.tile==='t4'&&!G.rapport.borne&&!(G.tried||{})['signes|'+h.id]){doSignes(h);return;}
   if(h.cls==='tisseur'&&h.e>=1){const t=hs.filter((u)=>u.pv<=0.7*u.pv0).sort((a,b)=>a.pv/a.pv0-b.pv/b.pv0)[0];if(t){h.e--;h.free=false;const v=d(6);t.pv=Math.min(t.pv0,t.pv+v);log(`${h.name} tisse un Lien de vie vers ${t.name} : +${v} PV.`,'good');render();return;}}
   if(h.pv<=0.5*h.pv0&&h.bag.includes('seve')){useItem(h,'seve');return;}
   if(h.race==='humain'&&h.bag.includes('curio')){useItem(h,'curio');return;}}
@@ -753,7 +768,7 @@ async function exportVideo(){
 /* Accès pour les tests automatisés : joue une partie complète sans affichage */
 window.PG_HEADLESS=function(cfg,route){const keep=G;SIM.forceRoute=route||null;SIM.silent=true;SIM.auto=true;SIM.noSnap=true;newGame(cfg);let n=0;while(aiStep()&&n<5000)n++;
  const r={over:G.over||'bloque',cause:G.over==='victoire'?'':(alive('h').length?'lanterne':'heros'),charge:Math.max(0,G.charge),route:G.visited.t6?'detour':'raccourci',last:G.tile,
-  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n};
+  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,rapport:G.rapport?Object.values(G.rapport).filter(Boolean).length:0,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n};
  SIM.silent=false;SIM.auto=false;SIM.noSnap=false;SIM.forceRoute=null;G=keep;return r;};
 function showSummary(){
  const win=G.over==='victoire';const hs=heroes();const st=G.stats;
@@ -761,7 +776,7 @@ function showSummary(){
  const tileRows=st.tiles.map((t)=>{const f=st.fights.filter((x)=>x.tile===t.id);return `<tr><td>${esc(TILES[t.id].name)}</td><td>${t.inn} → ${t.out==null?'—':t.out}</td><td>${f.length?esc(f.map((x)=>x.rounds?x.rounds+' rounds':'en cours').join(', ')):'—'}</td><td>${f.length?esc([...new Set(f.flatMap((x)=>x.foes))].join(', ')):''}</td></tr>`;}).join('');
  const heroRows=hs.map((h)=>`<tr><td>${esc(h.name)}</td><td>${esc(CLASSES[h.cls].n)}</td><td>${h.down?'à terre':'debout ('+h.pv+'/'+h.pv0+')'}</td><td>${st.kills[h.id]||0}</td><td>${G.xp[h.id]}</td></tr>`).join('');
  $('dialog').innerHTML=`<h2>${win?'Victoire de la simulation':G.over==='arret'?'Simulation arrêtée':'La simulation échoue'}</h2>
- <p class="hint">${SIM.frames.length} actions jouées · charges restantes : ${Math.max(0,G.charge)} · objets trouvés : ${st.items.length} · secrets découverts : ${st.secrets}</p>
+ <p class="hint">${SIM.frames.length} actions jouées · charges restantes : ${Math.max(0,G.charge)} · objets trouvés : ${st.items.length} · secrets découverts : ${st.secrets} · rapport : ${G.rapport?Object.values(G.rapport).filter(Boolean).length:0}/4</p>
  <h3 style="margin-top:12px">Le parcours</h3><div style="overflow-x:auto"><table class="sumt"><thead><tr><th>Tuile</th><th>Lanterne</th><th>Combats</th><th>Créatures</th></tr></thead><tbody>${tileRows}</tbody></table></div>
  <h3 style="margin-top:12px">Les héros</h3><div style="overflow-x:auto"><table class="sumt"><thead><tr><th>Héros</th><th>Classe</th><th>Fin</th><th>Créatures vaincues</th><th>XP combats</th></tr></thead><tbody>${heroRows}</tbody></table></div>
  ${st.items.length?`<p class="hint">Objets : ${esc(st.items.join(', '))}</p>`:''}
@@ -787,11 +802,12 @@ function showSetup(){
  $('rpfile').onchange=(ev)=>{const f=ev.target.files[0];if(f)loadReplay(f);};}
 function showEnd(){
  const win=G.over==='victoire';const hs=heroes();
- const rows=hs.map((h)=>{const xp=G.xp[h.id]+(win&&!h.down?10:0)+(win?Math.max(0,G.charge):0);return `<tr><td>${esc(h.name)}</td><td>${h.down?'à terre':'debout'}</td><td>${G.xp[h.id]}</td><td>${win&&!h.down?10:0}</td><td>${win?Math.max(0,G.charge):0}</td><td><b>${xp}</b></td></tr>`;}).join('');
+ const nR=G.rapport?Object.values(G.rapport).filter(Boolean).length:0;
+ const rows=hs.map((h)=>{const rx=h.down?0:nR*RAPPORT_XP;const xp=G.xp[h.id]+(win&&!h.down?10:0)+(win?Math.max(0,G.charge):0)+rx;return `<tr><td>${esc(h.name)}</td><td>${h.down?'à terre':'debout'}</td><td>${G.xp[h.id]}</td><td>${win&&!h.down?10:0}</td><td>${win?Math.max(0,G.charge):0}</td><td>${rx}</td><td><b>${xp}</b></td></tr>`;}).join('');
  $('dialog').innerHTML=`<h2>${win?'Victoire !':'La mission échoue'}</h2><p class="hint">${win?'Le Lumivore est vaincu et la Lisière respire à nouveau.':'La brume reprend ses droits… mais vous reviendrez.'} Charges restantes : ${Math.max(0,G.charge)}.</p>
- <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:14px"><thead><tr><th align="left">Héros</th><th align="left">État</th><th align="left">XP combats</th><th align="left">Mission</th><th align="left">Charges</th><th align="left">Total</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:14px"><thead><tr><th align="left">Héros</th><th align="left">État</th><th align="left">XP combats</th><th align="left">Mission</th><th align="left">Charges</th><th align="left">Rapport</th><th align="left">Total</th></tr></thead><tbody>${rows}</tbody></table></div>
  ${G.carnet.length?`<p class="hint">Carnet d’exploration : ${esc(G.carnet.map((c)=>c.nom+' (niveau '+c.niveau+' '+c.danger+')').join(' ; '))}</p>`:''}
- <p class="hint">XP provisoire : combats + 10 pour la mission réussie (héros debout) + 1 par charge restante.</p>
+ <p class="hint">Rapport de reconnaissance : ${nR}/4 informations rapportées${G.rapport?' ('+Object.keys(RAPPORT).filter((k)=>G.rapport[k]).map((k)=>RAPPORT[k][0]).join(', ')+')':''}.</p><p class="hint">XP provisoire : combats + 10 pour la mission réussie (héros debout) + 1 par charge restante + ${RAPPORT_XP} par information du rapport (héros debout).</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="again">Nouvelle partie</button>${SIM.frames.length?'<button type="button" class="btn" id="rp">Voir le replay</button>':''}</div>`;
  $('overlay').hidden=false;$('again').onclick=()=>{stopSim();showSetup();};if($('rp'))$('rp').onclick=()=>{$('overlay').hidden=true;startReplay();};}
 
@@ -813,7 +829,9 @@ $('active').addEventListener('click',(ev)=>{const b=ev.target.closest('button[da
   G.peek=`Le Hibou survole le ${DIRN[dd]} : ${to.name}, ${what}.`;log(G.peek,'story');render();return;}
  if(act==='altar'){h.free=false;if(G.tile==='t1'){G.altarT1=true;log('La dernière borne de Lugdon s’allume : « Explorateurs, le Lumignon est votre souffle. Ne le laissez pas mourir. »','story');}
   else{G.altar=true;log('Les signes de la borne s’embrasent au contact du Lumignon. La brume recule et révèle deux chemins : au nord, une saulaie noyée de brume (plus court) ; à l’est, une lueur de fleurs dans une champignonnière (plus long, plus dangereux, plus riche). La porte de pierre, elle, reste scellée.','story');}render();return;}
- if(act==='flower'){h.free=false;G.flowers++;G.charge+=2;log(`${h.name} cueille une fleur-lanterne : +2 charges.`,'good');render();return;}
+ if(act==='eau'){doEau(h);return;}
+ if(act==='signes'){doSignes(h);return;}
+ if(act==='flower'){h.free=false;G.flowers++;G.charge+=2;log(`${h.name} cueille une fleur-lanterne : +2 charges.`,'good');noteRapport('lumiere');render();return;}
  if(act==='heal'){const t=alive('h').slice().sort((a,b)=>a.pv/a.pv0-b.pv/b.pv0)[0];h.e--;h.free=false;const v=d(6);t.pv=Math.min(t.pv0,t.pv+v);log(`${h.name} tisse un Lien de vie vers ${t.name} : +${v} PV.`,'good');render();return;}
  if(act.startsWith('go:')){advance(act.slice(3));return;}
  if(act==='rest'){rest();return;}});

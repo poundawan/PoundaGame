@@ -66,3 +66,12 @@ Sous la mousse, un vieux masque de cuir, rongé par le temps : le vestige d’un
 - Tuile 5 : la racine qui plonge, l'écho → passage secret de la Racine-Mère ; point de fouille au centre, entre les racines.
 - Tuile 6 : la terre labourée et le grognement → Blaireau ; le renflement trop régulier → coffre.
 - Tuile 7 : fleurs fanées, arbres vidés de leur couleur → un mangeur de lumière.
+
+## Rapport de reconnaissance (+3 XP par information, pour chaque héros debout)
+
+| Information | Comment l'obtenir |
+|---|---|
+| L'eau du ruisseau | Analyser l'eau au gué (tuile 3) |
+| La borne et la porte scellée | Recopier les signes de la borne (tuile 4) : test d'Instinct, une tentative par héros |
+| La lumière du Voile | Trouver un cristal de lumière ou cueillir une fleur-lanterne |
+| Le prédateur de lumière | Vaincre le Lumivore |
