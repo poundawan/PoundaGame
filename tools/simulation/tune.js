@@ -6,7 +6,7 @@ const VARIANTS=JSON.parse(process.argv[3]);const N=+process.argv[2];
   const p = await b.newPage(); p.on('pageerror',e=>errs.push(e.message));
   await p.goto('file:///home/user/PoundaGame/jeu/index.html'); await p.waitForTimeout(200);
   const out=await p.evaluate(([V,N])=>{window.PG_TUNE(V);
-   const C=['rempart','tisseur','lamesort','pisteur','elementaliste','passeombre'],RA=['humain','marque','saurien','oiseau','loutre','astreen'],FA=['gecko','hibou','lynx','chacal','tatou','panda'];
+   const C=['rempart','tisseur','lamesort','pisteur','elementaliste','passeombre'],RA=['humain','marque','mah','oiseau','loutre','astreen'],FA=['gecko','hibou','lynx','chacal','tatou','panda'];
    const combos=[];const rec=(st,k,acc)=>{if(acc.length===k){combos.push(acc.slice());return;}for(let i=st;i<C.length;i++){acc.push(C[i]);rec(i+1,k,acc);acc.pop();}};
    for(const k of [2,3,4,5])rec(0,k,[]);const pick=(a)=>a[Math.floor(Math.random()*a.length)];const res=[];
    for(const cb of combos)for(let i=0;i<N;i++){const cfg=cb.map((c,j)=>({name:'H'+j,cls:c,race:pick(RA),fam:pick(FA)}));const r=window.PG_HEADLESS(cfg);res.push([cb,r.over==='victoire'?1:0,r.cause,r.charge,r.down,r.route]);}

@@ -133,7 +133,7 @@ const CLASSES={
  pisteur:{n:'Pisteur',pv:9,def:1,mai:12,ecl:5,inst:11,c:'#9ed38a',sp:['arc','cible','piege']},
  elementaliste:{n:'Élémentaliste',pv:7,def:0,mai:12,ecl:7,inst:10,c:'#e59ad6',sp:['etincelle','flocon','decharge','gravillons']},
  passeombre:{n:'Passe-Ombre',pv:9,def:2,mai:11,ecl:5,inst:11,c:'#b59cf0',sp:['lameombre','pasombre','echange']}};
-const RACES={humain:{n:'Humain',t:'+1 en fouille ; étudie les Curiosités'},marque:{n:'Marqué',t:'Atout du familier 2 fois par combat'},saurien:{n:'Zafrane',t:"Souffle d'épice : 5 de Souffle"},
+const RACES={humain:{n:'Humain',t:'+1 en fouille ; étudie les Curiosités'},marque:{n:'Marqué',t:'Atout du familier 2 fois par combat'},mah:{n:'Mah',t:"Boost d'épice : 1 fois par combat et par phase d'exploration, sans action, +1 Éclat et +3 PV (+1 case par déplacement pendant 2 rounds en combat)"},
  oiseau:{n:'Peuple-oiseau',t:'Déplacement 4, racines et eau peu profonde à 1'},loutre:{n:'Loutre',t:'Nage : eau à 1, eau profonde à 2'},astreen:{n:'Astréen',t:'Voit les secrets du Voile'}};
 const FAMS={gecko:{n:'Gecko',m:'Passe-muraille : fouille un point de fouille à distance (exploration)',a:'Éclat aveuglant : créatures à 2 cases −3 à l’attaque ce round'},
  hibou:{n:'Hibou',m:'Vigie : regarde ce qui attend derrière une sortie (exploration)',a:'Piqué : +2 à la prochaine attaque'},
@@ -220,9 +220,9 @@ function newGame(cfg){
  const n=cfg.length;
  G={tile:'t1',from:null,mode:'explore',round:0,charge:(TUNE.start??32),log:[],units:[],order:[],turn:0,acts:0,sel:null,pending:null,deck:shuffle(DECK0.slice()),searched:{},flowers:0,
   armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,rapport:{eau:false,borne:false,lumiere:false,predateur:false},stats:{tiles:[],fights:[],kills:{},items:[],secrets:0}};
- cfg.forEach((h,i)=>{const C=CLASSES[h.cls];const duo=n===2;
+ cfg.forEach((h,i)=>{if(h.race==='saurien')h.race='mah';const C=CLASSES[h.cls];const duo=n===2;
   const u={id:'h'+i,side:'h',name:h.name||('Héros '+(i+1)),race:h.race,cls:h.cls,fam:h.fam,pv0:C.pv+(duo?3:0),def:C.def,mai:C.mai,e0:C.ecl,inst:C.inst,
-   mv:h.race==='oiseau'?4:3,dmgb:duo?1:0,bag:['soin','souffle'],eq:[],x:0,y:0,down:false,free:true,atout:0,famRound:-1,famRest:-1,
+   mv:h.race==='oiseau'?4:3,dmgb:duo?1:0,bag:['soin','souffle'],eq:[],x:0,y:0,down:false,free:true,atout:0,epice:false,epiceUntil:0,famRound:-1,famRest:-1,
    riposte:false,light:0,dodge:false,immune:false,hitb:0,dmgx:false,malus:0,color:C.c};
   u.pv=u.pv0;u.e=u.e0;G.units.push(u);G.xp[u.id]=0;});
  G.sel='h0';
@@ -269,10 +269,14 @@ function enterTile(id,side){
 /* ================= Combat ================= */
 function startCombat(){
  G.mode='combat';G.round=1;G.armor={};G.force={};G.illum={};
- const hs=alive('h');hs.forEach((h)=>{h.atout=0;h.famRest=-1;h.famRound=-1;h.ini=d(6);h.riposte=false;h.light=0;h.dodge=false;h.immune=false;h.hitb=0;h.dmgx=false;});
+ const hs=alive('h');hs.forEach((h)=>{h.atout=0;h.epice=false;h.epiceUntil=0;h.famRest=-1;h.famRound=-1;h.ini=d(6);h.riposte=false;h.light=0;h.dodge=false;h.immune=false;h.hitb=0;h.dmgx=false;});
  hs.sort((a,b)=>a.ini-b.ini||b.inst-a.inst||b.mai-a.mai||b.pv-a.pv);
  G.order=hs.map((h)=>h.id);G.stats.fights.push({tile:G.tile,foes:alive('c').map((c)=>c.name),rounds:0,down:0});log('Combat ! Initiative au d6 : '+hs.map((h)=>`${h.name} ${h.ini}`).join(', ')+'.','bad');
  G.turn=-1;nextHero();}
+function mvOf(h){return h.mv+(h.light?1:0)+(G.mode==='combat'&&h.epiceUntil>=G.round?1:0);}
+function useEpice(h){if(h.race!=='mah'||h.epice)return;h.epice=true;h.e=Math.min(h.e0,h.e+1);h.pv=Math.min(h.pv0,h.pv+3);
+ if(G.mode==='combat'){h.epiceUntil=G.round+1;log(`${h.name} mâche l’épice : +1 Éclat, +3 PV et +1 case par déplacement pendant 2 rounds.`,'good');}
+ else log(`${h.name} mâche l’épice : +1 Éclat et +3 PV.`,'good');render();}
 function curHero(){return G.mode==='combat'?byId(G.order[G.turn]):byId(G.sel);}
 function nextHero(){
  G.pending=null;
@@ -313,7 +317,7 @@ function checkEnd(){
   endCombat();return true;}
  return false;}
 function endCombat(){const F=G.stats.fights[G.stats.fights.length-1];if(F){F.rounds=G.round;F.down=heroes().filter((h)=>h.down).length;}G.mode='explore';G.pending=null;G.dark=0;
- alive('h').forEach((h)=>{h.free=true;h.malus=0;h.light=0;});
+ alive('h').forEach((h)=>{h.free=true;h.malus=0;h.light=0;h.epice=false;h.epiceUntil=0;});
  log('Le combat est fini. Pour soigner ses blessures, le groupe devra se reposer (et dépenser de la lumière).','good');
  if(G.tile==='t6'&&!G.chest){G.chest=true;gainItem(drawEquip(),alive('h')[0],'Sous un champignon, un coffre contient');}
  G.sel=alive('h')[0].id;}
@@ -563,16 +567,17 @@ function drawActive(){
  const h=curHero();if(!h){$('active').innerHTML='';return;}
  if(SIM.auto||SIM.replay){$('active').innerHTML=`<h3>${esc(h.name)} <span class="mini">${esc(heroLine(h))}</span></h3><div class="stats"><span class="stat">❤️ ${h.pv}/${h.pv0}</span><span class="stat">🛡️ Déf ${h.def}</span><span class="stat">🎯 Maît ${h.mai}</span><span class="stat">💎 ${h.e}/${h.e0}</span><span class="stat">👣 ${h.mv}</span></div><p class="hint">${SIM.replay?'Replay : utilise la barre en haut pour avancer action par action.':'Simulation en cours : l’IA joue tous les héros.'}</p>`;return;}
  let s=`<h3>${esc(h.name)} <span class="mini">${esc(heroLine(h))}</span></h3>`;
- s+=`<div class="stats"><span class="stat">❤️ ${h.pv}/${h.pv0}</span><span class="stat">🛡️ Déf ${h.def}${Object.values(G.armor).includes(h.id)?'+2':''}</span><span class="stat">🎯 Maît ${h.mai}${h.malus?' −'+h.malus:''}</span><span class="stat">💎 ${h.e}/${h.e0}</span><span class="stat">👁️ Inst ${h.inst}</span><span class="stat">👣 ${h.mv+(h.light?1:0)}</span></div>`;
+ s+=`<div class="stats"><span class="stat">❤️ ${h.pv}/${h.pv0}</span><span class="stat">🛡️ Déf ${h.def}${Object.values(G.armor).includes(h.id)?'+2':''}</span><span class="stat">🎯 Maît ${h.mai}${h.malus?' −'+h.malus:''}</span><span class="stat">💎 ${h.e}/${h.e0}</span><span class="stat">👁️ Inst ${h.inst}</span><span class="stat">👣 ${mvOf(h)}</span></div>`;
  s+=`<p class="hint">Talent : ${esc(RACES[h.race].t)}${h.eq.length?' · Équipement : '+esc(h.eq.map((e)=>ITEMS[e]).join(', ')):''}</p>`;
  let a='';
  if(G.mode==='combat'){
   s+=`<p class="hint">Actions restantes : <b>${G.acts}</b> · le familier et son atout comptent à part</p>`;
-  a+=btn('Se déplacer',`${h.mv+(h.light?1:0)} cases`,'move',G.acts<1||h.immune);
+  a+=btn('Se déplacer',`${mvOf(h)} cases`,'move',G.acts<1||h.immune);
   CLASSES[h.cls].sp.forEach((sid)=>{const S=SP[sid];a+=btn(`${S.n} (${S.c}💎)`,S.txt,'sp:'+sid,G.acts<1||h.e<S.c||!targetsFor(h,S,sid).length);});
   const F=h.fam;const famOk=['lynx','chacal','tatou','panda'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round;
   a+=btn(`Mission : ${FAMS[F].n}`,FAMS[F].m,'fam',G.acts<1||!famOk||!famTargets(h).length);
   const maxA=h.race==='marque'?2:1;a+=btn(`Atout : ${FAMS[F].n}`,FAMS[F].a+(h.atout>=maxA?' (déjà utilisé)':''),'atout',h.atout>=maxA);
+  if(h.race==='mah')a+=btn('Boost d’épice','+1 Éclat, +3 PV, +1 case pendant 2 rounds · sans action'+(h.epice?' (déjà utilisé)':''),'epice',h.epice);
   h.bag.forEach((it,i)=>{a+=btn('Utiliser : '+ITEMS[it],'1 action','item:'+it,G.acts<1);});
   a+=btn('Finir le tour','','end',false,'main');}
  else{
@@ -585,6 +590,7 @@ function drawActive(){
   if(G.tile==='t3'&&!G.rapport.eau)a+=btn('Analyser l’eau du ruisseau','rapport de reconnaissance','eau',false);
   if(G.tile==='t4'&&!G.rapport.borne)a+=btn('Recopier les signes de la borne','test d’Instinct, une tentative par héros','signes',!!(G.tried||{})['signes|'+h.id]);
   if(G.tile==='t6'&&G.flowers<4)a+=btn('Cueillir une fleur-lanterne',`+2 charges (${4-G.flowers} restantes)`,'flower',false);
+  if(h.race==='mah')a+=btn('Boost d’épice','+1 Éclat et +3 PV · 1 fois par phase d’exploration'+(h.epice?' (déjà utilisé)':''),'epice',h.epice);
   if(h.cls==='tisseur')a+=btn('Lien de vie (1💎)','soigne d6 un allié','heal',h.e<1);
   h.bag.forEach((it)=>{a+=btn('Utiliser : '+ITEMS[it],'',('item:'+it),false);});}
  $('active').innerHTML=s+`<div class="acts">${a}</div>`+(G.mode==='explore'?groupActions():'');}
@@ -634,7 +640,7 @@ function aiAtout(h){const F=h.fam;const maxA=h.race==='marque'?2:1;if(h.atout>=m
  if(F==='gecko'&&near>=2)return true;if(F==='tatou'&&h.pv<=0.5*h.pv0&&near>=1)return true;if(F==='lynx'&&h.pv<=0.6*h.pv0&&near>=1)return true;
  if(F==='chacal'||F==='hibou')return alive('c').some((c)=>dist(c,h)<=6);if(F==='panda'&&h.e<=1)return true;return false;}
 function aiMoveCell(h){
- const R=reach(h,h.mv+(h.light?1:0));const cs=alive('c').filter((c)=>!(c.kind==='lumivore'&&G.diving));if(!cs.length)return null;
+ const R=reach(h,mvOf(h));const cs=alive('c').filter((c)=>!(c.kind==='lumivore'&&G.diving));if(!cs.length)return null;
  const melee=['rempart','lamesort'].includes(h.cls);const range=melee?1:(h.cls==='passeombre'?2:Math.max(...CLASSES[h.cls].sp.map((x)=>SP[x].r).filter((r)=>r>1)));
  let best=null,bv=1e9;R.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);const p={x,y};const dmin=Math.min(...cs.map((u)=>dist(p,u)));
   let v;if(melee)v=dmin*10+c;else{v=(dmin<=range?0:(dmin-range)*10)+(dmin<=1?6:0)-Math.min(dmin,range)+c*0.2;}
@@ -644,6 +650,7 @@ function aiCombatStep(){
  const h=curHero();if(!h||h.down){nextHero();return;}
  if(G.acts<=0){nextHero();return;}
  if(aiAtout(h)){useAtout(h);return;}
+ if(h.race==='mah'&&!h.epice&&(h.pv0-h.pv>=3||h.e<=1)){useEpice(h);return;}
  if(h.pv<=0.4*h.pv0){const it=['soin','seve'].find((i)=>h.bag.includes(i));if(it){useItem(h,it);return;}}
  if(h.e<=0){const it=['eclat'].find((i)=>h.bag.includes(i))||((G.tile==='t7'||alive('c').length>=4)&&h.bag.includes('souffle')?'souffle':null);if(it){useItem(h,it);return;}}
  // soutiens
@@ -667,6 +674,7 @@ function aiExploreStep(){
   if(G.tile==='t3'&&!G.rapport.eau){doEau(h);return;}
   if(G.tile==='t4'&&!G.rapport.borne&&!(G.tried||{})['signes|'+h.id]){doSignes(h);return;}
   if(h.cls==='tisseur'&&h.e>=1){const t=hs.filter((u)=>u.pv<=0.7*u.pv0).sort((a,b)=>a.pv/a.pv0-b.pv/b.pv0)[0];if(t){h.e--;h.free=false;const v=d(6);t.pv=Math.min(t.pv0,t.pv+v);log(`${h.name} tisse un Lien de vie vers ${t.name} : +${v} PV.`,'good');render();return;}}
+  if(h.race==='mah'&&!h.epice&&(h.pv0-h.pv>=3||h.e0-h.e>=1)){useEpice(h);return;}
   if(h.pv<=0.5*h.pv0&&h.bag.includes('seve')){useItem(h,'seve');return;}
   if(h.race==='humain'&&h.bag.includes('curio')){useItem(h,'curio');return;}}
  const ex=Object.keys(T.exits);if(!ex.length)return;
@@ -816,10 +824,11 @@ $('board').addEventListener('click',(ev)=>{if(SIM.auto||SIM.replay)return;const 
 document.addEventListener('keydown',(ev)=>{if(ev.key==='Escape'&&G&&G.pending){G.pending=null;render();}});
 $('roster').addEventListener('click',(ev)=>{const el=ev.target.closest('[data-hero]');if(!el||!G||G.mode!=='explore')return;const h=byId(el.dataset.hero);if(h&&!h.down){G.sel=h.id;render();}});
 $('active').addEventListener('click',(ev)=>{const b=ev.target.closest('button[data-act]');if(!b||b.disabled||!G||G.over)return;const act=b.dataset.act;const h=curHero();
- if(act==='move'){setPending({type:'move',cells:reach(h,h.mv+(h.light?1:0))});return;}
+ if(act==='move'){setPending({type:'move',cells:reach(h,mvOf(h))});return;}
  if(act.startsWith('sp:')){const sid=act.slice(3);const S=SP[sid];if(S.t==='self'){castSpell(h,sid,h);return;}setPending({type:'spell',sid,targets:targetsFor(h,S,sid)});return;}
  if(act==='fam'){setPending({type:'fam',targets:famTargets(h)});return;}
  if(act==='atout'){useAtout(h);return;}
+ if(act==='epice'){useEpice(h);return;}
  if(act.startsWith('item:')){useItem(h,act.slice(5));return;}
  if(act==='end'){G.pending=null;nextHero();render();return;}
  if(act==='search'){doSearch(h,false);return;}

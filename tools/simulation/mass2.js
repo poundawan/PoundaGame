@@ -5,7 +5,7 @@ const { chromium } = require('playwright');const fs=require('fs');
  await p.goto('file:///home/user/PoundaGame/jeu/index.html'); await p.waitForTimeout(300);
  const N=+process.argv[2]||60;
  const res = await p.evaluate(([N,ROUTE])=>{
-  const C=['rempart','tisseur','lamesort','pisteur','elementaliste','passeombre'],RA=['humain','marque','saurien','oiseau','loutre','astreen'],FA=['gecko','hibou','lynx','chacal','tatou','panda'];
+  const C=['rempart','tisseur','lamesort','pisteur','elementaliste','passeombre'],RA=['humain','marque','mah','oiseau','loutre','astreen'],FA=['gecko','hibou','lynx','chacal','tatou','panda'];
   const combos=[];const rec=(st,k,acc)=>{if(acc.length===k){combos.push(acc.slice());return;}for(let i=st;i<C.length;i++){acc.push(C[i]);rec(i+1,k,acc);acc.pop();}};
   for(const k of [2,3,4,5])rec(0,k,[]);
   const out=[];const pick=(a)=>a[Math.floor(Math.random()*a.length)];
