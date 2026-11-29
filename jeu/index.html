@@ -874,10 +874,15 @@ function showSetup(){
  let rows='';for(let i=0;i<5;i++){const d0=def[i];rows+=`<div class="srow" id="row${i}"><input id="nm${i}" value="${d0[0]}" maxlength="14" aria-label="Nom du héros ${i+1}"><select id="ra${i}" aria-label="Race">${opt(races,RACES,d0[1])}</select><select id="cl${i}" aria-label="Classe">${opt(cls,CLASSES,d0[2])}</select><select id="fa${i}" aria-label="Familier">${opt(fams,FAMS,d0[3])}</select></div>`;}
  $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.3 : les règles du livret v0.1 et les nouveaux talents de race, les dés lancés automatiquement. Tous les joueurs partagent cet écran.</p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4,5].map((n)=>`<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></label>
- <div class="setup">${rows}</div><p class="hint">À 2 héros : +1 aux dégâts et +3 PV chacun. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
+ <div class="setup">${rows}</div><p class="hint">Chaque héros a une race différente. À 2 héros : +1 aux dégâts et +3 PV chacun. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="go">Entrer dans le Voile</button><button type="button" class="btn" id="simfull">Simuler la partie<small>l’IA joue, tu regardes tout</small></button><button type="button" class="btn" id="simfast">Simulation rapide<small>résultat et résumé, puis replay</small></button><label class="btn" for="rpfile" style="cursor:pointer">Ouvrir un replay<small>fichier .json téléchargé</small></label><input type="file" id="rpfile" accept=".json,application/json" hidden></div><p class="hint" id="rperr"></p>`;
  $('overlay').hidden=false;
- const upd=()=>{const n=+$('nb').value;for(let i=0;i<5;i++)$('row'+i).hidden=i>=n;};$('nb').onchange=upd;upd();
+ // Une race par héros : une race déjà choisie n'est plus proposée aux autres joueurs
+ const syncRaces=(changed)=>{const n=+$('nb').value;const order=[...Array(n).keys()];if(changed!=null){order.splice(order.indexOf(changed),1);order.unshift(changed);}
+  const taken=new Set();order.forEach((i)=>{const sel=$('ra'+i);if(taken.has(sel.value))sel.value=races.find((r)=>!taken.has(r));taken.add(sel.value);});
+  for(let i=0;i<n;i++){const sel=$('ra'+i);[...sel.options].forEach((o)=>{o.disabled=o.value!==sel.value&&[...Array(n).keys()].some((j)=>j!==i&&$('ra'+j).value===o.value);});}};
+ for(let i=0;i<5;i++)$('ra'+i).onchange=()=>syncRaces(i);
+ const upd=()=>{const n=+$('nb').value;for(let i=0;i<5;i++)$('row'+i).hidden=i>=n;syncRaces(null);};$('nb').onchange=upd;upd();
  const cfgOf=()=>{const n=+$('nb').value;const cfg=[];for(let i=0;i<n;i++)cfg.push({name:$('nm'+i).value.trim()||('Héros '+(i+1)),race:$('ra'+i).value,cls:$('cl'+i).value,fam:$('fa'+i).value});return cfg;};
  $('go').onclick=()=>{stopSim();$('overlay').hidden=true;newGame(cfgOf());showIntro(()=>render());};
  $('simfull').onclick=()=>{$('overlay').hidden=true;startSim(cfgOf(),false);};

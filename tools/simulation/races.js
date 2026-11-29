@@ -14,7 +14,7 @@ const FILE = path.resolve(process.argv[3] || path.join(__dirname, '../../jeu/ind
     for (const k of [2,3,4,5]) rec(0,k,[]);
     const pick = (a) => a[Math.floor(Math.random()*a.length)]; const out = [];
     for (const cb of combos) for (const route of ['raccourci','detour']) for (let i=0;i<N;i++) {
-      const cfg = cb.map((c,j) => ({name:'H'+j, cls:c, race:pick(RA), fam:pick(FA)}));
+      const RAS=RA.map((r)=>[Math.random(),r]).sort((a,b)=>a[0]-b[0]).map((x)=>x[1]);const cfg = cb.map((c,j) => ({name:'H'+j, cls:c, race:RAS[j], fam:pick(FA)}));
       const r = window.PG_HEADLESS(cfg, route); out.push({cls:cb, races:cfg.map(c=>c.race), fams:cfg.map(c=>c.fam), w:r.over==='victoire'?1:0, cause:r.cause, route:r.route, down:r.down, charge:r.charge, rapport:r.rapport, items:r.items});
     }
     return out;
