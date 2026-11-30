@@ -118,12 +118,12 @@ const NODES = [
 
 /* Contenu décidé, nœud par nœud (remplace les nœuds vides). */
 const FILL = {
-  'lis-a':{type:'amel',nom:{fr:'Trait de feu',en:'Fire bolt'},
+  'lis-a':{type:'amel',cout:1,nom:{fr:'Trait de feu',en:'Fire bolt'},
     effet:{fr:'Étincelle devient Trait de feu : d8 au lieu de d6 (portée 6, 1 Éclat).',
            en:'Spark becomes Fire bolt: d8 instead of d6 (range 6, 1 Shard).'}},
-  'lis-b':{type:'amel',nom:{fr:'Arc de foudre',en:'Lightning arc'},
-    effet:{fr:'Décharge rebondit 2 fois au lieu d’une, et chaque rebond peut aller jusqu’à 3 cases de la créature précédente.',
-           en:'Static jolt bounces twice instead of once, and each bounce can reach up to 3 squares from the previous creature.'}},
+  'lis-b':{type:'amel',cout:1,nom:{fr:'Arc de foudre',en:'Lightning arc'},
+    effet:{fr:'Décharge rebondit 2 fois au lieu d’une, et chaque rebond peut aller jusqu’à 3 cases de la créature précédente. Coût inchangé : 1 Éclat.',
+           en:'Static jolt bounces twice instead of once, and each bounce can reach up to 3 squares from the previous creature. Cost unchanged: 1 Shard.'}},
   'lis-c':{type:'passif',nom:{fr:'Écho',en:'Echo'},
     effet:{fr:'Quand un de tes sorts met une créature à terre, tu regagnes 1 Éclat (1 fois par tour, sans dépasser ton maximum).',
            en:'When one of your spells takes a creature down, you regain 1 Shard (once per turn, up to your maximum).'}},
@@ -136,69 +136,69 @@ const FILL = {
   'lis-ca':{type:'passif',nom:{fr:'Peau de givre',en:'Frost skin'},
     effet:{fr:'1 fois par combat, quand tu es touché, sans action : tu subis 3 dégâts de moins.',
            en:'Once per fight, when you are hit, without an action: you take 3 less damage.'}},
-  'pen-a1':{type:'sort',nom:{fr:'Lance de feu',en:'Fire lance'},
-    effet:{fr:'Nouveau sort : 2 Éclats, portée 6, une cible, d12.',
-           en:'New spell: 2 Shards, range 6, one target, d12.'}},
+  'pen-a1':{type:'sort',cout:3,nom:{fr:'Lance de feu',en:'Fire lance'},
+    effet:{fr:'Nouveau sort : 3 Éclats, portée 6, une cible, d12 + d6.',
+           en:'New spell: 3 Shards, range 6, one target, d12 + d6.'}},
   'pen-a2':{type:'passif',nom:{fr:'Visée',en:'Aim'},
     effet:{fr:'+1 pour toucher avec tes sorts à une seule cible ; +2 à la place si tu ne t’es pas déplacé ce tour.',
            en:'+1 to hit with your single-target spells; +2 instead if you have not moved this turn.'}},
-  'pen-b1':{type:'amel',nom:{fr:'Chaîne d’éclairs',en:'Chain lightning'},
-    effet:{fr:'Décharge (ou Arc de foudre) : tous ses jets de dégâts passent à d6, et +1 rebond.',
-           en:'Static jolt (or Lightning arc): all its damage rolls become d6, and +1 bounce.'}},
-  'pen-b2':{type:'amel',nom:{fr:'Pluie de pierres',en:'Stone rain'},
-    effet:{fr:'Gravillons devient Pluie de pierres : d6 à chaque créature touchée, zone 2 × 3 à portée 5.',
-           en:'Pebble shower becomes Stone rain: d6 to each creature hit, 2 × 3 area within range 5.'}},
+  'pen-b1':{type:'amel',cout:2,nom:{fr:'Chaîne d’éclairs',en:'Chain lightning'},
+    effet:{fr:'Décharge (ou Arc de foudre) coûte désormais 2 Éclats : tous ses jets passent à d6, +2 rebonds, et chaque rebond peut aller jusqu’à 4 cases.',
+           en:'Static jolt (or Lightning arc) now costs 2 Shards: all its rolls become d6, +2 bounces, and each bounce can reach up to 4 squares.'}},
+  'pen-b2':{type:'amel',cout:2,nom:{fr:'Pluie de pierres',en:'Stone rain'},
+    effet:{fr:'Gravillons devient Pluie de pierres, 2 Éclats : d6 à chaque créature touchée, zone 3 × 3 à portée 5.',
+           en:'Pebble shower becomes Stone rain, 2 Shards: d6 to each creature hit, 3 × 3 area within range 5.'}},
   'pen-c1':{type:'passif',nom:{fr:'Économe',en:'Thrifty'},
     effet:{fr:'1 fois par tour, un sort qui te coûte 2 Éclats ou plus (Surcharge comprise) coûte 1 Éclat de moins.',
            en:'Once per turn, a spell that costs you 2 Shards or more (Overcharge included) costs 1 Shard less.'}},
-  'pen-c2':{type:'amel',nom:{fr:'Éclat de givre',en:'Frost shard'},
-    effet:{fr:'Flocon devient Éclat de givre : d6, et la cible a −2 en déplacement à son prochain tour au lieu de −1.',
-           en:'Snowflake becomes Frost shard: d6, and the target gets −2 movement on its next turn instead of −1.'}},
-  'pro-a1':{type:'amel',nom:{fr:'Flamme vive',en:'Living flame'},
-    effet:{fr:'Trait de feu (ou Étincelle) passe à d10, et la cible brûle : elle subit d4 au début de son prochain tour.',
-           en:'Fire bolt (or Spark) becomes d10, and the target burns: it takes d4 at the start of its next turn.'}},
+  'pen-c2':{type:'amel',cout:1,nom:{fr:'Éclat de givre',en:'Frost shard'},
+    effet:{fr:'Flocon devient Éclat de givre : d6, et la cible a −2 en déplacement à son prochain tour au lieu de −1. Coût inchangé : 1 Éclat.',
+           en:'Snowflake becomes Frost shard: d6, and the target gets −2 movement on its next turn instead of −1. Cost unchanged: 1 Shard.'}},
+  'pro-a1':{type:'amel',cout:2,nom:{fr:'Flamme vive',en:'Living flame'},
+    effet:{fr:'Trait de feu (ou Étincelle) coûte désormais 2 Éclats : d12, et la cible brûle : elle subit d4 au début de son prochain tour.',
+           en:'Fire bolt (or Spark) now costs 2 Shards: d12, and the target burns: it takes d4 at the start of its next turn.'}},
   'pro-a2':{type:'passif',nom:{fr:'Point faible',en:'Weak spot'},
     effet:{fr:'1 fois par combat, sans action : ton prochain sort à une seule cible touche automatiquement et ses dégâts sont doublés.',
            en:'Once per fight, without an action: your next single-target spell hits automatically and its damage is doubled.'}},
   'pro-b1':{type:'passif',nom:{fr:'Conducteur',en:'Conductor'},
-    effet:{fr:'Les rebonds de Décharge (et de ses améliorations) touchent automatiquement : seule la première cible fait un jet.',
-           en:'Static jolt’s bounces (and its upgrades’) hit automatically: only the first target is rolled.'}},
-  'pro-b2':{type:'sort',nom:{fr:'Éboulement',en:'Rockslide'},
-    effet:{fr:'Nouveau sort : 2 Éclats, zone 3 × 3 à portée 5, d6 à chaque créature (un jet par créature) ; la zone devient terrain difficile jusqu’à ton prochain tour.',
-           en:'New spell: 2 Shards, 3 × 3 area within range 5, d6 to each creature (one roll per creature); the area becomes difficult terrain until your next turn.'}},
+    effet:{fr:'Les rebonds de tes sorts de foudre (Décharge, Orage et leurs améliorations) touchent automatiquement : seule la première cible fait un jet.',
+           en:'The bounces of your lightning spells (Static jolt, Thunderstorm and their upgrades) hit automatically: only the first target is rolled.'}},
+  'pro-b2':{type:'sort',cout:4,nom:{fr:'Éboulement',en:'Rockslide'},
+    effet:{fr:'Nouveau sort : 4 Éclats, zone 3 × 3 à portée 5, d10 à chaque créature (un jet par créature) ; la zone devient terrain difficile jusqu’à ton prochain tour.',
+           en:'New spell: 4 Shards, 3 × 3 area within range 5, d10 to each creature (one roll per creature); the area becomes difficult terrain until your next turn.'}},
   'pro-c1':{type:'explo',nom:{fr:'Cœur de lanterne',en:'Lantern heart'},
     effet:{fr:'Exploration, 1 fois par mission, 1 action : tu verses jusqu’à 4 Éclats dans la grande lanterne, qui regagne autant de charges.',
            en:'Exploration, once per mission, 1 action: you pour up to 4 Shards into the great lantern, which regains as many charges.'}},
-  'pro-c2':{type:'amel',nom:{fr:'Gel',en:'Deep freeze'},
-    effet:{fr:'Éclat de givre (ou Flocon) passe à d8 et immobilise la cible jusqu’à la fin de son prochain tour. Contre un boss : −2 en déplacement seulement.',
-           en:'Frost shard (or Snowflake) becomes d8 and roots the target until the end of its next turn. Against a boss: only −2 movement.'}},
-  'coe-a1':{type:'amel',nom:{fr:'Fournaise',en:'Furnace'},
-    effet:{fr:'Lance de feu coûte 1 Éclat au lieu de 2, et la cible brûle : elle subit d6 au début de son prochain tour.',
-           en:'Fire lance costs 1 Shard instead of 2, and the target burns: it takes d6 at the start of its next turn.'}},
+  'pro-c2':{type:'amel',cout:2,nom:{fr:'Gel',en:'Deep freeze'},
+    effet:{fr:'Éclat de givre (ou Flocon) coûte désormais 2 Éclats : d10, et la cible est immobilisée jusqu’à la fin de son prochain tour. Contre un boss : −2 en déplacement seulement.',
+           en:'Frost shard (or Snowflake) now costs 2 Shards: d10, and the target is rooted until the end of its next turn. Against a boss: only −2 movement.'}},
+  'coe-a1':{type:'amel',cout:2,nom:{fr:'Fournaise',en:'Furnace'},
+    effet:{fr:'Lance de feu coûte 2 Éclats au lieu de 3, et la cible brûle : elle subit d6 au début de son prochain tour.',
+           en:'Fire lance costs 2 Shards instead of 3, and the target burns: it takes d6 at the start of its next turn.'}},
   'coe-a2':{type:'passif',nom:{fr:'Coup de grâce',en:'Finishing blow'},
     effet:{fr:'1 fois par tour, quand ton sort à une seule cible met une créature à terre, tu relances aussitôt le même sort sur une autre cible à portée, sans action ni Éclat.',
            en:'Once per turn, when your single-target spell takes a creature down, you immediately recast the same spell on another target in range, with no action or Shard.'}},
-  'coe-b1':{type:'amel',nom:{fr:'Orage',en:'Thunderstorm'},
-    effet:{fr:'Décharge (et ses améliorations) : tous ses jets passent à d8, +2 rebonds, et chaque rebond peut aller jusqu’à 4 cases.',
-           en:'Static jolt (and its upgrades): all its rolls become d8, +2 bounces, and each bounce can reach up to 4 squares.'}},
+  'coe-b1':{type:'sort',cout:5,nom:{fr:'Orage',en:'Thunderstorm'},
+    effet:{fr:'Nouveau sort : 5 Éclats, portée 6 : d8 à la cible, puis jusqu’à 5 rebonds de d8 sur des créatures différentes, chacune à 4 cases au plus de la précédente. Décharge reste dans ta main.',
+           en:'New spell: 5 Shards, range 6: d8 to the target, then up to 5 bounces of d8 on different creatures, each within 4 squares of the previous one. Static jolt stays in your hand.'}},
   'coe-b2':{type:'passif',nom:{fr:'Avalanche',en:'Avalanche'},
-    effet:{fr:'Tes sorts de zone touchent automatiquement chaque créature de la zone (plus de jet), et leur zone grandit d’une rangée (2 × 3 → 3 × 3, 3 × 3 → 3 × 4).',
-           en:'Your area spells automatically hit every creature in the area (no roll), and their area grows by one row (2 × 3 → 3 × 3, 3 × 3 → 3 × 4).'}},
+    effet:{fr:'Tes sorts de zone touchent automatiquement chaque créature de la zone (plus de jet), et leur zone grandit d’une rangée (2 × 2 → 2 × 3, 3 × 3 → 3 × 4).',
+           en:'Your area spells automatically hit every creature in the area (no roll), and their area grows by one row (2 × 2 → 2 × 3, 3 × 3 → 3 × 4).'}},
   'coe-c1':{type:'passif',nom:{fr:'Débordement',en:'Overflow'},
     effet:{fr:'1 fois par combat, sans action : tu regagnes 3 Éclats (sans dépasser ton maximum).',
            en:'Once per fight, without an action: you regain 3 Shards (up to your maximum).'}},
-  'coe-c2':{type:'sort',nom:{fr:'Armure de givre',en:'Frost armor'},
-    effet:{fr:'Nouveau sort : 1 Éclat, toi ou un allié à 4 cases, +2 Défense tout le combat (une seule active à la fois). La 1re créature qui le touche au contact a −2 en déplacement à son prochain tour.',
-           en:'New spell: 1 Shard, you or an ally within 4 squares, +2 Defense for the whole fight (only one active at a time). The first creature that hits them in melee gets −2 movement on its next turn.'}},
-  'pou-a':{type:'pouvoir',nom:{fr:'Nova',en:'Nova'},
-    effet:{fr:'Pouvoir, 1 fois par combat, 1 action : une cible à 8 cases subit 3d12, sans jet pour toucher.',
-           en:'Power, once per fight, 1 action: one target within 8 squares takes 3d12, no attack roll.'}},
-  'pou-b':{type:'pouvoir',nom:{fr:'Tempête élémentaire',en:'Elemental storm'},
-    effet:{fr:'Pouvoir, 1 fois par combat, 1 action : toutes les créatures à 2 cases d’un point à portée 6 subissent d8, sans jet, et ont −2 en déplacement à leur prochain tour.',
-           en:'Power, once per fight, 1 action: every creature within 2 squares of a point within range 6 takes d8, no roll, and gets −2 movement on its next turn.'}},
-  'pou-c':{type:'pouvoir',nom:{fr:'Avatar',en:'Avatar'},
-    effet:{fr:'Pouvoir, 1 fois par combat, sans action : pendant ce tour et le suivant, chacun de tes sorts reçoit la Surcharge sans payer d’Éclat de plus, et tu as +2 Défense.',
-           en:'Power, once per fight, without an action: this turn and the next, each of your spells gets Overcharge without paying the extra Shard, and you have +2 Defense.'}}
+  'coe-c2':{type:'sort',cout:2,nom:{fr:'Armure de givre',en:'Frost armor'},
+    effet:{fr:'Nouveau sort : 2 Éclats, toi et un allié à 4 cases, +2 Défense tout le combat (une seule Armure de givre active à la fois). La 1re créature qui touche l’un de vous au contact a −2 en déplacement à son prochain tour.',
+           en:'New spell: 2 Shards, you and one ally within 4 squares, +2 Defense for the whole fight (only one Frost armor active at a time). The first creature that hits either of you in melee gets −2 movement on its next turn.'}},
+  'pou-a':{type:'pouvoir',cout:6,nom:{fr:'Nova',en:'Nova'},
+    effet:{fr:'Pouvoir, 1 fois par combat, 6 Éclats, 1 action : une cible à 8 cases subit 5d12, sans jet pour toucher.',
+           en:'Power, once per fight, 6 Shards, 1 action: one target within 8 squares takes 5d12, no attack roll.'}},
+  'pou-b':{type:'pouvoir',cout:6,nom:{fr:'Tempête élémentaire',en:'Elemental storm'},
+    effet:{fr:'Pouvoir, 1 fois par combat, 6 Éclats, 1 action : toutes les créatures à 2 cases d’un point à portée 6 subissent 2d8, sans jet, et ont −2 en déplacement à leur prochain tour.',
+           en:'Power, once per fight, 6 Shards, 1 action: every creature within 2 squares of a point within range 6 takes 2d8, no roll, and gets −2 movement on its next turn.'}},
+  'pou-c':{type:'pouvoir',cout:6,nom:{fr:'Avatar',en:'Avatar'},
+    effet:{fr:'Pouvoir, 1 fois par combat, 6 Éclats, sans action : pendant ce tour et les 2 suivants, tes sorts coûtent 1 Éclat de moins (1 au minimum) et reçoivent la Surcharge sans payer d’Éclat de plus ; tu as +2 Défense.',
+           en:'Power, once per fight, 6 Shards, without an action: this turn and the next 2, your spells cost 1 Shard less (minimum 1) and get Overcharge without paying the extra Shard; you have +2 Defense.'}}
 };
 
 /* Arbres types pour les simulations (ordre d'achat, du niveau 2 au niveau 20). */
@@ -229,7 +229,7 @@ function bridgeEnds(n){ const m={AB:['lis-a','lis-b'],BC:['lis-b','lis-c'],CA:['
 /* ============ Textes de la page ============ */
 const T = {
   title:{fr:'Élémentaliste — arbre de progression',en:'Elementalist — progression tree'},
-  sub:{fr:'Maquette de travail · cadre commun v0.1 · clique un nœud pour voir son effet',en:'Working mock-up · shared framework v0.1 · click a node to see its effect'},
+  sub:{fr:'Maquette de travail · cadre commun v0.1 · 💎 = coût en Éclats · clique un nœud pour voir son effet',en:'Working mock-up · shared framework v0.1 · 💎 = Shard cost · click a node to see its effect'},
   root:{fr:'Racine',en:'Root'}, bridge:{fr:'Passerelle',en:'Bridge'},
   prereq:{fr:'Prérequis',en:'Prerequisites'}, none:{fr:'aucun',en:'none'},
   oneOf:{fr:'l’un de',en:'one of'}, pick:{fr:'Clique un nœud pour voir son détail.',en:'Click a node to see its details.'},
@@ -288,7 +288,7 @@ function render(){
     const pp=document.createElement('span'); pp.className='pp'; pp.textContent=`${fmt(n.pp)} PP`;
     top.append(vo,pp);
     const nm=document.createElement('div'); nm.className='nm'; nm.textContent=tr(n.nom);
-    const ty=document.createElement('div'); ty.className='ty'; ty.textContent=tr(TYPES[n.type]);
+    const ty=document.createElement('div'); ty.className='ty'; ty.textContent=tr(TYPES[n.type])+(n.cout?` · ${n.cout} 💎`:'');
     d.append(top,nm,ty);
     if(order){ const i=order.indexOf(n.id);
       if(i<0) d.classList.add('off');
@@ -339,7 +339,7 @@ function drawInfo(){
   const n=byId[SEL];
   h.textContent=`${tr(n.nom)}  ·  ${voieLabel(n)}`; h.style.color=color(n.br);
   const meta=document.createElement('p'); meta.className='muted';
-  meta.textContent=`${n.id} · ${tr(TYPES[n.type])} · ${fmt(n.pp)} PP`;
+  meta.textContent=`${n.id} · ${tr(TYPES[n.type])}`+(n.cout?` · ${n.cout} ${tr({fr:'Éclat'+(n.cout>1?'s':''),en:'Shard'+(n.cout>1?'s':'')})}`:'')+` · ${fmt(n.pp)} PP`;
   p.textContent=tr(n.effet)||'—';
   const pr=document.createElement('p'); pr.className='muted';
   const ps=n.bridge?bridgeEnds(n):parents(n);
