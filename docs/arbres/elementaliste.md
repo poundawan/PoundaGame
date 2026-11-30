@@ -258,8 +258,8 @@ niveau dans l'ordre ci-dessus (niveau 1 : aucun nœud, 4 sorts de départ).
    plus haute version).
 7. **Nova** (5d12 ≈ 32,5) dépasse largement les PV du Lumivore de la mission 1 (23 PV à 2 héros).
    Ce sera à recaler sur les boss du Cœur du Voile quand ils existeront.
-8. **Pouvoirs à 6 Éclats** : c'est un choix propre à l'Élémentaliste (sa réserve monte à 11–12).
-   Le cadre ne dit rien sur le coût des pouvoirs. Les autres classes devront choisir : pouvoir
-   gratuit ou payant. Pour des classes à petite réserve (Rempart : 4 Éclats), 6 serait impossible.
+8. **Pouvoirs payants** : réglé le 2026-11-30. La règle de coût est maintenant commune à tous les
+   arbres (cadre §4) : pouvoirs à 4–6 Éclats selon la classe, 6 pour l'Élémentaliste. Voir
+   [couts-communs.md](couts-communs.md).
 9. **Économe** vaut plus qu'avant, car plus de sorts coûtent 2 Éclats ou plus : à surveiller en
    simulation.
