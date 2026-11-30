@@ -33,6 +33,10 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0}
 .node.ghost{opacity:.45;cursor:default}
 .node.root{--c:var(--gold)}
 .node.power{border-width:3px;background:#1e1a10}
+.node.dim{opacity:.28}
+.lvl{position:absolute;top:-10px;right:-10px;background:var(--fg);color:var(--bg);border-radius:999px;font-size:11px;font-weight:700;padding:1px 6px}
+.bbtn{font:inherit;font-size:13px;background:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.bbtn[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .badge{display:inline-block;font-size:10px;border:1px solid var(--muted);border-radius:999px;padding:0 6px;margin-top:3px;color:var(--muted)}
 #detail{max-width:1240px;margin:8px auto 24px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 #detail h2{margin:0 0 4px;font-size:18px}
@@ -55,6 +59,7 @@ h3{max-width:1240px;margin:20px auto 0;padding:0 20px;font-size:16px}
  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 </header>
 <div class="legend" id="legend"></div>
+<div class="legend" id="builds"></div>
 <div class="scroll"><div class="tree" id="tree"><svg id="links" width="1240" height="800" aria-hidden="true"></svg></div></div>
 <section id="detail" aria-live="polite"></section>
 <h3><span data-l="fr">Budget par palier</span><span data-l="en" hidden>Budget per tier</span></h3>
@@ -67,59 +72,112 @@ const BRANCHES={
  B:{fr:"Voie du Marionnettiste",en:"Puppeteer's Path",style_fr:"Déplacer les autres : échanger, tirer, repousser alliés et créatures.",style_en:"Moving others: swap, pull, push allies and creatures."},
  C:{fr:"Voie de la Lame",en:"Path of the Blade",style_fr:"Dégâts d'ombre à mi-distance, surtout depuis les cases d'ombre.",style_en:"Shadow damage at mid-range, especially from shadow squares."}
 };
-const TYPES={sort:{fr:"Nouveau sort",en:"New spell"},amelio:{fr:"Amélioration",en:"Upgrade"},passif:{fr:"Passif",en:"Passive"},explo:{fr:"Exploration",en:"Exploration"},talent:{fr:"Talent",en:"Talent"},pouvoir:{fr:"Pouvoir",en:"Power"}};
+const TYPES={sort:{fr:"Nouveau sort",en:"New spell"},amel:{fr:"Amélioration",en:"Upgrade"},passif:{fr:"Passif",en:"Passive"},explo:{fr:"Exploration",en:"Exploration"},talent:{fr:"Talent",en:"Talent"},pouvoir:{fr:"Pouvoir",en:"Power"}};
 const TIERS={racine:{fr:"Racine",en:"Root",lvl:"2",cible:1},lisiere:{fr:"Lisière",en:"Edge",lvl:"3–5",cible:1},penombre:{fr:"Pénombre",en:"Twilight",lvl:"6–10",cible:1.5},profondeurs:{fr:"Profondeurs",en:"Depths",lvl:"11–15",cible:2},coeur:{fr:"Cœur du Voile",en:"Heart of the Veil",lvl:"16–20",cible:2.5},pouvoir:{fr:"Pouvoir",en:"Power",lvl:"18+",cible:5}};
 /* voie : A, B, C (Lisière), ab/bc/ca (passerelles), A1…C2 (paliers), A/B/C (pouvoirs) */
 const NODES=[
  {id:"racine",palier:"racine",voie:"",type:"talent",pp:1,nom:"Ombre filante",nom_en:"Fleeting Shadow",
   effet:"1 fois par tour, juste après avoir lancé un sort de placement (Pas d'ombre, Échange d'ombres, Ombre tirée), il glisse de 1 case sans action.",
   effet_en:"Once per turn, right after casting a positioning spell (Shadow Step, Shadow Swap, Shadow Pull), he slides 1 square without an action.",prereq:[]},
- {id:"l-a",palier:"lisiere",voie:"A",prereq:["racine"]},
- {id:"l-ab",palier:"lisiere",voie:"ab",prereq:["l-a","l-b"]},
- {id:"l-b",palier:"lisiere",voie:"B",type:"sort",pp:1,nom:"Ombre tirée",nom_en:"Shadow Pull",
+ {id:"lis-a",palier:"lisiere",voie:"A",prereq:["racine"]},
+ {id:"lis-ab",palier:"lisiere",voie:"ab",prereq:["lis-a","lis-b"]},
+ {id:"lis-b",palier:"lisiere",voie:"B",type:"sort",pp:1,nom:"Ombre tirée",nom_en:"Shadow Pull",
   effet:"Nouveau sort (1 Éclat, portée 4, jet) : la cible est tirée de 3 cases vers lui.",
   effet_en:"New spell (1 Shard, range 4, roll): the target is pulled 3 squares toward him.",prereq:["racine"]},
- {id:"l-bc",palier:"lisiere",voie:"bc",prereq:["l-b","l-c"]},
- {id:"l-c",palier:"lisiere",voie:"C",prereq:["racine"]},
- {id:"l-ca",palier:"lisiere",voie:"ca",prereq:["l-c","l-a"]},
- ...["penombre","profondeurs","coeur"].flatMap((t,i)=>["A1","A2","B1","B2","C1","C2"].map(v=>({id:["p","f","c"][i]+"-"+v.toLowerCase(),palier:t,voie:v}))),
- {id:"pouvoir-a",palier:"pouvoir",voie:"A"},{id:"pouvoir-b",palier:"pouvoir",voie:"B"},{id:"pouvoir-c",palier:"pouvoir",voie:"C"}
+ {id:"lis-bc",palier:"lisiere",voie:"bc",prereq:["lis-b","lis-c"]},
+ {id:"lis-c",palier:"lisiere",voie:"C",prereq:["racine"]},
+ {id:"lis-ca",palier:"lisiere",voie:"ca",prereq:["lis-c","lis-a"]},
+ ...["penombre","profondeurs","coeur"].flatMap((t,i)=>["A1","A2","B1","B2","C1","C2"].map(v=>({id:["pen","pro","coe"][i]+"-"+v.toLowerCase(),palier:t,voie:v}))),
+ {id:"pou-a",palier:"pouvoir",voie:"A"},{id:"pou-b",palier:"pouvoir",voie:"B"},{id:"pou-c",palier:"pouvoir",voie:"C"}
 ];
 /* Contenu des nœuds, ajouté au fil des choix */
 const FILL={
- "l-a":{type:"amelio",pp:1,nom:"Pas allongé",nom_en:"Long Step",
+ "lis-a":{type:"amel",pp:1,nom:"Pas allongé",nom_en:"Long Step",
   effet:"Pas d'ombre : portée 4 → 6 cases.",effet_en:"Shadow Step: range 4 → 6 squares."},
- "l-c":{type:"amelio",pp:1,nom:"Lame affûtée",nom_en:"Honed Blade",
+ "lis-c":{type:"amel",pp:1,nom:"Lame affûtée",nom_en:"Honed Blade",
   effet:"Lame d'ombre : d6 → d8.",effet_en:"Shadow Blade: d6 → d8."},
- "l-ab":{type:"explo",pp:1,nom:"Passage d'ombre",nom_en:"Shadow Passage",
+ "lis-ab":{type:"explo",pp:1,nom:"Passage d'ombre",nom_en:"Shadow Passage",
   effet:"Exploration, 1 fois par tuile : Pas d'ombre sans Éclat, en emmenant un allié adjacent (franchir un obstacle, atteindre un point de fouille isolé).",
   effet_en:"Exploration, once per tile: Shadow Step costs no Shard and brings an adjacent ally along (cross an obstacle, reach an isolated search spot)."},
- "l-bc":{type:"passif",pp:1,nom:"Coup bas",nom_en:"Low Blow",
+ "lis-bc":{type:"passif",pp:1,nom:"Coup bas",nom_en:"Low Blow",
   effet:"Une créature qu'il vient de déplacer (Échange d'ombres, Ombre tirée) : +2 pour la toucher avec Lame d'ombre ce tour.",
   effet_en:"A creature he has just moved (Shadow Swap, Shadow Pull): +2 to hit it with Shadow Blade this turn."},
- "l-ca":{type:"explo",pp:1,nom:"Œil de nuit",nom_en:"Night Eye",
+ "lis-ca":{type:"explo",pp:1,nom:"Œil de nuit",nom_en:"Night Eye",
   effet:"Exploration : +2 aux tests de fouille et contre les pièges.",effet_en:"Exploration: +2 to search tests and against traps."}
 };
 Object.assign(FILL,{
- "p-a1":{type:"passif",pp:1.5,nom:"Frappe-éclair",nom_en:"Flash Strike",
+ "pen-a1":{type:"passif",pp:1.5,nom:"Frappe-éclair",nom_en:"Flash Strike",
   effet:"Une Lame d'ombre lancée juste après un Pas d'ombre : +2 pour toucher et +1 dégât.",
   effet_en:"A Shadow Blade cast right after a Shadow Step: +2 to hit and +1 damage."},
- "p-a2":{type:"passif",pp:1.5,nom:"Repli d'ombre",nom_en:"Shadow Retreat",
+ "pen-a2":{type:"passif",pp:1.5,nom:"Repli d'ombre",nom_en:"Shadow Retreat",
   effet:"1 fois par combat, quand une créature l'attaque : il se téléporte de 2 cases avant le jet, l'attaque est perdue.",
   effet_en:"Once per fight, when a creature attacks him: he teleports 2 squares before the roll and the attack is lost."},
- "p-b1":{type:"amelio",pp:1.5,nom:"Échange salvateur",nom_en:"Saving Swap",
+ "pen-b1":{type:"amel",pp:1.5,nom:"Échange salvateur",nom_en:"Saving Swap",
   effet:"Échange d'ombres peut aussi échanger deux autres personnages à portée (alliés ou créature), pas seulement lui.",
   effet_en:"Shadow Swap can also swap two other characters in range (allies or a creature), not only himself."},
- "p-b2":{type:"amelio",pp:1.5,nom:"Ombre repoussante",nom_en:"Repelling Shadow",
+ "pen-b2":{type:"amel",pp:1.5,nom:"Ombre repoussante",nom_en:"Repelling Shadow",
   effet:"Ombre tirée peut aussi repousser de 3 cases ; une cible poussée contre un obstacle subit d4.",
   effet_en:"Shadow Pull can also push 3 squares; a target pushed into an obstacle takes d4."},
- "p-c1":{type:"sort",pp:1.5,nom:"Lame jumelle",nom_en:"Twin Blade",
+ "pen-c1":{type:"sort",pp:1.5,nom:"Lame jumelle",nom_en:"Twin Blade",
   effet:"Nouveau sort (2 Éclats, portée 2, jet) : deux Lames d'ombre contre deux créatures différentes.",
   effet_en:"New spell (2 Shards, range 2, roll): two Shadow Blades against two different creatures."},
- "p-c2":{type:"passif",pp:1.5,nom:"Lame tapie",nom_en:"Lurking Blade",
+ "pen-c2":{type:"passif",pp:1.5,nom:"Lame tapie",nom_en:"Lurking Blade",
   effet:"Depuis une case d'ombre, Lame d'ombre a +2 pour toucher et +1 de portée.",
   effet_en:"From a shadow square, Shadow Blade gets +2 to hit and +1 range."}
 });
+Object.assign(FILL,{
+ "pro-a1":{type:"amel",pp:2,nom:"Pas tranchant",nom_en:"Cutting Step",
+  effet:"Pas d'ombre inflige d4 à chaque créature adjacente à sa case d'arrivée.",
+  effet_en:"Shadow Step deals d4 to every creature adjacent to his landing square."},
+ "pro-a2":{type:"sort",pp:2,nom:"Voile d'ombre",nom_en:"Shadow Veil",
+  effet:"Nouveau sort (1 Éclat, auto) : lui et un allié adjacent ont −3 pour être touchés jusqu'à son prochain tour.",
+  effet_en:"New spell (1 Shard, auto): he and an adjacent ally are −3 to be hit until his next turn."},
+ "pro-b1":{type:"passif",pp:2,nom:"Ombre gardienne",nom_en:"Guardian Shadow",
+  effet:"1 fois par combat, quand un allié à 4 cases va être attaqué : Échange d'ombres gratuit (sans action ni Éclat), il prend sa place et l'attaque le vise à −2.",
+  effet_en:"Once per fight, when an ally within 4 squares is about to be attacked: a free Shadow Swap (no action, no Shard); he takes their place and the attack targets him at −2."},
+ "pro-b2":{type:"amel",pp:2,nom:"Échange forcé",nom_en:"Forced Swap",
+  effet:"Une créature échangée (Échange d'ombres) ou tirée/repoussée (Ombre tirée) perd son prochain déplacement.",
+  effet_en:"A creature swapped (Shadow Swap) or pulled/pushed (Shadow Pull) loses its next move."},
+ "pro-c1":{type:"passif",pp:2,nom:"Curée",nom_en:"Quarry",
+  effet:"Contre une créature qu'il a déplacée ce tour ou qui est à moitié PV ou moins : ses Lames ont +1 cran de dé et +1 pour toucher.",
+  effet_en:"Against a creature he moved this turn or at half HP or less: his Blades get +1 die step and +1 to hit."},
+ "pro-c2":{type:"sort",pp:2,nom:"Gerbe d'ombre",nom_en:"Shadow Burst",
+  effet:"Nouveau sort (2 Éclats, portée 3, jet) : d6 à chaque créature sur une case d'ombre dans une zone de 3 × 3 cases.",
+  effet_en:"New spell (2 Shards, range 3, roll): d6 to each creature on a shadow square in a 3 × 3 area."}
+});
+Object.assign(FILL,{
+ "coe-a1":{type:"passif",pp:2.5,nom:"Pas en chaîne",nom_en:"Chain Step",
+  effet:"Quand sa Lame met une créature à 0 PV : Pas d'ombre gratuit (sans action ni Éclat), 1 fois par tour.",
+  effet_en:"When his Blade drops a creature to 0 HP: a free Shadow Step (no action, no Shard), once per turn."},
+ "coe-a2":{type:"explo",pp:2.5,nom:"Marche-brume",nom_en:"Mistwalker",
+  effet:"Il ne perd pas de Souffle hors de la lumière. En exploration, il peut aller seul jusqu'à 2 tuiles de la lanterne pour fouiller ou repérer.",
+  effet_en:"He loses no Breath outside the light. While exploring, he can go alone up to 2 tiles from the lantern to search or scout."},
+ "coe-b1":{type:"sort",pp:2.5,nom:"Refuge d'ombre",nom_en:"Shadow Haven",
+  effet:"Nouveau sort (2 Éclats, auto) : jusqu'à 3 alliés à 6 cases se téléportent sur des cases adjacentes à lui.",
+  effet_en:"New spell (2 Shards, auto): up to 3 allies within 6 squares teleport to squares adjacent to him."},
+ "coe-b2":{type:"sort",pp:2.5,nom:"Prison d'ombre",nom_en:"Shadow Prison",
+  effet:"Nouveau sort (2 Éclats, portée 4, jet) : une créature (pas un boss) quitte le plateau jusqu'à la fin de son prochain tour, puis revient à sa place (ou à la case libre la plus proche).",
+  effet_en:"New spell (2 Shards, range 4, roll): a creature (not a boss) leaves the board until the end of its next turn, then returns to its square (or the nearest free one)."},
+ "coe-c1":{type:"amel",pp:2.5,nom:"Lame du Voile",nom_en:"Veil Blade",
+  effet:"Lame d'ombre d8 → d10, et Lame jumelle d6 → d8.",effet_en:"Shadow Blade d8 → d10, and Twin Blade d6 → d8."},
+ "coe-c2":{type:"amel",pp:2.5,nom:"Nuit tranchante",nom_en:"Cutting Night",
+  effet:"Gerbe d'ombre d6 → d8 ; les cases adjacentes à lui comptent comme cases d'ombre.",
+  effet_en:"Shadow Burst d6 → d8; squares adjacent to him count as shadow squares."},
+ "pou-a":{type:"pouvoir",pp:5,nom:"Mille pas",nom_en:"Thousand Steps",
+  effet:"1 fois par combat, jusqu'à la fin du tour : ses Pas d'ombre ne coûtent ni Éclat ni action, et chacun peut être suivi d'une Lame d'ombre gratuite (3 au plus).",
+  effet_en:"Once per fight, until the end of the turn: his Shadow Steps cost no Shard and no action, and each can be followed by a free Shadow Blade (3 at most)."},
+ "pou-b":{type:"pouvoir",pp:5,nom:"Ballet d'ombres",nom_en:"Shadow Ballet",
+  effet:"1 fois par combat : il déplace de 3 cases au plus chaque allié et chaque créature non-boss à 6 cases. Les créatures déplacées ont −2 en Défense jusqu'à la fin du round.",
+  effet_en:"Once per fight: he moves every ally and every non-boss creature within 6 squares up to 3 squares each. Moved creatures get −2 Defense until the end of the round."},
+ "pou-c":{type:"pouvoir",pp:5,nom:"Éclipse",nom_en:"Eclipse",
+  effet:"1 fois par combat, coûte 1 charge de lanterne : jusqu'à son prochain tour, toute la tuile compte comme cases d'ombre, et sa Lame d'ombre frappe chaque créature à 3 cases.",
+  effet_en:"Once per fight, costs 1 lantern charge: until his next turn, the whole tile counts as shadow squares, and his Shadow Blade hits every creature within 3 squares."}
+});
+/* Arbres types pour les simulations : [niveau, id] */
+const BUILDS={
+ spe:{fr:"Spécialisé : Voie du Pas",en:"Specialised: Path of the Step",pts:[[2,"racine"],[3,"lis-a"],[4,"lis-ab"],[5,"lis-ca"],[6,"pen-a1"],[7,"pen-a2"],[8,"pen-b1"],[9,"pen-c2"],[10,"lis-c"],[11,"pro-a1"],[12,"pro-a2"],[13,"pro-c2"],[14,"pro-b1"],[15,"pro-c1"],[16,"coe-a1"],[17,"coe-a2"],[18,"pou-a"],[19,"coe-c2"],[20,"coe-b1"]]},
+ mix:{fr:"Mélangé : Marionnettiste et Lame",en:"Mixed: Puppeteer and Blade",pts:[[2,"racine"],[3,"lis-b"],[4,"lis-c"],[5,"lis-bc"],[6,"pen-b2"],[7,"pen-c1"],[8,"pen-b1"],[9,"pen-c2"],[10,"lis-ca"],[11,"pro-b2"],[12,"pro-c1"],[13,"pro-b1"],[14,"pro-c2"],[15,"pro-a2"],[16,"coe-b2"],[17,"coe-c1"],[18,"pou-b"],[19,"coe-c2"],[20,"coe-b1"]]}
+};
 const VOIES={A1:{fr:"Frappe-éclair",en:"Flash Strike"},A2:{fr:"Esquive",en:"Evasion"},B1:{fr:"Gardien",en:"Warden"},B2:{fr:"Geôlier",en:"Jailer"},C1:{fr:"Traque",en:"Hunt"},C2:{fr:"Ombres tranchantes",en:"Cutting Shadows"}};
 NODES.forEach(n=>Object.assign(n,FILL[n.id]||{}));
 /* ===== Mise en page ===== */
@@ -137,12 +195,26 @@ const PREV={penombre:"lisiere",profondeurs:"penombre",coeur:"profondeurs"};
 const LIS_FEED={A1:["A","ca"],A2:["A","ab"],B1:["B","ab"],B2:["B","bc"],C1:["C","bc"],C2:["C","ca"]};
 function feeders(n){
  if(n.palier==="lisiere")return n.voie.length===1?["racine"]:[];
- if(n.palier==="penombre")return LIS_FEED[n.voie].map(v=>"l-"+v.toLowerCase());
- if(n.palier==="pouvoir")return["1","2"].map(k=>"c-"+(n.voie+k).toLowerCase());
- const i=RING.indexOf(n.voie),p={profondeurs:"p",coeur:"f"}[n.palier];
+ if(n.palier==="penombre")return LIS_FEED[n.voie].map(v=>"lis-"+v.toLowerCase());
+ if(n.palier==="pouvoir")return["1","2"].map(k=>"coe-"+(n.voie+k).toLowerCase());
+ const i=RING.indexOf(n.voie),p={profondeurs:"pen",coeur:"pro"}[n.palier];
  return[RING[(i+5)%6],n.voie,RING[(i+1)%6]].map(v=>p+"-"+v.toLowerCase());
 }
-let LANG="fr",SEL=null;
+let LANG="fr",SEL=null,BUILD=null;
+/* vérifie qu'un arbre type respecte le cadre : niveau du palier, accès, pouvoir */
+const OPEN={racine:2,lisiere:3,penombre:6,profondeurs:11,coeur:16,pouvoir:18};
+function branchOf(n){if(n.palier==="racine")return[];const v=n.voie;if(v.length===2&&v===v.toLowerCase())return[v[0].toUpperCase(),v[1].toUpperCase()];return[v[0]];}
+function checkBuild(b){const own=new Set(),err=[];
+ b.pts.forEach(([lv,id])=>{const n=byId[id];if(!n){err.push(id+" ?");return;}
+  if(lv<OPEN[n.palier])err.push(`${id} : niveau ${lv} < ${OPEN[n.palier]}`);
+  if(own.has(id))err.push(id+" en double");
+  const f=n.palier==="racine"?[]:n.palier==="lisiere"&&n.voie.length===2?n.prereq:feeders(n);
+  if(f.length&&!f.some(x=>own.has(x)))err.push(`${id} : accès manquant (${f.join(", ")})`);
+  if(n.palier==="pouvoir"){const k=NODES.filter(m=>own.has(m.id)&&branchOf(m).includes(n.voie)).length;if(k<5)err.push(`${id} : ${k} nœuds dans la branche`);
+   if(b.pts.some(([,o])=>o!==id&&byId[o].palier==="pouvoir"))err.push("plus d'un pouvoir");}
+  own.add(id);});
+ if(b.pts.length!==19)err.push(b.pts.length+" points au lieu de 19");return err;}
+function L(o){return LANG==="en"?o.en:o.fr;}
 function t(o,k){return LANG==="en"?(o[k+"_en"]??o[k]):o[k];}
 function fmt(x){return LANG==="fr"?String(x).replace(".",","):String(x);}
 function draw(){
@@ -152,7 +224,7 @@ function draw(){
   p.setAttribute("x1",a[0]);p.setAttribute("y1",a[1]);p.setAttribute("x2",b[0]);p.setAttribute("y2",b[1]);
   p.setAttribute("stroke",c);p.setAttribute("stroke-width","2");p.setAttribute("opacity",".55");if(dash)p.setAttribute("stroke-dasharray","5 5");svg.appendChild(p);};
  NODES.forEach(n=>{
-  if(n.palier==="lisiere"&&n.voie.length===2){const [a,b]=n.voie.split("");line(pos(byId["l-"+a]),pos(n),COL[a.toUpperCase()],1);line(pos(n),pos(byId["l-"+b]),COL[b.toUpperCase()],1);}
+  if(n.palier==="lisiere"&&n.voie.length===2){const [a,b]=n.voie.split("");line(pos(byId["lis-"+a]),pos(n),COL[a.toUpperCase()],1);line(pos(n),pos(byId["lis-"+b]),COL[b.toUpperCase()],1);}
   feeders(n).forEach(f=>{const src=byId[f];if(!src)return;const s=pos(src),d=pos(n);
    const wrap=(n.voie==="A1"&&(src.voie==="C2"||src.voie==="ca"))||(n.voie==="C2"&&src.voie==="A1");
    if(wrap){/* lien qui fait le tour de l'anneau : renvoi court vers le bord */
@@ -170,29 +242,35 @@ function draw(){
   d.style.left=xy[0]+"px";d.style.top=xy[1]+"px";
   const label=n.palier==="lisiere"&&n.voie.length===2?(LANG==="en"?"bridge ":"passerelle ")+n.voie.toUpperCase().split("").join("–"):n.voie;
   d.innerHTML=`<span class="nm">${n.nom?t(n,"nom"):(LANG==="en"?"to define":"à définir")}</span>`+
-   `<span class="meta">${label?label+" · ":""}${n.type?t(TYPES[n.type],"fr"):"—"}${n.pp!=null?" · "+fmt(n.pp)+" PP":""}</span>`;
+   `<span class="meta">${label?label+" · ":""}${n.type?L(TYPES[n.type]):"—"}${n.pp!=null?" · "+fmt(n.pp)+" PP":""}</span>`;
+  if(BUILD){const hit=BUILDS[BUILD].pts.find(p=>p[1]===n.id);if(hit){const l=document.createElement("span");l.className="lvl";l.textContent=hit[0];d.appendChild(l);}else d.classList.add("dim");}
   if(!ghost){d.tabIndex=0;d.onclick=()=>{SEL=n.id;draw();};d.onkeydown=e=>{if(e.key==="Enter"){SEL=n.id;draw();}};}
   tree.appendChild(d);};
  NODES.forEach(n=>mk(n,pos(n)));
  Object.entries(VOIES).forEach(([k,v])=>{const tx=document.createElementNS("http://www.w3.org/2000/svg","text");
   tx.setAttribute("x",X[k]);tx.setAttribute("y",Y.coeur-40);tx.setAttribute("text-anchor","middle");tx.setAttribute("fill",getComputedStyle(document.documentElement).getPropertyValue("--"+k[0]));
   tx.setAttribute("font-size","12");tx.setAttribute("font-weight","600");tx.textContent=k+" · "+(LANG==="en"?v.en:v.fr);svg.appendChild(tx);});
- legend();detail();budget();
+ legend();builds();detail();budget();
 }
-function legend(){document.getElementById("legend").innerHTML=Object.entries(BRANCHES).map(([k,b])=>`<span><i class="sw" style="background:${COL[k]}"></i><b>${k}</b> ${t(b,"fr")} — ${LANG==="en"?b.style_en:b.style_fr}</span>`).join("")+
+function legend(){document.getElementById("legend").innerHTML=Object.entries(BRANCHES).map(([k,b])=>`<span><i class="sw" style="background:${COL[k]}"></i><b>${k}</b> ${L(b)} — ${LANG==="en"?b.style_en:b.style_fr}</span>`).join("")+
  `<span><i class="sw" style="background:var(--gold)"></i>${LANG==="en"?"Root":"Racine"}</span><span>${LANG==="en"?"Dashed = bridge (counts for both branches)":"Pointillés = passerelle (compte pour les deux branches)"}</span>`;}
+function builds(){const el=document.getElementById("builds");
+ el.innerHTML=`<span>${LANG==="en"?"Sample trees (level of each point):":"Arbres types (niveau de chaque point) :"}</span>`+
+ [["",LANG==="en"?"none":"aucun"],...Object.entries(BUILDS).map(([k,b])=>[k,L(b)])].map(([k,l])=>`<button type="button" class="bbtn" data-b="${k}" aria-pressed="${(BUILD||"")===k}">${l}</button>`).join("")+
+ (BUILD?(()=>{const e=checkBuild(BUILDS[BUILD]);return`<span class="${e.length?"warn":"ok"}">${e.length?e.join(" ; "):(LANG==="en"?"✓ valid under the framework":"✓ conforme au cadre")}</span>`;})():"");
+ el.querySelectorAll(".bbtn").forEach(b=>b.onclick=()=>{BUILD=b.dataset.b||null;draw();});}
 function detail(){const el=document.getElementById("detail");const n=byId[SEL];
  if(!n){el.innerHTML=`<p class="muted">${LANG==="en"?"Select a node to see its details.":"Sélectionne un nœud pour voir sa fiche."}</p>`;return;}
  const pr=(n.palier==="racine"?[]:n.palier==="lisiere"&&n.voie.length===1?["racine"]:n.palier==="lisiere"?n.prereq:feeders(n));
  const nm=id=>byId[id]&&byId[id].nom?t(byId[id],"nom"):id;
  el.innerHTML=`<h2>${n.nom?t(n,"nom"):(LANG==="en"?"To define":"À définir")}</h2>
- <p class="muted">passeombre-${n.id} · ${t(TIERS[n.palier],"fr")} · ${n.voie?(n.voie+(VOIES[n.voie]?" "+(LANG==="en"?VOIES[n.voie].en:VOIES[n.voie].fr):n.voie.length===1&&BRANCHES[n.voie]?" "+t(BRANCHES[n.voie],"fr"):"")):"—"} · ${n.type?t(TYPES[n.type],"fr"):"—"} · ${n.pp!=null?fmt(n.pp)+" PP":"—"} (${LANG==="en"?"target":"cible"} ${fmt(TIERS[n.palier].cible)} PP)</p>
+ <p class="muted">passeombre-${n.id} · ${L(TIERS[n.palier])} · ${n.voie?(n.voie+(VOIES[n.voie]?" "+(LANG==="en"?VOIES[n.voie].en:VOIES[n.voie].fr):n.voie.length===1&&BRANCHES[n.voie]?" "+L(BRANCHES[n.voie]):"")):"—"} · ${n.type?L(TYPES[n.type]):"—"} · ${n.pp!=null?fmt(n.pp)+" PP":"—"} (${LANG==="en"?"target":"cible"} ${fmt(TIERS[n.palier].cible)} PP)</p>
  <p>${n.effet?t(n,"effet"):'<span class="muted">—</span>'}</p>
  <p class="muted">${LANG==="en"?"Access":"Accès"} : ${n.palier==="pouvoir"?(LANG==="en"?"level 18, at least 5 nodes in the branch (bridges count), one of: ":"niveau 18, au moins 5 nœuds dans la branche (passerelles comprises), et l'un de : "):(n.palier==="lisiere"&&n.voie.length===2?(LANG==="en"?"one of: ":"l'un de : "):(pr.length>1?(LANG==="en"?"one of: ":"l'un de : "):""))}${pr.map(nm).join(", ")||"—"}</p>`;}
 function budget(){const rows=["racine","lisiere","penombre","profondeurs","coeur","pouvoir"].map(k=>{const ns=NODES.filter(n=>n.palier===k);const f=ns.filter(n=>n.pp!=null);
  const sum=f.reduce((s,n)=>s+n.pp,0);const cible=TIERS[k].cible*ns.length;const moy=f.length?sum/f.length:null;
  const ecart=moy!=null?Math.round((moy/TIERS[k].cible-1)*100):null;
- return`<tr><td>${t(TIERS[k],"fr")}</td><td>${f.length}/${ns.length}</td><td>${fmt(sum)}</td><td>${fmt(cible)}</td><td>${moy!=null?fmt(+moy.toFixed(2)):"—"}</td><td class="${ecart==null?"":Math.abs(ecart)<=10?"ok":"warn"}">${ecart==null?"—":(ecart>0?"+":"")+ecart+" %"}</td></tr>`;}).join("");
+ return`<tr><td>${L(TIERS[k])}</td><td>${f.length}/${ns.length}</td><td>${fmt(sum)}</td><td>${fmt(cible)}</td><td>${moy!=null?fmt(+moy.toFixed(2)):"—"}</td><td class="${ecart==null?"":Math.abs(ecart)<=10?"ok":"warn"}">${ecart==null?"—":(ecart>0?"+":"")+ecart+" %"}</td></tr>`;}).join("");
  document.getElementById("budget").innerHTML=`<thead><tr><th>${LANG==="en"?"Tier":"Palier"}</th><th>${LANG==="en"?"Filled":"Remplis"}</th><th>${LANG==="en"?"Sum PP":"Somme PP"}</th><th>${LANG==="en"?"Target (all nodes)":"Cible (tous les nœuds)"}</th><th>${LANG==="en"?"Avg per node":"Moyenne par nœud"}</th><th>${LANG==="en"?"Gap":"Écart"}</th></tr></thead><tbody>${rows}</tbody>`;}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;
  document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));
