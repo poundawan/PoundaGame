@@ -99,7 +99,7 @@ Collets d'avance, Lecture des traces, Traque dans la brume, Guide du Voile ; C �
 | id | Voie | Type | Nom FR / EN | Effet | 💎 | PP | Prérequis |
 |---|---|---|---|---|---|---|---|
 | `pisteur-pou-a` | A (branche) | Pouvoir | **Pluie d'étoiles** / Starfall | Pouvoir, 1 fois par combat, 5 Éclats, 1 action : chaque créature à 8 cases ou moins du Pisteur subit 2d8 (un jet par cible). Niveau 18 et au moins 5 nœuds de la branche Œil de l'archer.<br>*EN : Power, once per fight, 5 Shards, 1 action: every creature within 8 squares of the Tracker takes 2d8 (one roll per target). Level 18 and at least 5 nodes of the Archer's Eye branch.* | 5 | 5 | Trait de midi ou Tempête de traits ; niveau 18 et 5 nœuds de la branche |
-| `pisteur-pou-b` | B (branche) | Pouvoir | **Hallali** / Tally-Ho | Pouvoir, 1 fois par combat, 5 Éclats, sans action : pendant 3 rounds (ce round et les 2 suivants), chaque héros gagne 1 action de plus par round, à utiliser seulement contre une cible illuminée. Niveau 18 et au moins 5 nœuds de la branche Voie du chasseur.<br>*EN : Power, once per fight, 5 Shards, no action: for 3 rounds (this round and the next 2), each hero gains 1 extra action per round, usable only against a lit target. Level 18 and at least 5 nodes of the Hunter's Path branch.* | 5 | 5 | Double marque ou Guide du Voile ; niveau 18 et 5 nœuds de la branche |
+| `pisteur-pou-b` | B (branche) | Pouvoir | **Hallali** / Tally-Ho | Pouvoir, 1 fois par combat, 5 Éclats, sans action : pendant 2 rounds (ce round et le suivant), chaque héros gagne 1 action de plus par round, à utiliser seulement contre une cible illuminée. Niveau 18 et au moins 5 nœuds de la branche Voie du chasseur.<br>*EN : Power, once per fight, 5 Shards, no action: for 2 rounds (this round and the next), each hero gains 1 extra action per round, usable only against a lit target. Level 18 and at least 5 nodes of the Hunter's Path branch.* | 5 | 5 | Double marque ou Guide du Voile ; niveau 18 et 5 nœuds de la branche |
 | `pisteur-pou-c` | C (branche) | Pouvoir | **Sceau du Voile** / Veil Seal | Pouvoir, 1 fois par combat, 5 Éclats, 1 action, portée 6 : zone de 3 × 3 cases, chaque créature dedans subit 2d8 et ne peut plus bouger pendant 2 rounds (un boss : 1 round). Niveau 18 et au moins 5 nœuds de la branche Toile de runes.<br>*EN : Power, once per fight, 5 Shards, 1 action, range 6: 3 × 3 area, every creature inside takes 2d8 and cannot move for 2 rounds (a boss: 1 round). Level 18 and at least 5 nodes of the Rune Web branch.* | 5 | 5 | Pose éclair ou Cage de lumière ; niveau 18 et 5 nœuds de la branche |
 
 ## 3. Budget de la classe
@@ -127,7 +127,7 @@ Les budgets sont des estimations faites avec le barème du cadre (§4). Comment 
 **Points à surveiller en simulation** :
 
 - les effets de groupe valent plus quand le groupe est grand : Lumière de traque (+2 pour tous),
-  Meute (tous les familiers), Hallali (une action de plus pour chaque héros, pendant 3 rounds) ;
+  Meute (tous les familiers), Hallali (une action de plus pour chaque héros, pendant 2 rounds) ;
 - Pluie d'étoiles (2d8) touche presque toute une tuile de 8 × 8 : forte contre les groupes de
   Chenilles ;
 - le cumul Premier trait + Terrain préparé + Pose éclair donne beaucoup d'actions gratuites au
@@ -208,7 +208,6 @@ PP cumulés : niveau 5 = 4 · niveau 10 = 11 · niveau 15 = 20 · niveau 20 = 35
    valeur.
 6. ~~Pouvoirs sans Éclat~~ : **tranché** par la règle commune du 30/11/2026. Les pouvoirs coûtent
    5 Éclats pour le Pisteur et sont renforcés : Pluie d'étoiles d8 → 2d8, Hallali « jusqu'à la fin
-   du round suivant » → 3 rounds, Sceau du Voile d8 → 2d8.
-7. **Hallali à 3 rounds** : avec 5 héros, c'est jusqu'à 15 actions de plus contre la cible
-   illuminée. Avec Double marque, on a deux cibles. C'est peut-être le pouvoir le plus fort de toutes
-   les classes : à simuler en premier. Repli possible : 2 rounds.
+   du round suivant » → 2 rounds (3 d'abord, ramené à 2, voir question 7), Sceau du Voile d8 → 2d8.
+7. ~~Hallali à 3 rounds~~ : **tranché** le 30/11/2026. Le porteur du projet a validé le repli :
+   Hallali dure **2 rounds** (ce round et le suivant). Il reste à surveiller en simulation.
