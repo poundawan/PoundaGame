@@ -65,117 +65,117 @@ const N=[
  E('lamesort-racine','racine','—','R',{type:'talent',fr:'Flux de formes',en:'Form Flow',
    efr:'Quand ta 2e attaque du tour utilise une forme différente de la 1re, elle fait +1 dégât.',
    een:'When your 2nd attack in a turn uses a different form from the 1st, it deals +1 damage.',pp:1,pre:'—'}),
- E('lamesort-a','lisiere','A','A'),E('lamesort-ab','lisiere','AB','AB'),E('lamesort-b','lisiere','B','B'),
- E('lamesort-bc','lisiere','BC','BC'),E('lamesort-c','lisiere','C','C'),E('lamesort-ca','lisiere','CA','CA'),
+ E('lamesort-lis-a','lisiere','A','A'),E('lamesort-lis-ab','lisiere','AB','AB'),E('lamesort-lis-b','lisiere','B','B'),
+ E('lamesort-lis-bc','lisiere','BC','BC'),E('lamesort-lis-c','lisiere','C','C'),E('lamesort-lis-ca','lisiere','CA','CA'),
 ];
-['penombre','profondeurs','coeur'].forEach((t)=>['A1','A2','B1','B2','C1','C2'].forEach((v)=>N.push(E(`lamesort-${t}-${v.toLowerCase()}`,t,v,v[0]))));
-['A','B','C'].forEach((b)=>N.push(E(`lamesort-pouvoir-${b.toLowerCase()}`,'pouvoir',b,b)));
+['penombre','profondeurs','coeur'].forEach((t)=>['A1','A2','B1','B2','C1','C2'].forEach((v)=>N.push(E(`lamesort-${{penombre:'pen',profondeurs:'pro',coeur:'coe'}[t]}-${v.toLowerCase()}`,t,v,v[0]))));
+['A','B','C'].forEach((b)=>N.push(E(`lamesort-pou-${b.toLowerCase()}`,'pouvoir',b,b)));
 // Lames jumelles : placée en Lisière, branche Lame (décidé au lot 1).
-Object.assign(N.find((n)=>n.id==='lamesort-a'),{type:'sort',fr:'Lames jumelles',en:'Twin Blades',
+Object.assign(N.find((n)=>n.id==='lamesort-lis-a'),{type:'sort',fr:'Lames jumelles',en:'Twin Blades',
   efr:'Nouveau sort (2 Éclats) : 2 attaques d8, sur 1 ou 2 cibles adjacentes.',een:'New spell (2 Shards): 2 d8 attacks, on 1 or 2 adjacent targets.',pp:1,pre:'Racine'});
 const FILL={
- 'lamesort-b':{type:'amel',fr:'Impact',en:'Impact',pp:1,pre:'Racine',
+ 'lamesort-lis-b':{type:'amel',fr:'Impact',en:'Impact',pp:1,pre:'Racine',
   efr:'Marteau amélioré : si la cible repoussée heurte un obstacle ou une créature, elle subit 1d4 de plus, et la créature heurtée aussi.',
   een:'Upgraded Hammer: if the pushed target hits an obstacle or a creature, it takes 1d4 more, and so does the creature it hits.'},
- 'lamesort-c':{type:'sort',fr:'Javelot de lumière',en:'Light Javelin',pp:1,pre:'Racine',
+ 'lamesort-lis-c':{type:'sort',fr:'Javelot de lumière',en:'Light Javelin',pp:1,pre:'Racine',
   efr:'Nouveau sort (1 Éclat) : la lance est lancée, d6 à une cible jusqu’à 4 cases.',
   een:'New spell (1 Shard): the spear is thrown, d6 to one target up to 4 squares away.'},
- 'lamesort-ab':{type:'passif',fr:'Enclume et fil',en:'Anvil and Edge',pp:1,pre:'Lames jumelles ou Impact',
+ 'lamesort-lis-ab':{type:'passif',fr:'Enclume et fil',en:'Anvil and Edge',pp:1,pre:'Lames jumelles ou Impact',
   efr:'Une créature sonnée par ton Marteau donne +2 pour toucher à ta Lame et à tes Lames jumelles jusqu’à la fin de ton tour.',
   een:'A creature dazed by your Hammer gives +2 to hit with your Blade and Twin Blades until the end of your turn.'},
- 'lamesort-bc':{type:'amel',fr:'Coup de hampe',en:'Haft Strike',pp:1,pre:'Impact ou Javelot de lumière',
+ 'lamesort-lis-bc':{type:'amel',fr:'Coup de hampe',en:'Haft Strike',pp:1,pre:'Impact ou Javelot de lumière',
   efr:'Lance améliorée : la créature touchée la plus proche est repoussée d’1 case.',
   een:'Upgraded Spear: the nearest creature hit is pushed back 1 square.'},
 };
-FILL['lamesort-ca']={type:'passif',fr:'Fente',en:'Lunge',pp:1,pre:'Javelot de lumière ou Lames jumelles',
+FILL['lamesort-lis-ca']={type:'passif',fr:'Fente',en:'Lunge',pp:1,pre:'Javelot de lumière ou Lames jumelles',
   efr:'Si tu as utilisé la Lance ou le Javelot ce tour, ta prochaine Lame te fait avancer d’1 case gratuite avant de frapper.',
   een:'If you used the Spear or the Javelin this turn, your next Blade lets you step 1 free square before striking.'};
 Object.assign(FILL,{
- 'lamesort-penombre-a1':{type:'explo',fr:'Trancheur de lianes',en:'Vine Cutter',pp:1.5,pre:'Lames jumelles ou Fente',
+ 'lamesort-pen-a1':{type:'explo',fr:'Trancheur de lianes',en:'Vine Cutter',pp:1.5,pre:'Lames jumelles ou Fente',
   efr:'Exploration : +2 aux tests pour franchir la végétation (lianes, ronces). 1 fois par mission, tu tranches les Racines de la Brume : la sortie fermée se rouvre aussitôt.',
   een:'Exploration: +2 to tests to get through vegetation (vines, brambles). Once per mission, you cut the Mist’s Roots: the closed exit reopens at once.'},
- 'lamesort-penombre-a2':{type:'passif',fr:'Contre-lame',en:'Counter-blade',pp:1.5,pre:'Lames jumelles ou Enclume et fil',
+ 'lamesort-pen-a2':{type:'passif',fr:'Contre-lame',en:'Counter-blade',pp:1.5,pre:'Lames jumelles ou Enclume et fil',
   efr:'Quand une créature adjacente te rate au corps à corps, elle subit 1d4.',
   een:'When an adjacent creature misses you in melee, it takes 1d4.'},
- 'lamesort-penombre-b1':{type:'explo',fr:'Brise-roc',en:'Rockbreaker',pp:1.5,pre:'Impact ou Enclume et fil',
+ 'lamesort-pen-b1':{type:'explo',fr:'Brise-roc',en:'Rockbreaker',pp:1.5,pre:'Impact ou Enclume et fil',
   efr:'Exploration : +2 aux tests de force (forcer une porte, un coffre coincé, désamorcer en cassant). 1 fois par mission, tu détruis un obstacle (rocher, souche) pour ouvrir un passage.',
   een:'Exploration: +2 to strength tests (force a door or a stuck chest, disarm by smashing). Once per mission, you destroy an obstacle (rock, stump) to open a way.'},
- 'lamesort-penombre-b2':{type:'sort',fr:'Cercle du marteau',en:'Hammer Circle',pp:1.5,pre:'Impact ou Coup de hampe',
+ 'lamesort-pen-b2':{type:'sort',fr:'Cercle du marteau',en:'Hammer Circle',pp:1.5,pre:'Impact ou Coup de hampe',
   efr:'Nouveau sort (1 Éclat) : d4 à toutes les créatures adjacentes, repoussées d’1 case.',
   een:'New spell (1 Shard): d4 to every adjacent creature, pushed back 1 square.'},
 });
 Object.assign(FILL,{
- 'lamesort-penombre-c1':{type:'passif',fr:'Garde de pointe',en:'Point Guard',pp:1.5,pre:'Javelot de lumière ou Coup de hampe',
+ 'lamesort-pen-c1':{type:'passif',fr:'Garde de pointe',en:'Point Guard',pp:1.5,pre:'Javelot de lumière ou Coup de hampe',
   efr:'1 fois par round, quand une créature arrive à côté de toi, elle subit 1d4.',
   een:'Once per round, when a creature moves next to you, it takes 1d4.'},
- 'lamesort-penombre-c2':{type:'explo',fr:'Sonde de lumière',en:'Light Probe',pp:1.5,pre:'Javelot de lumière ou Fente',
+ 'lamesort-pen-c2':{type:'explo',fr:'Sonde de lumière',en:'Light Probe',pp:1.5,pre:'Javelot de lumière ou Fente',
   efr:'Exploration : tu fouilles un point de fouille jusqu’à 2 cases (ta propre tentative), et +2 pour désamorcer un piège à distance en le déclenchant avec la lance.',
   een:'Exploration: you search a search spot up to 2 squares away (your own attempt), and +2 to disarm a trap from a distance by triggering it with the spear.'},
- 'lamesort-profondeurs-a1':{type:'amel',fr:'Ballet des lames',en:'Blade Ballet',pp:2,pre:'Pénombre A1, A2 ou C2',
+ 'lamesort-pro-a1':{type:'amel',fr:'Ballet des lames',en:'Blade Ballet',pp:2,pre:'Pénombre A1, A2 ou C2',
   efr:'Lames jumelles améliorées : entre les 2 attaques, tu peux te déplacer jusqu’à 2 cases (les cibles n’ont plus besoin d’être côte à côte).',
   een:'Upgraded Twin Blades: between the 2 attacks, you may move up to 2 squares (the targets no longer need to be side by side).'},
- 'lamesort-profondeurs-a2':{type:'sort',fr:'Lame-bouclier',en:'Shield Blade',pp:2,pre:'Pénombre A2, A1 ou B1',
+ 'lamesort-pro-a2':{type:'sort',fr:'Lame-bouclier',en:'Shield Blade',pp:2,pre:'Pénombre A2, A1 ou B1',
   efr:'Nouveau sort (1 Éclat, auto) : jusqu’à ton prochain tour, la 1re attaque qui touche toi ou un allié adjacent est parée (aucun dégât).',
   een:'New spell (1 Shard, auto): until your next turn, the 1st attack that hits you or an adjacent ally is parried (no damage).'},
 });
 Object.assign(FILL,{
- 'lamesort-profondeurs-b1':{type:'amel',fr:'Fracas',en:'Shatter',pp:2,pre:'Pénombre B1, A2 ou B2',
+ 'lamesort-pro-b1':{type:'amel',fr:'Fracas',en:'Shatter',pp:2,pre:'Pénombre B1, A2 ou B2',
   efr:'Marteau amélioré : la cible touchée perd 1 Défense jusqu’à la fin du combat (−2 au plus).',
   een:'Upgraded Hammer: the target hit loses 1 Defense until the end of the fight (−2 at most).'},
- 'lamesort-profondeurs-b2':{type:'passif',fr:'Interposition',en:'Interpose',pp:2,pre:'Pénombre B2, B1 ou C1',
+ 'lamesort-pro-b2':{type:'passif',fr:'Interposition',en:'Interpose',pp:2,pre:'Pénombre B2, B1 ou C1',
   efr:'1 fois par round, quand un allié adjacent est attaqué, tu échanges de place avec lui avant le jet : tu deviens la cible.',
   een:'Once per round, when an adjacent ally is attacked, you swap places with them before the roll: you become the target.'},
- 'lamesort-profondeurs-c1':{type:'passif',fr:'Tenir la ligne',en:'Hold the Line',pp:2,pre:'Pénombre C1, B2 ou C2',
+ 'lamesort-pro-c1':{type:'passif',fr:'Tenir la ligne',en:'Hold the Line',pp:2,pre:'Pénombre C1, B2 ou C2',
   efr:'Une créature qui arrive à 2 cases ou moins de toi en ligne droite doit s’arrêter là (sauf les volants et le boss).',
   een:'A creature that comes within 2 squares of you in a straight line must stop there (except flyers and the boss).'},
- 'lamesort-profondeurs-c2':{type:'sort',fr:'Pluie de javelots',en:'Javelin Rain',pp:2,pre:'Pénombre C2, C1 ou A1',
+ 'lamesort-pro-c2':{type:'sort',fr:'Pluie de javelots',en:'Javelin Rain',pp:2,pre:'Pénombre C2, C1 ou A1',
   efr:'Nouveau sort (2 Éclats) : d6 à 3 créatures différentes au plus, jusqu’à 4 cases.',
   een:'New spell (2 Shards): d6 to up to 3 different creatures, up to 4 squares away.'},
 });
 Object.assign(FILL,{
- 'lamesort-coeur-a1':{type:'sort',fr:'Lames d’orage',en:'Storm Blades',pp:2.5,pre:'Profondeurs A1, A2 ou C2',
+ 'lamesort-coe-a1':{type:'sort',fr:'Lames d’orage',en:'Storm Blades',pp:2.5,pre:'Profondeurs A1, A2 ou C2',
   efr:'Nouveau sort (2 Éclats) : tu te déplaces jusqu’à 3 cases et frappes d8 chaque créature à côté de laquelle tu passes (3 au plus).',
   een:'New spell (2 Shards): you move up to 3 squares and strike d8 at each creature you pass next to (3 at most).'},
- 'lamesort-coeur-a2':{type:'amel',fr:'Riposte affilée',en:'Honed Riposte',pp:2.5,pre:'Profondeurs A2, A1 ou B1',
+ 'lamesort-coe-a2':{type:'amel',fr:'Riposte affilée',en:'Honed Riposte',pp:2.5,pre:'Profondeurs A2, A1 ou B1',
   efr:'Contre-lame renforcée : 1d8 au lieu de 1d4, et la créature est sonnée (elle perd son prochain déplacement). Demande Contre-lame.',
   een:'Stronger Counter-blade: 1d8 instead of 1d4, and the creature is dazed (it loses its next move). Requires Counter-blade.'},
- 'lamesort-coeur-b1':{type:'sort',fr:'Séisme',en:'Quake',pp:2.5,pre:'Profondeurs B1, A2 ou B2',
+ 'lamesort-coe-b1':{type:'sort',fr:'Séisme',en:'Quake',pp:2.5,pre:'Profondeurs B1, A2 ou B2',
   efr:'Nouveau sort (2 Éclats) : d6 à toutes les créatures à 2 cases ou moins ; elles perdent leur prochain déplacement.',
   een:'New spell (2 Shards): d6 to every creature within 2 squares; they lose their next move.'},
- 'lamesort-coeur-b2':{type:'passif',fr:'Dernier rempart',en:'Last Stand',pp:2.5,pre:'Profondeurs B2, B1 ou C1',
+ 'lamesort-coe-b2':{type:'passif',fr:'Dernier rempart',en:'Last Stand',pp:2.5,pre:'Profondeurs B2, B1 ou C1',
   efr:'1 fois par combat, quand un allié à 2 cases ou moins tomberait à 0 PV, il reste à 1 PV et tu subis les dégâts en trop.',
   een:'Once per fight, when an ally within 2 squares would drop to 0 HP, they stay at 1 HP and you take the excess damage.'},
 });
 Object.assign(FILL,{
- 'lamesort-coeur-c1':{type:'amel',fr:'Hérisson de lumière',en:'Light Hedgehog',pp:2.5,pre:'Profondeurs C1, B2 ou C2 ; demande Garde de pointe',
+ 'lamesort-coe-c1':{type:'amel',fr:'Hérisson de lumière',en:'Light Hedgehog',pp:2.5,pre:'Profondeurs C1, B2 ou C2 ; demande Garde de pointe',
   efr:'Garde de pointe renforcée : plus de limite par round, et 1d6 au lieu de 1d4.',
   een:'Stronger Point Guard: no longer limited per round, and 1d6 instead of 1d4.'},
- 'lamesort-coeur-c2':{type:'amel',fr:'Javelot perçant',en:'Piercing Javelin',pp:2.5,pre:'Profondeurs C2, C1 ou A1 ; demande Javelot de lumière',
+ 'lamesort-coe-c2':{type:'amel',fr:'Javelot perçant',en:'Piercing Javelin',pp:2.5,pre:'Profondeurs C2, C1 ou A1 ; demande Javelot de lumière',
   efr:'Javelot amélioré : portée 5, il touche aussi la créature juste derrière la cible, et +2 pour toucher les volants.',
   een:'Upgraded Javelin: range 5, it also hits the creature right behind the target, and +2 to hit flyers.'},
- 'lamesort-pouvoir-a':{type:'pouvoir',fr:'Mille lames',en:'Thousand Blades',pp:5,pre:'Niveau 18, 5 nœuds Lame (passerelles AB et CA comprises)',
+ 'lamesort-pou-a':{type:'pouvoir',fr:'Mille lames',en:'Thousand Blades',pp:5,pre:'Niveau 18, 5 nœuds Lame (passerelles AB et CA comprises)',
   efr:'1 fois par combat, 1 action, 0 Éclat : 4 attaques d8 réparties comme tu veux sur les créatures à 2 cases ou moins ; tu peux te déplacer de 2 cases entre deux attaques.',
   een:'Once per fight, 1 action, 0 Shards: 4 d8 attacks split as you like among creatures within 2 squares; you may move 2 squares between two attacks.'},
- 'lamesort-pouvoir-b':{type:'pouvoir',fr:'Marteau du Voile',en:'Hammer of the Veil',pp:5,pre:'Niveau 18, 5 nœuds Marteau (passerelles AB et BC comprises)',
+ 'lamesort-pou-b':{type:'pouvoir',fr:'Marteau du Voile',en:'Hammer of the Veil',pp:5,pre:'Niveau 18, 5 nœuds Marteau (passerelles AB et BC comprises)',
   efr:'1 fois par combat, 1 action, 0 Éclat : d12 à une cible et d6 à toutes les autres créatures à 2 cases ; toutes sont repoussées de 2 cases et sonnées.',
   een:'Once per fight, 1 action, 0 Shards: d12 to one target and d6 to every other creature within 2 squares; all are pushed back 2 squares and dazed.'},
- 'lamesort-pouvoir-c':{type:'pouvoir',fr:'Lance céleste',en:'Celestial Spear',pp:5,pre:'Niveau 18, 5 nœuds Lance (passerelles BC et CA comprises)',
+ 'lamesort-pou-c':{type:'pouvoir',fr:'Lance céleste',en:'Celestial Spear',pp:5,pre:'Niveau 18, 5 nœuds Lance (passerelles BC et CA comprises)',
   efr:'1 fois par combat, 1 action, 0 Éclat : une lance de lumière traverse toute la tuile en ligne droite ; d10 à toutes les créatures sur la ligne, touche automatique.',
   een:'Once per fight, 1 action, 0 Shards: a spear of light crosses the whole tile in a straight line; d10 to every creature on the line, automatic hit.'},
 });
 // Ajouts aux prérequis des améliorations qui dépendent d'un autre nœud
-FILL['lamesort-profondeurs-a1'].pre+=' ; demande Lames jumelles';
-FILL['lamesort-coeur-a2'].pre='Profondeurs A2, A1 ou B1 ; demande Contre-lame';
+FILL['lamesort-pro-a1'].pre+=' ; demande Lames jumelles';
+FILL['lamesort-coe-a2'].pre='Profondeurs A2, A1 ou B1 ; demande Contre-lame';
 // ---------- Arbres types (niveau d'achat de chaque nœud) ----------
 const BUILDS={
- spe:{fr:'Spécialisé : Danseur de lames',en:'Specialised: Blade Dancer',lv:{'lamesort-racine':2,'lamesort-a':3,'lamesort-ca':4,'lamesort-ab':5,
-  'lamesort-penombre-a1':6,'lamesort-penombre-a2':7,'lamesort-b':8,'lamesort-c':9,'lamesort-penombre-b1':10,
-  'lamesort-penombre-c2':11,'lamesort-profondeurs-a1':12,'lamesort-profondeurs-a2':13,'lamesort-profondeurs-b1':14,'lamesort-profondeurs-c2':15,
-  'lamesort-coeur-a1':16,'lamesort-coeur-a2':17,'lamesort-pouvoir-a':18,'lamesort-penombre-b2':19,'lamesort-coeur-c2':20}},
- mix:{fr:'Mélangé : Gardien-phalange',en:'Mixed: Warden-Phalanx',lv:{'lamesort-racine':2,'lamesort-b':3,'lamesort-bc':4,'lamesort-c':5,
-  'lamesort-penombre-b2':6,'lamesort-penombre-c1':7,'lamesort-a':8,'lamesort-ab':9,'lamesort-penombre-b1':10,
-  'lamesort-penombre-c2':11,'lamesort-profondeurs-b2':12,'lamesort-profondeurs-c1':13,'lamesort-profondeurs-b1':14,'lamesort-profondeurs-c2':15,
-  'lamesort-coeur-b2':16,'lamesort-coeur-b1':17,'lamesort-pouvoir-b':18,'lamesort-coeur-c1':19,'lamesort-penombre-a2':20}},
+ spe:{fr:'Spécialisé : Danseur de lames',en:'Specialised: Blade Dancer',lv:{'lamesort-racine':2,'lamesort-lis-a':3,'lamesort-lis-ca':4,'lamesort-lis-ab':5,
+  'lamesort-pen-a1':6,'lamesort-pen-a2':7,'lamesort-lis-b':8,'lamesort-lis-c':9,'lamesort-pen-b1':10,
+  'lamesort-pen-c2':11,'lamesort-pro-a1':12,'lamesort-pro-a2':13,'lamesort-pro-b1':14,'lamesort-pro-c2':15,
+  'lamesort-coe-a1':16,'lamesort-coe-a2':17,'lamesort-pou-a':18,'lamesort-pen-b2':19,'lamesort-coe-c2':20}},
+ mix:{fr:'Mélangé : Gardien-phalange',en:'Mixed: Warden-Phalanx',lv:{'lamesort-racine':2,'lamesort-lis-b':3,'lamesort-lis-bc':4,'lamesort-lis-c':5,
+  'lamesort-pen-b2':6,'lamesort-pen-c1':7,'lamesort-lis-a':8,'lamesort-lis-ab':9,'lamesort-pen-b1':10,
+  'lamesort-pen-c2':11,'lamesort-pro-b2':12,'lamesort-pro-c1':13,'lamesort-pro-b1':14,'lamesort-pro-c2':15,
+  'lamesort-coe-b2':16,'lamesort-coe-b1':17,'lamesort-pou-b':18,'lamesort-coe-c1':19,'lamesort-pen-a2':20}},
 };
 let build='';
 Object.entries(FILL).forEach(([id,o])=>Object.assign(N.find((n)=>n.id===id),o));
