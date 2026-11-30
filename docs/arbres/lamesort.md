@@ -4,6 +4,7 @@
 > Maquette interactive : [lamesort.html](lamesort.html), avec un bouton FR/EN et les arbres types à surligner.
 > Bible : collection `data/projet/arbres` (ids `lamesort-…`, même format que les autres classes), sujet s65, et les 6 sorts nouveaux
 > ajoutés à `data/projet/sorts` (non validés, `ordre` 14.1 à 14.6).
+> Coûts en Éclats (💎) : règle commune du 30/11/2026 (cadre commun §4, « Coût des sorts en Éclats »), voir §3 bis.
 
 Le Lamesort combat au corps à corps avec des armes de lumière invoquées qui changent de forme.
 Sorts de départ :
@@ -76,13 +77,13 @@ Prérequis : nœud du palier précédent dans la voie ou dans une voie voisine (
 | lamesort-coe-c1 | C1 Phalange | Amélioration | Hérisson de lumière / Light Hedgehog | Garde de pointe renforcée : plus de limite par round, et 1d6 au lieu de 1d4. | Stronger Point Guard: no longer limited per round, and 1d6 instead of 1d4. | 2,5 | Profondeurs C1, B2 ou C2 ; demande Garde de pointe |
 | lamesort-coe-c2 | C2 Javelinier | Amélioration | Javelot perçant / Piercing Javelin | Javelot amélioré : portée 5, il touche aussi la créature juste derrière la cible, et +2 pour toucher les volants. | Upgraded Javelin: range 5, it also hits the creature right behind the target, and +2 to hit flyers. | 2,5 | Profondeurs C2, C1 ou A1 ; demande Javelot de lumière |
 
-### Pouvoirs (5 PP, 1 fois par combat, un seul par héros)
+### Pouvoirs (5 PP, 1 fois par combat, 5 Éclats, un seul par héros)
 
 | id | Branche | Nom FR / EN | Effet FR | Effet EN | PP | Prérequis |
 |---|---|---|---|---|---|---|
-| lamesort-pou-a | Lame | Mille lames / Thousand Blades | 1 action, 0 Éclat : 4 attaques d8 réparties comme tu veux sur les créatures à 2 cases ou moins ; tu peux te déplacer de 2 cases entre deux attaques. | 1 action, 0 Shards: 4 d8 attacks split as you like among creatures within 2 squares; you may move 2 squares between two attacks. | 5 | Niveau 18, 5 nœuds Lame (AB et CA comprises) |
-| lamesort-pou-b | Marteau | Marteau du Voile / Hammer of the Veil | 1 action, 0 Éclat : d12 à une cible et d6 à toutes les autres créatures à 2 cases ; toutes sont repoussées de 2 cases et sonnées. | 1 action, 0 Shards: d12 to one target and d6 to every other creature within 2 squares; all are pushed back 2 squares and dazed. | 5 | Niveau 18, 5 nœuds Marteau (AB et BC comprises) |
-| lamesort-pou-c | Lance | Lance céleste / Celestial Spear | 1 action, 0 Éclat : une lance de lumière traverse toute la tuile en ligne droite ; d10 à toutes les créatures sur la ligne, touche automatique. | 1 action, 0 Shards: a spear of light crosses the whole tile in a straight line; d10 to every creature on the line, automatic hit. | 5 | Niveau 18, 5 nœuds Lance (BC et CA comprises) |
+| lamesort-pou-a | Lame | Mille lames / Thousand Blades | 💎 5, 1 action : 6 attaques d8 réparties comme tu veux sur les créatures à 2 cases ou moins ; tu peux te déplacer de 2 cases entre deux attaques. | 💎 5, 1 action: 6 d8 attacks split as you like among creatures within 2 squares; you may move 2 squares between two attacks. | 5 | Niveau 18, 5 nœuds Lame (AB et CA comprises) |
+| lamesort-pou-b | Marteau | Marteau du Voile / Hammer of the Veil | 💎 5, 1 action : 2d12 à une cible et d8 à toutes les autres créatures à 2 cases ; toutes sont repoussées de 2 cases et sonnées. | 💎 5, 1 action: 2d12 to one target and d8 to every other creature within 2 squares; all are pushed back 2 squares and dazed. | 5 | Niveau 18, 5 nœuds Marteau (AB et BC comprises) |
+| lamesort-pou-c | Lance | Lance céleste / Celestial Spear | 💎 5, 1 action : une lance de lumière traverse toute la tuile en ligne droite ; 2d10 à toutes les créatures sur la ligne, touche automatique. | 💎 5, 1 action: a spear of light crosses the whole tile in a straight line; 2d10 to every creature on the line, automatic hit. | 5 | Niveau 18, 5 nœuds Lance (BC et CA comprises) |
 
 **Aptitudes d'exploration** : Lame → Trancheur de lianes, Marteau → Brise-roc, Lance → Sonde de lumière (toutes en Pénombre).
 
@@ -111,6 +112,26 @@ Les PP sont des estimations de conception, faites avec la grille du cadre. Nœud
 - **Tenir la ligne** et **Dernier rempart** : effets de contrôle ou de survie, difficiles à chiffrer en PP. Ils risquent d'être au-dessus de 2 / 2,5 PP.
 - **Lames d'orage** et **Séisme** : zones à 2 Éclats. Leur valeur dépend beaucoup du nombre de créatures.
 - **Flux de formes** : +1 dégât, mais seulement si l'on change de forme. Au niveau 2, le Lamesort n'a que 2 actions, et l'une sert souvent à se déplacer : la racine peut valoir moins de 1 PP.
+
+## 3 bis. Coûts en Éclats (règle commune du 30/11/2026)
+
+La règle est dans le cadre commun (§4, « Coût des sorts en Éclats ») : des coûts de 1 à 6 Éclats, avec un plafond par palier
+pour un nouveau sort (Lisière 2, Pénombre 3, Profondeurs 4, Cœur 5). Une amélioration coûte au plus 1 Éclat de plus que
+la version d'avant. Les pouvoirs coûtent 5 Éclats pour le Lamesort, soit environ les deux tiers de sa réserve au niveau 18 (8),
+et ils ont été renforcés d'environ moitié. Le champ `cout` est écrit dans la bible sur chaque nœud concerné.
+
+| Nœud | 💎 | | Nœud | 💎 |
+|---|---|---|---|---|
+| Lames jumelles (lis-a) | 2 | | Lame-bouclier (pro-a2) | 1 |
+| Impact (lis-b), Marteau amélioré | 1 | | Fracas (pro-b1), Marteau amélioré | 1 |
+| Coup de hampe (lis-bc), Lance améliorée | 1 | | Pluie de javelots (pro-c2) | 2 |
+| Javelot de lumière (lis-c) | 1 | | Lames d'orage (coe-a1) | 2 |
+| Cercle du marteau (pen-b2) | 1 | | Séisme (coe-b1) | 2 |
+| Ballet des lames (pro-a1), Lames jumelles améliorées | 2 | | Javelot perçant (coe-c2), Javelot amélioré | 1 |
+| Mille lames, Marteau du Voile, Lance céleste (pouvoirs) | 5 | | | |
+
+Tous les coûts restent sous les plafonds. Les effets des sorts n'ont pas changé, et le budget en PP non plus.
+Seuls les pouvoirs sont passés de « gratuits » à 5 Éclats, avec un effet renforcé.
 
 ## 4. Arbres types pour les simulations
 
@@ -182,3 +203,7 @@ Branche Marteau au niveau 18 : 8 nœuds (B, AB, BC, Pén. B1 et B2, Prof. B1 et 
    Cela suffit pour la règle « au moins 1 par branche ». À revoir si l'on veut une aptitude dès la Lisière.
 5. **Mot « sonné »**. Je l'utilise pour « la créature perd son prochain déplacement », l'effet du Marteau. Il faudrait le fixer
    dans les règles communes, pour que les autres classes l'emploient aussi.
+6. **Coût des pouvoirs pour le Lamesort**. Toutes ses attaques coûtent au moins 1 Éclat, et sa réserve est petite (8 au niveau 18).
+   Mille lames coûte 5 Éclats pour 6 attaques d8, soit à peine plus que 5 Lames (5 d8) pour le même prix : son vrai gain est
+   de tout faire en 1 action. Il faudra vérifier en simulation qu'un pouvoir à 5 Éclats ne vide pas le Lamesort pour la fin du
+   combat. Si c'est le cas, il faudra soit un pouvoir à 4 Éclats, soit 7 attaques.

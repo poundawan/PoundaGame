@@ -42,7 +42,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <header>
  <div>
   <h1 data-fr="Arbre du Lamesort" data-en="Spellblade tree">Arbre du Lamesort</h1>
-  <p class="sub" id="status" data-fr="Arbre complet, proposition du 30/11/2026 — cadre commun v0.1 (docs/progression.md)" data-en="Complete tree, proposal of 30 Nov 2026 — shared framework v0.1 (docs/progression.md)">Arbre complet, proposition du 30/11/2026 — cadre commun v0.1 (docs/progression.md)</p>
+  <p class="sub" id="status" data-fr="Arbre complet, proposition du 30/11/2026 — cadre commun v0.1, avec la règle commune des coûts en Éclats (💎)" data-en="Complete tree, proposal of 30 Nov 2026 — shared framework v0.1, with the shared Shard-cost rule (💎)">Arbre complet, proposition du 30/11/2026 — cadre commun v0.1, avec la règle commune des coûts en Éclats (💎)</p>
  </div>
  <div class="lang" role="group" aria-label="Langue / Language">
   <button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -154,14 +154,14 @@ Object.assign(FILL,{
   efr:'Javelot amélioré : portée 5, il touche aussi la créature juste derrière la cible, et +2 pour toucher les volants.',
   een:'Upgraded Javelin: range 5, it also hits the creature right behind the target, and +2 to hit flyers.'},
  'lamesort-pou-a':{type:'pouvoir',fr:'Mille lames',en:'Thousand Blades',pp:5,pre:'Niveau 18, 5 nœuds Lame (passerelles AB et CA comprises)',
-  efr:'1 fois par combat, 1 action, 0 Éclat : 4 attaques d8 réparties comme tu veux sur les créatures à 2 cases ou moins ; tu peux te déplacer de 2 cases entre deux attaques.',
-  een:'Once per fight, 1 action, 0 Shards: 4 d8 attacks split as you like among creatures within 2 squares; you may move 2 squares between two attacks.'},
+  efr:'Pouvoir, 1 fois par combat, 5 Éclats, 1 action : 6 attaques d8 réparties comme tu veux sur les créatures à 2 cases ou moins ; tu peux te déplacer de 2 cases entre deux attaques.',
+  een:'Power, once per fight, 5 Shards, 1 action: 6 d8 attacks split as you like among creatures within 2 squares; you may move 2 squares between two attacks.'},
  'lamesort-pou-b':{type:'pouvoir',fr:'Marteau du Voile',en:'Hammer of the Veil',pp:5,pre:'Niveau 18, 5 nœuds Marteau (passerelles AB et BC comprises)',
-  efr:'1 fois par combat, 1 action, 0 Éclat : d12 à une cible et d6 à toutes les autres créatures à 2 cases ; toutes sont repoussées de 2 cases et sonnées.',
-  een:'Once per fight, 1 action, 0 Shards: d12 to one target and d6 to every other creature within 2 squares; all are pushed back 2 squares and dazed.'},
+  efr:'Pouvoir, 1 fois par combat, 5 Éclats, 1 action : 2d12 à une cible et d8 à toutes les autres créatures à 2 cases ; toutes sont repoussées de 2 cases et sonnées.',
+  een:'Power, once per fight, 5 Shards, 1 action: 2d12 to one target and d8 to every other creature within 2 squares; all are pushed back 2 squares and dazed.'},
  'lamesort-pou-c':{type:'pouvoir',fr:'Lance céleste',en:'Celestial Spear',pp:5,pre:'Niveau 18, 5 nœuds Lance (passerelles BC et CA comprises)',
-  efr:'1 fois par combat, 1 action, 0 Éclat : une lance de lumière traverse toute la tuile en ligne droite ; d10 à toutes les créatures sur la ligne, touche automatique.',
-  een:'Once per fight, 1 action, 0 Shards: a spear of light crosses the whole tile in a straight line; d10 to every creature on the line, automatic hit.'},
+  efr:'Pouvoir, 1 fois par combat, 5 Éclats, 1 action : une lance de lumière traverse toute la tuile en ligne droite ; 2d10 à toutes les créatures sur la ligne, touche automatique.',
+  een:'Power, once per fight, 5 Shards, 1 action: a spear of light crosses the whole tile in a straight line; 2d10 to every creature on the line, automatic hit.'},
 });
 // Ajouts aux prérequis des améliorations qui dépendent d'un autre nœud
 FILL['lamesort-pro-a1'].pre+=' ; demande Lames jumelles';
@@ -177,8 +177,12 @@ const BUILDS={
   'lamesort-pen-c2':11,'lamesort-pro-b2':12,'lamesort-pro-c1':13,'lamesort-pro-b1':14,'lamesort-pro-c2':15,
   'lamesort-coe-b2':16,'lamesort-coe-b1':17,'lamesort-pou-b':18,'lamesort-coe-c1':19,'lamesort-pen-a2':20}},
 };
+// Coût en Éclats (règle commune du 30/11/2026, cadre §4 ; champ « cout » de la bible)
+const COUT={'lamesort-lis-a':2,'lamesort-lis-b':1,'lamesort-lis-bc':1,'lamesort-lis-c':1,'lamesort-pen-b2':1,'lamesort-pro-a1':2,'lamesort-pro-a2':1,
+ 'lamesort-pro-b1':1,'lamesort-pro-c2':2,'lamesort-coe-a1':2,'lamesort-coe-b1':2,'lamesort-coe-c2':1,'lamesort-pou-a':5,'lamesort-pou-b':5,'lamesort-pou-c':5};
 let build='';
 Object.entries(FILL).forEach(([id,o])=>Object.assign(N.find((n)=>n.id===id),o));
+Object.entries(COUT).forEach(([id,c])=>{N.find((n)=>n.id===id).cout=c;});
 
 // ---------- Mise en page ----------
 const X={A1:150,A2:330,B1:510,B2:690,C1:870,C2:1050};
@@ -233,7 +237,7 @@ function draw(){
    el('rect',{x:x-W/2,y:y-H/2,width:W,height:6,fill:c||`url(#g${n.br})`,rx:3},g);
    const name=n[lang]||'—';const lines=wrapText(name,20);
    lines.forEach((ln,i)=>{const tx=el('text',{x,y:y-4+i*15+(lines.length===1?6:0),'text-anchor':'middle','font-weight':600},g);tx.textContent=ln;});
-   const meta=(n.type?t(TYPES[n.type]):(lang==='fr'?'à définir':'to define'))+' · '+(n.pp!=null?n.pp.toString().replace('.',lang==='fr'?',':'.')+' PP':'— PP');
+   const meta=(n.type?t(TYPES[n.type]):(lang==='fr'?'à définir':'to define'))+' · '+(n.pp!=null?n.pp.toString().replace('.',lang==='fr'?',':'.')+' PP':'— PP')+(n.cout?' · 💎'+n.cout:'');
    const tm=el('text',{x,y:y+31,'text-anchor':'middle',class:'t2'},g);tm.textContent=meta;
    const vt=el('text',{x:x+W/2-6,y:y-H/2+19,'text-anchor':'end',class:'t2'},g);vt.textContent=n.voie==='—'?'':n.voie+(VOIES[n.voie]?' · '+t(VOIES[n.voie]):'');
    const pick=()=>{sel=n.id;draw();detail(n);};g.addEventListener('click',pick);g.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
@@ -244,7 +248,7 @@ function detail(n){const d=document.getElementById('detail');
  const L=lang==='fr'?{v:'Voie',ty:'Type',b:'Budget',p:'Prérequis',e:'Effet',none:'À définir'}:{v:'Path',ty:'Type',b:'Budget',p:'Prerequisite',e:'Effect',none:'To define'};
  d.innerHTML='';const h=document.createElement('h2');h.textContent=(n[lang]||L.none)+'  ';d.appendChild(h);
  const meta=document.createElement('p');meta.className='muted';
- meta.textContent=`${n.id} · ${t(TIERS[n.tier])} · ${L.v} ${n.voie}${VOIES[n.voie]?' '+t(VOIES[n.voie]):''} (${brName(n)}) · ${L.ty} : ${n.type?t(TYPES[n.type]):L.none} · ${L.b} : ${n.pp!=null?n.pp:'—'} PP`;d.appendChild(meta);
+ meta.textContent=`${n.id} · ${t(TIERS[n.tier])} · ${L.v} ${n.voie}${VOIES[n.voie]?' '+t(VOIES[n.voie]):''} (${brName(n)}) · ${L.ty} : ${n.type?t(TYPES[n.type]):L.none} · ${L.b} : ${n.pp!=null?n.pp:'—'} PP${n.cout?` · 💎 ${n.cout} ${lang==='fr'?'Éclat'+(n.cout>1?'s':''):'Shard'+(n.cout>1?'s':'')}`:''}`;d.appendChild(meta);
  const e=document.createElement('p');e.textContent=`${L.e} : ${(lang==='fr'?n.efr:n.een)||L.none}`;d.appendChild(e);
  const p=document.createElement('p');p.className='muted';p.textContent=`${L.p} : ${n.pre||L.none}`;d.appendChild(p);}
 function budget(){const tb=document.getElementById('budget');tb.innerHTML='';
