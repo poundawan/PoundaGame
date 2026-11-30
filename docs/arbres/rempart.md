@@ -3,6 +3,9 @@
 > Construit le 2026-11-30 avec le cadre commun [`docs/progression.md`](../progression.md) (v0.1).
 > Maquette interactive : [`rempart.html`](rempart.html) (FR/EN, arbres types surlignables).
 > Bible : collection `data/projet/arbres`, ids `rempart-…`, sujet s63.
+> Mis à jour le 2026-11-30 avec la **règle commune des coûts en Éclats** (cadre commun, §4,
+> « Coût des sorts en Éclats », et `docs/arbres/couts-communs.md`, tous deux sur la branche
+> `arbres/elementaliste`) : le coût 💎 de chaque sort, et des pouvoirs payants et renforcés.
 
 Rappels de la classe (niveau 1) : PV 12, Défense 3 (plafond 10), Maîtrise 10, Éclats 4, Instinct 9.
 Sorts de départ : **Coup de bouclier** (1 Éclat, jet, corps à corps, d6), **Armure de force**
@@ -86,15 +89,37 @@ Accès : un nœud Pénombre de la même voie ou d'une voie voisine (anneau A1 A2
 | `rempart-coe-c1` | C1 | amél. | Mur-prison / Prison wall | Mur de force : il peut le fermer en anneau autour d'une créature (pas un boss). Elle ne peut ni sortir ni attaquer pendant 1 round, et personne ne peut l'attaquer. | 2,5 | Profondeurs B2, C1 ou C2 ; **et posséder Mur de force** |
 | `rempart-coe-c2` | C2 | amél. | Dôme mobile / Moving dome | Dôme de force : dure 2 rounds au lieu d'1, et suit le Rempart quand il se déplace. | 2,5 | Profondeurs C1, C2 ou A1 ; **et posséder Dôme de force** |
 
-### Pouvoirs (niveau 18, 5 PP, 1 fois par combat, un seul par héros)
+### Pouvoirs (niveau 18, 5 PP, 1 fois par combat, 💎 4 Éclats, un seul par héros)
 
 Prérequis communs : niveau 18 et au moins 5 nœuds dans la branche (passerelles comprises, racine non).
+Depuis la règle commune, chaque pouvoir coûte 4 Éclats (les deux tiers de la réserve du Rempart au
+niveau 18, environ 7) et dure plus longtemps pour garder ses 5 PP.
 
 | id | Branche | Nom FR / EN | Effet | Accès par |
 |---|---|---|---|---|
-| `rempart-pou-a` | Égide | Égide absolue / Absolute aegis | Sans action : jusqu'au prochain tour du Rempart, les alliés à 3 cases ne subissent aucun dégât. Chaque attaque qui les touche fait perdre 1 PV au Rempart à la place. | Armure jumelle ou Mur vivant |
-| `rempart-pou-b` | Bastion | Forteresse vivante / Living fortress | Sans action, pendant 2 rounds : toutes les créatures à 4 cases sont défiées, Riposte est active, et le Rempart ne peut pas tomber sous 1 PV. | Défi réflexe ou Représailles |
-| `rempart-pou-c` | Murs | Citadelle / Citadel | Sans action, pendant 2 rounds : enceinte de force de 5 × 5 cases centrée sur le Rempart. Aucune créature ne peut y entrer, et les attaques à distance venues de l'extérieur ont −4. Les créatures déjà dedans y restent. | Mur-prison ou Dôme mobile |
+| `rempart-pou-a` | Égide | Égide absolue / Absolute aegis | 4 Éclats, sans action : pendant 2 rounds (jusqu'à la fin du round suivant), les alliés à 3 cases ne subissent aucun dégât. Chaque attaque qui les touche fait perdre 1 PV au Rempart à la place. | Armure jumelle ou Mur vivant |
+| `rempart-pou-b` | Bastion | Forteresse vivante / Living fortress | 4 Éclats, sans action, pendant 3 rounds : toutes les créatures à 4 cases sont défiées, Riposte est active, et le Rempart ne peut pas tomber sous 1 PV. | Défi réflexe ou Représailles |
+| `rempart-pou-c` | Murs | Citadelle / Citadel | 4 Éclats, sans action, pendant 3 rounds : enceinte de force de 5 × 5 cases centrée sur le Rempart. Aucune créature ne peut y entrer, et les attaques à distance venues de l'extérieur ont −4. Les créatures déjà dedans y restent. | Mur-prison ou Dôme mobile |
+
+### Coûts en Éclats (💎, champ `cout` de la bible)
+
+Plafonds de la règle commune : un nouveau sort coûte au plus 2 en Lisière, 3 en Pénombre, 4 en
+Profondeurs, 5 au Cœur ; une amélioration coûte au plus 1 Éclat de plus que la version d'avant.
+Tous les coûts du Rempart sont sous ces plafonds : aucun effet de sort n'a changé.
+
+| Nœud | 💎 | Nœud | 💎 |
+|---|---|---|---|
+| Défi (racine) | 1 | Armure salvatrice | 1 |
+| Riposte d6 | 1 | Défi écrasant | 1 |
+| Mur de force | 2 | Dôme rempart | 2 |
+| Armure lointaine | 1 | Armure jumelle | 1 |
+| Appel | 1 | Défi réflexe | 1 |
+| Riposte tenace | 1 | Représailles | 1 |
+| Mur souple | 1 | Mur-prison | 2 (1 avec Mur souple) |
+| Dôme de force | 2 | Dôme mobile | 2 |
+| Pouvoirs (les 3) | 4 | | |
+
+Les passifs et les aptitudes d'exploration n'ont pas de coût.
 
 ### Aptitudes d'exploration par branche
 
@@ -184,4 +209,7 @@ pro-c2, pro-a1, coe-b2, coe-c1, pou-b, coe-b1, coe-a1.
    bonus de combat permanent ? Ici, 1 PP chacun, comme le cadre le suggère.
 3. **Égide absolue + Forteresse vivante** : un seul pouvoir par héros, mais deux Remparts dans le même
    groupe pourraient les cumuler. À surveiller en simulation.
-4. **Écart de 10 % entre classes** : à comparer quand les 6 tableaux de budget seront prêts.
+4. **Coût des pouvoirs (règle commune)** : 4 Éclats sur une réserve d'environ 7 au niveau 18, c'est
+   lourd pour une classe qui lance aussi Défi et Armure de force à chaque combat. Les renforts
+   (2 et 3 rounds) sont estimés, pas simulés. À regarder en premier dans les simulations du niveau 20.
+5. **Écart de 10 % entre classes** : à comparer quand les 6 tableaux de budget seront prêts.
