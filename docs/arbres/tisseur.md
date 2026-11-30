@@ -216,8 +216,8 @@ Le coût 💎 est noté sur chaque nœud qui donne ou modifie un sort, et sur le
 #### `tisseur-pou-b` · Unisson / *Unison*
 
 - **Palier** : Pouvoirs · **Voie** : B · Force · **Type** : Pouvoir · **Coût** : 💎 5 Éclats · **Budget** : 5 PP (cible 5) · **Prérequis** : niveau 18 et au moins 5 nœuds de la branche (passerelles comprises)
-- **FR** : Pouvoir, 1 fois par combat, 5 Éclats, 1 action : chaque allié à 4 cases de toi joue tout de suite 1 action en plus, puis encore 1 action en plus au début du round suivant.
-- **EN** : Power, once per fight, 5 Shards, 1 action: every ally within 4 of you immediately takes 1 extra action, then 1 more extra action at the start of the next round.
+- **FR** : Pouvoir, 1 fois par combat, 5 Éclats, 1 action : chaque allié à 6 cases de toi joue tout de suite 1 action en plus.
+- **EN** : Power, once per fight, 5 Shards, 1 action: every ally within 6 of you immediately takes 1 extra action.
 
 #### `tisseur-pou-c` · Grande toile / *Great web*
 
@@ -277,4 +277,4 @@ Les deux arbres ont 19 nœuds au niveau 20 (sans point bonus) et respectent les 
 4. **À surveiller en simulation** : *Frappe tissée* avec *Double lien* (2 alliés aux dés montés d'un cran), *Entrave durable* et *Grande toile* contre les boss, *Unisson* dans un groupe de 5 (5 actions en plus), et *Cordée*, qui ne vaut rien si le groupe reste dans la lumière.
 5. **Fil de lumière** : le sort « plus tard » de la bible (`fil-lumiere`) est remplacé par *Fil d'entrave* dans l'arbre. Il faudra mettre à jour ou retirer sa fiche dans la collection Sorts.
 6. **Lien léger** n'a pas d'amélioration dans l'arbre (seule la racine le touche). C'est un choix, à revoir si le sort paraît faible à haut niveau.
-7. **Pouvoirs payants** (règle commune) : Grand tissage passe à 3d6 PV, Unisson donne une 2e action en plus au round suivant, et Grande toile va à 6 cases avec un jet du boss à −3. Ces renforts ont été écrits par la conversation de l'Élémentaliste. Unisson renforcé dans un groupe de 5 (jusqu'à 10 actions en plus pour 5 Éclats) paraît le plus risqué : à simuler en premier.
+7. **Pouvoirs payants** (règle commune) : Grand tissage passe à 3d6 PV, Unisson passe de 4 à 6 cases, et Grande toile va à 6 cases avec un jet du boss à −3. Ces renforts ont été écrits par la conversation de l'Élémentaliste. **Tranché** (bible, version 3 de `tisseur-pou-b`, validé d'après la conversation de l'Élémentaliste) : le premier renfort d'Unisson (une 2e action en plus au round suivant, soit jusqu'à 10 actions pour un groupe de 5) a été abandonné. Il reste 1 action en plus, mais pour les alliés à 6 cases au lieu de 4.
