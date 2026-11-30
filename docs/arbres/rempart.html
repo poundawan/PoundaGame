@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rempart — arbre de progression</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1f2328;--muted:#6b6f76;--line:#d9d5cc;--card:#fff;
+ --A:#3f7fc4;--B:#c8553d;--C:#3e9a6a;--R:#7a6a9e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px 6px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0}
+.sub{color:var(--muted);margin:2px 0 0;font-size:14px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;border:0;background:none;padding:6px 14px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:4px 22px 10px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.wrap{overflow-x:auto;padding:0 12px}
+svg{display:block;margin:0 auto}
+.tier{font-size:13px;fill:var(--muted)}
+.ring{font-size:11px;fill:#8a7f6b;font-style:italic}
+.tierlvl{font-size:11px;fill:var(--muted)}
+.node rect{stroke-width:2;rx:9}
+.node .nm{font-size:12.5px;font-weight:600;fill:var(--fg)}
+.node .meta{font-size:11px;fill:var(--muted)}
+.node .vo{font-size:10px;font-weight:700}
+.node:hover rect,.node.sel rect{stroke-width:3.5}
+.node{cursor:pointer}
+.link{stroke:#b9b3a6;stroke-width:1.6;fill:none}
+.link.wrap{stroke-dasharray:5 4}
+.panel{max-width:880px;margin:10px auto 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:70px}
+.panel h2{margin:0 0 4px;font-size:18px}
+.panel .tag{font-size:12px;color:var(--muted)}
+.panel p{margin:8px 0 0;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 0}
+.bar button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.node.dim{opacity:.22}
+.node .ord{font-size:11px;font-weight:700;fill:var(--fg)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#2f7d4f;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1 data-fr="Rempart — arbre de progression" data-en="Bulwark — progression tree"></h1>
+  <p class="sub" data-fr="Maquette de travail · cadre commun v0.1 + règle commune des coûts en Éclats (§4) · 💎 = coût en Éclats · clique un nœud pour lire son effet" data-en="Working mock-up · shared framework v0.1 + common Shard-cost rule (§4) · 💎 = Shard cost · click a node to read its effect"></p>
+ </div>
+ <div class="lang" role="group" aria-label="Langue / Language">
+  <button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+ </div>
+</header>
+<div class="legend" id="legend"></div>
+<div class="wrap"><svg id="tree" role="img" aria-label="Arbre du Rempart"></svg></div>
+<div class="bar" id="bar"></div>
+<div class="panel" id="panel"></div>
+<div class="panel" id="budget"></div>
+
+<script>
+/* ===== DONNÉES DE L'ARBRE (remplies au fil de la conversation) ===== */
+const BR={
+ A:{fr:'Égide',en:'Aegis',c:'var(--A)',st:{fr:'protéger les alliés',en:'protect allies'}},
+ B:{fr:'Bastion',en:'Bastion',c:'var(--B)',st:{fr:'attirer les coups, encaisser, riposter',en:'draw blows, soak, retaliate'}},
+ C:{fr:'Murs',en:'Walls',c:'var(--C)',st:{fr:'barrières sur le terrain',en:'barriers on the battlefield'}}
+};
+const VOIES={A1:{fr:'Bouclier',en:'Shield'},A2:{fr:'Sentinelle',en:'Sentinel'},B1:{fr:'Provocation',en:'Taunt'},B2:{fr:'Riposte',en:'Retaliation'},C1:{fr:'Mur',en:'Wall'},C2:{fr:'Dôme',en:'Dome'}};
+const TYPES={sort:{fr:'Nouveau sort',en:'New spell'},amel:{fr:'Amélioration',en:'Upgrade'},passif:{fr:'Passif',en:'Passive'},explo:{fr:'Exploration',en:'Exploration'},pouvoir:{fr:'Pouvoir',en:'Power'}};
+const NODES=[
+ {id:'racine',cout:1,palier:'racine',voie:'R',type:'sort',pp:1,nom:{fr:'Défi',en:'Challenge'},effet:{fr:'Nouveau sort (1 Éclat, auto) : les créatures à 3 cases doivent l’attaquer à leur prochain tour.',en:'New spell (1 Shard, auto): creatures within 3 squares must attack him on their next turn.'}},
+ {id:'lis-a',palier:'lisiere',voie:'A',type:'passif',pp:1,nom:{fr:'Interposition',en:'Interpose'},effet:{fr:'1 fois par combat, sans action : il prend à sa place une attaque réussie qui vise un allié adjacent (il en subit les dégâts).',en:'Once per fight, no action: he takes in their place a successful attack aimed at an adjacent ally (he suffers the damage).'}},
+ {id:'lis-ab',palier:'lisiere',voie:'AB',type:'explo',pp:1,nom:{fr:'Veilleur',en:'Watchman'},effet:{fr:'1 fois par mission : un tour de repos du groupe ne coûte pas de charge de lanterne, et la Brume ne peut pas y placer d’événement.',en:'Once per mission: one turn of group rest costs no lantern charge, and the Mist cannot trigger an event during it.'}},
+ {id:'lis-b',cout:1,palier:'lisiere',voie:'B',type:'amel',pp:1,nom:{fr:'Riposte d6',en:'Retaliate d6'},effet:{fr:'Amélioration de Riposte : chaque attaquant au corps à corps subit d6 au lieu de d4.',en:'Retaliate upgrade: each melee attacker takes d6 instead of d4.'}},
+ {id:'lis-bc',palier:'lisiere',voie:'BC',type:'explo',pp:1,nom:{fr:'Épaule de force',en:'Force shoulder'},effet:{fr:'+2 aux tests pour forcer une porte, des racines ou un éboulement, y compris pour rouvrir une sortie fermée par la Brume (Racines).',en:'+2 to tests to force a door, roots or a rockfall, including reopening an exit closed by the Mist (Roots).'}},
+ {id:'lis-c',cout:2,palier:'lisiere',voie:'C',type:'sort',pp:1,nom:{fr:'Mur de force',en:'Force wall'},effet:{fr:'Nouveau sort (2 Éclats, auto, ligne de 3 cases à 3 cases) : mur infranchissable qui bloque la vue, 2 rounds.',en:'New spell (2 Shards, auto, 3-square line within 3): impassable wall that blocks sight, 2 rounds.'}},
+ {id:'lis-ca',palier:'lisiere',voie:'CA',type:'explo',pp:1,nom:{fr:'Garde-pièges',en:'Trap warden'},effet:{fr:'1 fois par mission : il subit à la place d’un allié l’effet d’un piège ou d’un événement de la Brume (par exemple Lueur trompeuse).',en:'Once per mission: he suffers in an ally’s place the effect of a trap or a Mist event (e.g. Deceptive glow).'}},
+ {id:'pen-a1',cout:1,palier:'penombre',voie:'A1',type:'amel',pp:1.5,nom:{fr:'Armure lointaine',en:'Far armor'},effet:{fr:'Amélioration d’Armure de force : portée 3 cases au lieu d’adjacent. 1 fois par round, quand l’allié protégé est attaqué, le Rempart regagne 1 Éclat.',en:'Force armor upgrade: range 3 squares instead of adjacent. Once per round, when the protected ally is attacked, the Bulwark regains 1 Shard.'}},
+ {id:'pen-a2',base:'lis-a',palier:'penombre',voie:'A2',type:'amel',pp:1.5,nom:{fr:'Bond protecteur',en:'Guardian leap'},effet:{fr:'Amélioration d’Interposition : elle marche aussi pour un allié à 2 cases (le Rempart saute à côté de lui), et il subit les dégâts avec −2.',en:'Interpose upgrade: also works for an ally 2 squares away (the Bulwark leaps next to them), and he takes the damage −2.'}},
+ {id:'pen-b1',cout:1,palier:'penombre',voie:'B1',type:'sort',pp:1.5,nom:{fr:'Appel',en:'Summons'},effet:{fr:'Nouveau sort (1 Éclat, jet, créature à 4 cases, pas un boss) : la créature est tirée jusqu’à une case adjacente au Rempart.',en:'New spell (1 Shard, roll, creature within 4, not a boss): the creature is pulled to a square adjacent to the Bulwark.'}},
+ {id:'pen-b2',cout:1,palier:'penombre',voie:'B2',type:'amel',pp:1.5,nom:{fr:'Riposte tenace',en:'Lasting retaliation'},effet:{fr:'Amélioration de Riposte : elle dure jusqu’à la fin du round suivant (2 rounds) au lieu d’un seul.',en:'Retaliate upgrade: it lasts until the end of the next round (2 rounds) instead of one.'}},
+ {id:'pen-c1',cout:1,base:'lis-c',palier:'penombre',voie:'C1',type:'amel',pp:1.5,nom:{fr:'Mur souple',en:'Supple wall'},effet:{fr:'Amélioration de Mur de force : 1 Éclat au lieu de 2, et la ligne de 3 cases peut faire un coude (en L).',en:'Force wall upgrade: 1 Shard instead of 2, and the 3-square line may bend (L shape).'}},
+ {id:'pen-c2',cout:2,palier:'penombre',voie:'C2',type:'sort',pp:1.5,nom:{fr:'Dôme de force',en:'Force dome'},effet:{fr:'Nouveau sort (2 Éclats, auto) : dôme de 3 × 3 cases centré sur le Rempart, jusqu’à son prochain tour. Les attaques à distance contre les héros dedans ont −4.',en:'New spell (2 Shards, auto): 3 × 3 dome centred on the Bulwark, until his next turn. Ranged attacks against heroes inside get −4.'}},
+ {id:'pro-a1',cout:1,palier:'profondeurs',voie:'A1',type:'amel',pp:2,nom:{fr:'Armure salvatrice',en:'Saving armor'},effet:{fr:'Amélioration d’Armure de force : 1 fois par combat, quand l’allié protégé devrait tomber à 0 PV, l’armure se brise à la place : il reste à 1 PV et l’armure disparaît.',en:'Force armor upgrade: once per fight, when the protected ally would drop to 0 HP, the armor shatters instead: they stay at 1 HP and the armor is gone.'}},
+ {id:'pro-a2',palier:'profondeurs',voie:'A2',type:'passif',pp:2,nom:{fr:'Garde rapprochée',en:'Close guard'},effet:{fr:'Les alliés adjacents au Rempart ont +1 Défense.',en:'Allies adjacent to the Bulwark get +1 Defense.'}},
+ {id:'pro-b1',cout:1,palier:'profondeurs',voie:'B1',type:'amel',pp:2,nom:{fr:'Défi écrasant',en:'Crushing challenge'},effet:{fr:'Amélioration de Défi : portée 4 cases ; une créature défiée qui ne peut pas atteindre le Rempart a −2 pour toucher les autres héros.',en:'Challenge upgrade: range 4 squares; a challenged creature that cannot reach the Bulwark gets −2 to hit other heroes.'}},
+ {id:'pro-b2',palier:'profondeurs',voie:'B2',type:'passif',pp:2,nom:{fr:'Contre-coup',en:'Counterblow'},effet:{fr:'Quand une attaque au contact le rate, l’attaquant subit d4 (d6 si Riposte est active).',en:'When a melee attack misses him, the attacker takes d4 (d6 if Retaliate is active).'}},
+ {id:'pro-c1',base:'lis-c',palier:'profondeurs',voie:'C1',type:'explo',pp:2,nom:{fr:'Pont de force',en:'Force bridge'},effet:{fr:'Son Mur de force peut se poser à plat, en pont, au-dessus de l’eau, d’un trou ou de racines : cases praticables pour tous (2 rounds en combat, toute la tuile en exploration).',en:'His Force wall can be laid flat as a bridge over water, a hole or roots: squares walkable by all (2 rounds in combat, the whole tile while exploring).'}},
+ {id:'pro-c2',cout:2,base:'pen-c2',palier:'profondeurs',voie:'C2',type:'amel',pp:2,nom:{fr:'Dôme rempart',en:'Rampart dome'},effet:{fr:'Amélioration de Dôme de force : les créatures ne peuvent plus entrer dans le dôme (celles qui y sont déjà restent).',en:'Force dome upgrade: creatures can no longer enter the dome (those already inside stay).'}},
+ {id:'coe-a1',cout:1,palier:'coeur',voie:'A1',type:'amel',pp:2.5,nom:{fr:'Armure jumelle',en:'Twin armor'},effet:{fr:'Amélioration d’Armure de force : deux Armures peuvent être actives en même temps, sur deux cibles différentes (chacune se lance à part).',en:'Force armor upgrade: two Armors can be active at once, on two different targets (each is cast separately).'}},
+ {id:'coe-a2',palier:'coeur',voie:'A2',type:'passif',pp:2.5,nom:{fr:'Mur vivant',en:'Living wall'},effet:{fr:'Une créature qui entre sur une case adjacente au Rempart doit s’y arrêter (elle ne peut plus avancer ce tour-ci), même si elle vole.',en:'A creature that enters a square adjacent to the Bulwark must stop there (it cannot move further this turn), even if it flies.'}},
+ {id:'coe-b1',cout:1,palier:'coeur',voie:'B1',type:'amel',pp:2.5,nom:{fr:'Défi réflexe',en:'Reflex challenge'},effet:{fr:'Amélioration de Défi : 1 fois par round, il peut le lancer sans action (il paie toujours son Éclat).',en:'Challenge upgrade: once per round, he can cast it without an action (he still pays its Shard).'}},
+ {id:'coe-b2',cout:1,palier:'coeur',voie:'B2',type:'amel',pp:2.5,nom:{fr:'Représailles',en:'Reprisal'},effet:{fr:'Amélioration de Riposte : tant qu’elle est active, elle frappe aussi les créatures qui attaquent au contact un allié adjacent au Rempart.',en:'Retaliate upgrade: while active, it also strikes creatures that make a melee attack against an ally adjacent to the Bulwark.'}},
+ {id:'coe-c1',cout:2,palier:'coeur',voie:'C1',type:'amel',pp:2.5,base:'lis-c',nom:{fr:'Mur-prison',en:'Prison wall'},effet:{fr:'Amélioration de Mur de force : il peut le fermer en anneau autour d’une créature (pas un boss). Elle ne peut ni sortir ni attaquer pendant 1 round, et personne ne peut l’attaquer.',en:'Force wall upgrade: he can close it in a ring around a creature (not a boss). It can neither leave nor attack for 1 round, and nobody can attack it.'}},
+ {id:'coe-c2',cout:2,palier:'coeur',voie:'C2',type:'amel',pp:2.5,base:'pen-c2',nom:{fr:'Dôme mobile',en:'Moving dome'},effet:{fr:'Amélioration de Dôme de force : il dure 2 rounds au lieu d’1, et il suit le Rempart quand il se déplace.',en:'Force dome upgrade: it lasts 2 rounds instead of 1, and follows the Bulwark when he moves.'}},
+ {id:'pou-a',cout:4,palier:'pouvoir',voie:'A',type:'pouvoir',pp:5,nom:{fr:'Égide absolue',en:'Absolute aegis'},effet:{fr:'Pouvoir, 1 fois par combat, 4 Éclats, sans action : pendant 2 rounds (jusqu’à la fin du round suivant), les alliés à 3 cases ne subissent aucun dégât. Chaque attaque qui les touche fait perdre 1 PV au Rempart à la place.',en:'Power, once per fight, 4 Shards, no action: for 2 rounds (until the end of the next round), allies within 3 squares take no damage. Each attack that hits them makes the Bulwark lose 1 HP instead.'}},
+ {id:'pou-b',cout:4,palier:'pouvoir',voie:'B',type:'pouvoir',pp:5,nom:{fr:'Forteresse vivante',en:'Living fortress'},effet:{fr:'Pouvoir, 1 fois par combat, 4 Éclats, sans action, pendant 3 rounds : toutes les créatures à 4 cases sont défiées, Riposte est active, et le Rempart ne peut pas tomber sous 1 PV.',en:'Power, once per fight, 4 Shards, no action, for 3 rounds: every creature within 4 squares is challenged, Retaliate is active, and the Bulwark cannot drop below 1 HP.'}},
+ {id:'pou-c',cout:4,palier:'pouvoir',voie:'C',type:'pouvoir',pp:5,nom:{fr:'Citadelle',en:'Citadel'},effet:{fr:'Pouvoir, 1 fois par combat, 4 Éclats, sans action, pendant 3 rounds : enceinte de force de 5 × 5 cases centrée sur le Rempart. Aucune créature ne peut y entrer, et les attaques à distance venues de l’extérieur ont −4. Les créatures déjà dedans y restent.',en:'Power, once per fight, 4 Shards, no action, for 3 rounds: a 5 × 5 force enclosure centred on the Bulwark. No creature can enter it, and ranged attacks from outside get −4. Creatures already inside stay.'}}
+];
+const TYPES_ARBRES={
+ spe:{fr:'Spécialisé Égide',en:'Aegis specialist',ordre:['racine','lis-a','lis-ab','lis-ca','pen-a1','pen-a2','pen-c2','pen-b1','lis-b','pro-a1','pro-a2','pro-c2','pro-b1','pro-b2','coe-a1','coe-a2','pou-a','coe-c2','coe-b1']},
+ mel:{fr:'Mélangé Bastion + Murs',en:'Mixed Bastion + Walls',ordre:['racine','lis-b','lis-bc','lis-c','pen-b1','pen-b2','pen-c1','pen-c2','lis-ca','pro-b1','pro-b2','pro-c1','pro-c2','pro-a1','coe-b2','coe-c1','pou-b','coe-b1','coe-a1']}
+};
+/* ===== FIN DES DONNÉES ===== */
+
+const PALIERS=[
+ {k:'pouvoir',fr:'Pouvoirs',en:'Powers',lv:{fr:'niv. 18+ · 1 seul',en:'lvl 18+ · only 1'}},
+ {k:'coeur',fr:'Cœur du Voile',en:'Heart of the Veil',lv:{fr:'niv. 16–20',en:'lvl 16–20'}},
+ {k:'profondeurs',fr:'Profondeurs',en:'Depths',lv:{fr:'niv. 11–15',en:'lvl 11–15'}},
+ {k:'penombre',fr:'Pénombre',en:'Twilight',lv:{fr:'niv. 6–10',en:'lvl 6–10'}},
+ {k:'lisiere',fr:'Lisière',en:'Edge',lv:{fr:'niv. 3–5',en:'lvl 3–5'}},
+ {k:'racine',fr:'Racine',en:'Root',lv:{fr:'niv. 2',en:'lvl 2'}}
+];
+let L='fr';
+const W=150,H=86,GX=168,GY=128,X0=230,Y0=30;
+const vx={A1:0,A2:1,B1:2,B2:3,C1:4,C2:5};
+function pos(n){
+ const row=PALIERS.findIndex(p=>p.k===n.palier);const y=Y0+row*GY;
+ let x;
+ if(n.palier==='racine')x=2.5;
+ else if(n.palier==='pouvoir')x={A:0.5,B:2.5,C:4.5}[n.voie];
+ else if(n.palier==='lisiere')x={A:0.5,AB:1.5,B:2.5,BC:3.5,C:4.5,CA:5.5}[n.voie];
+ else x=vx[n.voie];
+ return{x:X0+x*GX,y};
+}
+function col(n){
+ if(n.voie==='R')return'var(--R)';
+ const v=n.voie;if(v.length===2&&isNaN(+v[1]))return null; // passerelle
+ return BR[v[0]].c;
+}
+function grad(n){return'g-'+n.voie;}
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+// liens d'accès selon le cadre
+function links(){
+ const out=[];const voies=['A1','A2','B1','B2','C1','C2'];
+ ['lis-a','lis-b','lis-c'].forEach(id=>out.push(['racine',id]));
+ ['lis-ab','lis-bc','lis-ca'].forEach(id=>{const v=byId[id].voie;out.push(['lis-'+v[0].toLowerCase(),id]);out.push(['lis-'+v[1].toLowerCase(),id,v==='CA'&&'wrapA']);});
+ const lis={A1:['lis-a','lis-ca'],A2:['lis-a','lis-ab'],B1:['lis-b','lis-ab'],B2:['lis-b','lis-bc'],C1:['lis-c','lis-bc'],C2:['lis-c','lis-ca']};
+ voies.forEach(v=>lis[v].forEach(s=>out.push([s,'pen-'+v.toLowerCase(),v==='A1'&&s==='lis-ca'&&'wrap'])));
+ [['pen','pro'],['pro','coe']].forEach(([a,b])=>voies.forEach((v,i)=>{
+  [-1,0,1].forEach(d=>{const j=(i+d+6)%6;const w=(i===0&&j===5)||(i===5&&j===0);out.push([a+'-'+voies[j].toLowerCase(),b+'-'+v.toLowerCase(),w&&'wrap']);});
+ }));
+ ['a','b','c'].forEach(b=>[1,2].forEach(k=>out.push(['coe-'+b+k,'pou-'+b])));
+ return out;
+}
+function draw(){
+ const svg=document.getElementById('tree');
+ const Wt=X0+5*GX+W/2+150,Ht=Y0+5*GY+H+20;
+ svg.setAttribute('width',Wt);svg.setAttribute('height',Ht);svg.setAttribute('viewBox',`0 0 ${Wt} ${Ht}`);
+ let s=`<defs>`;
+ [['AB','A','B'],['BC','B','C'],['CA','C','A']].forEach(([k,a,b])=>{s+=`<linearGradient id="g-${k}" x1="0" x2="1"><stop offset="0" stop-color="${getC(a)}"/><stop offset="1" stop-color="${getC(b)}"/></linearGradient>`;});
+ s+=`</defs>`;
+ PALIERS.forEach((p,i)=>{const y=Y0+i*GY+H/2;s+=`<text class="tier" x="10" y="${y-2}">${p[L]}</text><text class="tierlvl" x="10" y="${y+14}">${p.lv[L]}</text>`;});
+ links().forEach(([a,b,w])=>{const A=pos(byId[a]),B=pos(byId[b]);
+  if(w){return;}
+  s+=`<line class="link" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y+H}"/>`.replace(`y1="${A.y}"`,`y1="${A.y<B.y?A.y+H:A.y}"`).replace(`y2="${B.y+H}"`,`y2="${A.y<B.y?B.y:B.y+H}"`);
+ });
+ ['pen','pro','coe'].forEach(t=>{const a=pos(byId[t+'-a1']),c=pos(byId[t+'-c2']);s+=`<text class="ring" x="${a.x-W/2-6}" y="${a.y+H+16}" text-anchor="end">↺ C2</text><text class="ring" x="${c.x+W/2+6}" y="${c.y+H+16}">A1 ↺</text>`;});
+ {const ca=pos(byId['lis-ca']);s+=`<text class="ring" x="${ca.x+W/2+6}" y="${ca.y+H/2+4}">A ↺</text>`;}
+ NODES.forEach(n=>{const p=pos(n);const c=col(n);const stroke=c||`url(#${grad(n)})`;const filled=!!n.nom;
+  const vlab=n.palier==='lisiere'?(n.voie.length===2?(L==='fr'?'passerelle ':'bridge ')+n.voie:(L==='fr'?'branche ':'branch ')+n.voie):(n.palier==='pouvoir'?(L==='fr'?'branche ':'branch ')+n.voie:(n.voie==='R'?'':n.voie+' · '+VOIES[n.voie][L]));
+  const nm=filled?n.nom[L]:'—';const meta=filled?`${TYPES[n.type][L]} · ${String(n.pp).replace('.',L==='fr'?',':'.')} PP`:(L==='fr'?'à définir':'to define');
+  const oi=arbre?TYPES_ARBRES[arbre].ordre.indexOf(n.id):-1;const dim=arbre&&oi<0?' dim':'';
+  s+=`<g class="node${dim}" data-id="${n.id}" transform="translate(${p.x-W/2},${p.y})" tabindex="0"><rect width="${W}" height="${H}" fill="${filled?'#fff':'#faf9f6'}" stroke="${stroke}"/>`+
+   `<text class="vo" x="10" y="16" fill="${c||'#8a7f6b'}">${vlab}</text>${filled&&n.cout?`<text class="ord" x="${W-10}" y="16" text-anchor="end">💎${n.cout}</text>`:''}`+
+   `${oi>=0?`<text class="ord" x="10" y="76">#${oi+1} · ${L==='fr'?'niv.':'lvl'} ${oi+2}</text>`:''}<text class="nm" x="10" y="38">${esc(trunc(nm,21))}</text><text class="meta" x="10" y="58">${meta}</text></g>`;
+ });
+ svg.innerHTML=s;
+ svg.querySelectorAll('.node').forEach(g=>{g.onclick=()=>show(g.dataset.id);g.onkeydown=e=>{if(e.key==='Enter')show(g.dataset.id);};});
+}
+function nm(id){return byId[id].nom?byId[id].nom[L]:id;}
+function prereq(n){
+ if(n.palier==='racine')return L==='fr'?'niveau 2 (obligatoire)':'level 2 (mandatory)';
+ const src=links().filter(l=>l[1]===n.id).map(l=>l[0]);
+ const or=L==='fr'?' ou ':' or ';
+ let t='';
+ if(n.palier==='pouvoir'){t=(L==='fr'?'niveau 18, au moins 5 nœuds de la branche '+BR[n.voie].fr+' (passerelles comprises), ':'level 18, at least 5 nodes in the '+BR[n.voie].en+' branch (bridges included), ')+(L==='fr'?'et un de : ':'and one of: ')+src.map(nm).join(or)+(L==='fr'?' ; un seul pouvoir par héros':'; only one power per hero');return t;}
+ t=src.map(nm).join(or);
+ if(n.base)t+=(L==='fr'?' ; et posséder ':'; and own ')+nm(n.base);
+ return t;
+}
+function getC(b){return getComputedStyle(document.documentElement).getPropertyValue('--'+b).trim();}
+function trunc(t,n){return t.length>n?t.slice(0,n-1)+'…':t;}
+function esc(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+let cur='racine',arbre=null;
+function bar(){const B=document.getElementById('bar');
+ let h=`<button type="button" data-t="" aria-pressed="${!arbre}">${L==='fr'?'Arbre complet':'Full tree'}</button>`;
+ Object.entries(TYPES_ARBRES).forEach(([k,t])=>{h+=`<button type="button" data-t="${k}" aria-pressed="${arbre===k}">${t[L]} (19 ${L==='fr'?'points':'points'})</button>`;});
+ B.innerHTML=h;B.querySelectorAll('button').forEach(b=>b.onclick=()=>{arbre=b.dataset.t||null;bar();draw();show(cur);budget();});}
+function fmt(x){return String(x).replace('.',L==='fr'?',':'.');}
+function budget(){
+ const rows=[['racine',1,1],['lisiere',6,1],['penombre',6,1.5],['profondeurs',6,2],['coeur',6,2.5],['pouvoir',3,5]];
+ const lab=k=>PALIERS.find(p=>p.k===k)[L];
+ let h=`<h2>${L==='fr'?'Budget de puissance':'Power budget'}</h2><table><tr><th>${L==='fr'?'Palier':'Tier'}</th><th>${L==='fr'?'Nœuds':'Nodes'}</th><th>${L==='fr'?'Somme (PP)':'Sum (PP)'}</th><th>${L==='fr'?'Cible':'Target'}</th><th>${L==='fr'?'Écart':'Gap'}</th></tr>`;
+ let T=0,C=0;
+ rows.forEach(([k,c,b])=>{const ns=NODES.filter(n=>n.palier===k);const sum=ns.reduce((a,n)=>a+(n.pp||0),0);const tgt=c*b;T+=sum;C+=tgt;
+  h+=`<tr><td>${lab(k)}</td><td class="n">${ns.length}</td><td class="n">${fmt(sum)}</td><td class="n">${c} × ${fmt(b)} = ${fmt(tgt)}</td><td class="n ${sum===tgt?'ok':''}">${sum===tgt?'0 %':fmt(Math.round((sum-tgt)/tgt*100))+' %'}</td></tr>`;});
+ h+=`<tr><td><b>Total</b></td><td class="n">${NODES.length}</td><td class="n"><b>${fmt(T)}</b></td><td class="n">${fmt(C)}</td><td></td></tr></table>`;
+ if(arbre){const t=TYPES_ARBRES[arbre];const sum=t.ordre.reduce((a,id)=>a+byId[id].pp,0);
+  h+=`<p class="tag" style="margin-top:10px">${t[L]} : ${t.ordre.length} ${L==='fr'?'points, total':'points, total'} ${fmt(sum)} PP. ${L==='fr'?'Les numéros sur les nœuds donnent l’ordre d’achat (niveau = numéro + 1).':'Numbers on nodes give the purchase order (level = number + 1).'}</p>`;}
+ document.getElementById('budget').innerHTML=h;}
+function show(id){cur=id;const n=byId[id];const P=document.getElementById('panel');
+ document.querySelectorAll('.node').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+ if(!n.nom){P.innerHTML=`<h2>${id}</h2><p class="tag">${L==='fr'?'Nœud encore vide.':'Node still empty.'}</p>`;return;}
+ const pre=`<p class="tag">${L==='fr'?'Prérequis : ':'Prerequisites: '}${esc(prereq(n))}</p>`;
+ P.innerHTML=`<h2>${esc(n.nom[L])} <span class="tag">· ${n.nom[L==='fr'?'en':'fr']}</span></h2><p class="tag">rempart-${id} · ${TYPES[n.type][L]} · ${String(n.pp).replace('.',L==='fr'?',':'.')} PP${n.cout?` · 💎 ${n.cout} ${L==='fr'?'Éclat'+(n.cout>1?'s':''):'Shard'+(n.cout>1?'s':'')}`:''}</p><p>${esc(n.effet[L])}</p>${pre}`;
+}
+function legend(){
+ let s='';['A','B','C'].forEach(b=>{s+=`<span><i class="sw" style="background:${BR[b].c}"></i><b>${b} · ${BR[b][L]}</b>&nbsp;— ${BR[b].st[L]}</span>`;});
+ s+=`<span><i class="sw" style="background:var(--R)"></i>${L==='fr'?'Racine':'Root'}</span><span>${L==='fr'?'↺ : l’anneau se referme, C2 touche A1 et la passerelle CA touche A':'↺: the ring closes, C2 touches A1 and the CA bridge touches A'}</span>`;
+ document.getElementById('legend').innerHTML=s;
+}
+function setLang(l){L=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=e.dataset[l]);
+ legend();bar();draw();show(cur);budget();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang('fr');
+</script>
+</body>
+</html>
