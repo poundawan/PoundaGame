@@ -29,15 +29,15 @@ chaque conversation de classe doit y reporter le champ `cout` et les nouveaux po
 | Rempart | Forteresse vivante | 4 | 2 rounds | **3 rounds** |
 | Rempart | Citadelle | 4 | 2 rounds | **3 rounds** |
 | Tisseur | Grand tissage | 5 | 2d6 PV | **3d6 PV** |
-| Tisseur | Unisson | 5 | 1 action en plus | 1 action en plus, **puis 1 autre au round suivant** |
+| Tisseur | Unisson | 5 | 1 action en plus, alliés à 4 cases | 1 action en plus, **alliés à 6 cases** (repli du 30/11) |
 | Tisseur | Grande toile | 5 | créatures à 4 cases ; jet normal pour un boss | **à 6 cases ; jet à −3 pour un boss** |
 | Lamesort | Mille lames | 5 | 4 attaques d8 | **6 attaques d8** |
 | Lamesort | Marteau du Voile | 5 | d12 + d6 aux autres | **2d12 + d8 aux autres** |
 | Lamesort | Lance céleste | 5 | d10 sur la ligne | **2d10 sur la ligne** |
 | Pisteur | Pluie d'étoiles | 5 | d8 à 8 cases | **2d8 à 8 cases** |
-| Pisteur | Hallali | 5 | jusqu'à la fin du round suivant | **pendant 3 rounds** |
+| Pisteur | Hallali | 5 | jusqu'à la fin du round suivant | **pendant 2 rounds** (repli du 30/11, au lieu de 3) |
 | Pisteur | Sceau du Voile | 5 | d8 en zone 3 × 3 | **2d8 en zone 3 × 3** |
-| Passe-Ombre | Mille pas | 5 | 3 Lames d'ombre gratuites au plus | **5 au plus** |
+| Passe-Ombre | Mille pas | 5 | 3 Lames d'ombre gratuites au plus | **4 au plus** (repli du 30/11, au lieu de 5) |
 | Passe-Ombre | Ballet d'ombres | 5 | −2 Défense jusqu'à la fin du round | **−2 Défense pendant 2 rounds** |
 | Passe-Ombre | Éclipse | 5 | 1 charge de lanterne, jusqu'au prochain tour | **5 Éclats au lieu de la charge, pendant 2 rounds** |
 | Élémentaliste | Nova | 6 | 3d12 | **5d12** |
@@ -61,8 +61,11 @@ J'ai noté le coût du sort principal.
 
 ## Points à vérifier
 
-1. **Renforts des pouvoirs** : ils sont estimés, pas simulés. Les plus forts sont Hallali (3 rounds)
-   et Mille pas (5 Lames gratuites) : à surveiller en premier.
+1. **Renforts des pouvoirs** : ils sont estimés, pas simulés. Le 30/11, trois renforts jugés trop
+   forts par leurs conversations ont été ramenés : Hallali à 2 rounds (au lieu de 3), Unisson à
+   1 action en plus à 6 cases (au lieu de 2 actions), Mille pas à 4 Lames (au lieu de 5).
+   À l'inverse, **Mille lames** (Lamesort) semble trop faible : 6 d8 pour 5 Éclats, guère mieux que
+   5 Lames ordinaires. Piste : 7 attaques ou un coût de 4. À trancher en simulation.
 2. **Rempart** : un pouvoir à 4 Éclats pour une réserve de 7 reste lourd. À regarder en simulation.
 3. Les **sujets des classes** (s63 à s66, s68) ne mentionnent pas encore la règle. Seul s67
    (Élémentaliste) est à jour.
