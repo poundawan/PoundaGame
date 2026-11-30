@@ -50,7 +50,7 @@ section.card h2{font:600 17px system-ui;margin:0 0 6px}
 <header>
  <div>
   <h1><span data-l="fr">Pisteur — arbre de progression</span><span data-l="en" hidden>Tracker — progression tree</span></h1>
-  <p class="sub"><span data-l="fr">Maquette de travail, 28 nœuds remplis. Cadre commun : docs/progression.md. Clique un nœud pour voir son effet.</span><span data-l="en" hidden>Working mock-up, all 28 nodes filled. Shared framework: docs/progression.md. Click a node to see its effect.</span></p>
+  <p class="sub"><span data-l="fr">Maquette de travail, 28 nœuds remplis. 💎 = coût en Éclats (règle commune du cadre, §4). Cadre commun : docs/progression.md. Clique un nœud pour voir son effet.</span><span data-l="en" hidden>Working mock-up, all 28 nodes filled. 💎 = Shard cost (shared rule, framework §4). Shared framework: docs/progression.md. Click a node to see its effect.</span></p>
  </div>
  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-set="fr" aria-pressed="true">FR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
 </header>
@@ -153,11 +153,11 @@ const FILL = {
  "pisteur-coe-c2":{type:"sort",fr:"Cage de lumière",en:"Light Cage",pp:2.5,
   efr:"Nouveau sort (2 Éclats, portée 6) : la créature ne peut ni bouger ni attaquer pendant 1 round. Un boss peut attaquer, mais ne bouge pas.",een:"New spell (2 Shards, range 6): the creature can neither move nor attack for 1 round. A boss can still attack, but does not move."},
  "pisteur-pou-a":{type:"pouvoir",fr:"Pluie d'étoiles",en:"Starfall",pp:5,
-  efr:"Pouvoir, 1 fois par combat, sans Éclat, 1 action : chaque créature à 8 cases ou moins du Pisteur subit d8 (un jet par cible). Niveau 18 et au moins 5 nœuds de la branche Tir.",een:"Power, once per fight, no Shard, 1 action: every creature within 8 squares of the Tracker takes d8 (one roll per target). Level 18 and at least 5 nodes of the Archer's Eye branch."},
+  efr:"Pouvoir, 1 fois par combat, 5 Éclats, 1 action : chaque créature à 8 cases ou moins du Pisteur subit 2d8 (un jet par cible). Niveau 18 et au moins 5 nœuds de la branche Œil de l'archer.",een:"Power, once per fight, 5 Shards, 1 action: every creature within 8 squares of the Tracker takes 2d8 (one roll per target). Level 18 and at least 5 nodes of the Archer's Eye branch."},
  "pisteur-pou-b":{type:"pouvoir",fr:"Hallali",en:"Tally-Ho",pp:5,
-  efr:"Pouvoir, 1 fois par combat, sans Éclat ni action : jusqu'à la fin du round suivant, chaque héros gagne 1 action de plus, à utiliser seulement contre une cible illuminée. Niveau 18 et au moins 5 nœuds de la branche Chasse.",een:"Power, once per fight, no Shard, no action: until the end of the next round, each hero gains 1 extra action, usable only against a lit target. Level 18 and at least 5 nodes of the Hunter's Path branch."},
+  efr:"Pouvoir, 1 fois par combat, 5 Éclats, sans action : pendant 3 rounds (ce round et les 2 suivants), chaque héros gagne 1 action de plus par round, à utiliser seulement contre une cible illuminée. Niveau 18 et au moins 5 nœuds de la branche Voie du chasseur.",een:"Power, once per fight, 5 Shards, no action: for 3 rounds (this round and the next 2), each hero gains 1 extra action per round, usable only against a lit target. Level 18 and at least 5 nodes of the Hunter's Path branch."},
  "pisteur-pou-c":{type:"pouvoir",fr:"Sceau du Voile",en:"Veil Seal",pp:5,
-  efr:"Pouvoir, 1 fois par combat, sans Éclat, 1 action, portée 6 : zone de 3 × 3 cases, chaque créature dedans subit d8 et ne peut plus bouger pendant 2 rounds (un boss : 1 round). Niveau 18 et au moins 5 nœuds de la branche Pièges.",een:"Power, once per fight, no Shard, 1 action, range 6: 3 × 3 area, every creature inside takes d8 and cannot move for 2 rounds (a boss: 1 round). Level 18 and at least 5 nodes of the Rune Web branch."},
+  efr:"Pouvoir, 1 fois par combat, 5 Éclats, 1 action, portée 6 : zone de 3 × 3 cases, chaque créature dedans subit 2d8 et ne peut plus bouger pendant 2 rounds (un boss : 1 round). Niveau 18 et au moins 5 nœuds de la branche Toile de runes.",een:"Power, once per fight, 5 Shards, 1 action, range 6: 3 × 3 area, every creature inside takes 2d8 and cannot move for 2 rounds (a boss: 1 round). Level 18 and at least 5 nodes of the Rune Web branch."},
 };
 for (const n of N) if (FILL[n.id]) Object.assign(n, FILL[n.id]);
 /* Arbres types : niveau → nœud pris */
@@ -165,6 +165,10 @@ const TYPES_ARBRES = {
  spe:{fr:"Spécialisé Tir",en:"Specialised: Archer's Eye",ordre:["pisteur-racine","pisteur-lis-a","pisteur-lis-ca","pisteur-lis-ab","pisteur-pen-a1","pisteur-pen-a2","pisteur-pen-b1","pisteur-pen-c2","pisteur-lis-b","pisteur-pro-a1","pisteur-pro-a2","pisteur-pro-b1","pisteur-pro-c2","pisteur-pen-b2","pisteur-coe-a1","pisteur-coe-a2","pisteur-pou-a","pisteur-coe-b1","pisteur-coe-c2"]},
  mix:{fr:"Mélangé Chasse et Pièges",en:"Mixed: Hunt and Traps",ordre:["pisteur-racine","pisteur-lis-b","pisteur-lis-c","pisteur-lis-bc","pisteur-pen-b1","pisteur-pen-c1","pisteur-pen-b2","pisteur-pen-c2","pisteur-lis-ca","pisteur-pro-b1","pisteur-pro-c1","pisteur-pro-c2","pisteur-pro-b2","pisteur-lis-ab","pisteur-coe-b1","pisteur-coe-c1","pisteur-pou-b","pisteur-coe-c2","pisteur-coe-b2"]}
 };
+
+/* Coûts en Éclats (règle commune, cadre §4, 30/11/2026) : nœuds qui donnent ou modifient un sort, et pouvoirs */
+const COUTS={"pisteur-lis-a":1,"pisteur-lis-b":1,"pisteur-lis-c":1,"pisteur-lis-ca":1,"pisteur-pen-a1":1,"pisteur-pen-a2":2,"pisteur-pen-c1":1,"pisteur-pen-c2":1,"pisteur-pro-a1":2,"pisteur-pro-a2":2,"pisteur-pro-c2":1,"pisteur-coe-a1":1,"pisteur-coe-a2":2,"pisteur-coe-b1":1,"pisteur-coe-c2":2,"pisteur-pou-a":5,"pisteur-pou-b":5,"pisteur-pou-c":5};
+for (const n of N) if (COUTS[n.id]!=null) n.cout=COUTS[n.id];
 
 /* Prérequis calculés (cadre §2) pour les paliers au-dessus de la Pénombre et les pouvoirs */
 {const R=["A1","A2","B1","B2","C1","C2"],T=["penombre","profondeurs","coeur"];
@@ -256,7 +260,7 @@ function draw(){
   const name=n.type?n[lang]:(lang==="fr"?"à définir":"to define");
   wrapText(g,name,x,y-8,W-16);
   const t=n.type?TYPES[n.type]:null;
-  el("text",{x,y:y+26,"text-anchor":"middle",class:"meta"},g).textContent=(t?t.ic+" "+t[lang]:"—")+" · "+(n.pp!=null?fmt(n.pp)+" PP":"? PP");
+  el("text",{x,y:y+26,"text-anchor":"middle",class:"meta"},g).textContent=(t?t.ic+" "+t[lang]:"—")+" · "+(n.pp!=null?fmt(n.pp)+" PP":"? PP")+(n.cout!=null?" · 💎"+n.cout:"");
   if(ord>=0){el("circle",{cx:x+W/2-4,cy:y-H/2+4,r:13,fill:"#1f2421"},g);el("text",{x:x+W/2-4,y:y-H/2+8,"text-anchor":"middle",style:"font:700 11px system-ui;fill:#fff"},g).textContent=ord+2;}
   g.addEventListener("click",()=>{sel=n.id;draw();detail(n);});
   g.addEventListener("keydown",e=>{if(e.key==="Enter"){sel=n.id;draw();detail(n);}});
@@ -283,7 +287,7 @@ function detail(n){
  d.innerHTML="";
  const h=document.createElement("h2");h.textContent=n.type?n[lang]:(lang==="fr"?"Nœud à définir":"Node to define");d.appendChild(h);
  const m=document.createElement("p");m.className="m";
- m.textContent=`${n.id} · ${PALIERS[n.palier][lang]} · ${voieLabel(n)} · ${t} · ${n.pp!=null?fmt(n.pp):"?"} PP`+(pre?(lang==="fr"?" · prérequis : ":" · requires: ")+pre:"")+(n.requiert?(lang==="fr"?" · il faut connaître "+n.requiert:" · needs the spell"):"");
+ m.textContent=`${n.id} · ${PALIERS[n.palier][lang]} · ${voieLabel(n)} · ${t} · ${n.pp!=null?fmt(n.pp):"?"} PP`+(n.cout!=null?` · 💎 ${n.cout} ${lang==="fr"?"Éclat"+(n.cout>1?"s":""):"Shard"+(n.cout>1?"s":"")}`:"")+(pre?(lang==="fr"?" · prérequis : ":" · requires: ")+pre:"")+(n.requiert?(lang==="fr"?" · il faut connaître "+n.requiert:" · needs the spell"):"");
  d.appendChild(m);
  const p=document.createElement("p");p.textContent=(lang==="fr"?n.efr:n.een)||"";d.appendChild(p);
 }
