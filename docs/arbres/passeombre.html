@@ -85,6 +85,43 @@ const NODES=[
  ...["penombre","profondeurs","coeur"].flatMap((t,i)=>["A1","A2","B1","B2","C1","C2"].map(v=>({id:["p","f","c"][i]+"-"+v.toLowerCase(),palier:t,voie:v}))),
  {id:"pouvoir-a",palier:"pouvoir",voie:"A"},{id:"pouvoir-b",palier:"pouvoir",voie:"B"},{id:"pouvoir-c",palier:"pouvoir",voie:"C"}
 ];
+/* Contenu des nœuds, ajouté au fil des choix */
+const FILL={
+ "l-a":{type:"amelio",pp:1,nom:"Pas allongé",nom_en:"Long Step",
+  effet:"Pas d'ombre : portée 4 → 6 cases.",effet_en:"Shadow Step: range 4 → 6 squares."},
+ "l-c":{type:"amelio",pp:1,nom:"Lame affûtée",nom_en:"Honed Blade",
+  effet:"Lame d'ombre : d6 → d8.",effet_en:"Shadow Blade: d6 → d8."},
+ "l-ab":{type:"explo",pp:1,nom:"Passage d'ombre",nom_en:"Shadow Passage",
+  effet:"Exploration, 1 fois par tuile : Pas d'ombre sans Éclat, en emmenant un allié adjacent (franchir un obstacle, atteindre un point de fouille isolé).",
+  effet_en:"Exploration, once per tile: Shadow Step costs no Shard and brings an adjacent ally along (cross an obstacle, reach an isolated search spot)."},
+ "l-bc":{type:"passif",pp:1,nom:"Coup bas",nom_en:"Low Blow",
+  effet:"Une créature qu'il vient de déplacer (Échange d'ombres, Ombre tirée) : +2 pour la toucher avec Lame d'ombre ce tour.",
+  effet_en:"A creature he has just moved (Shadow Swap, Shadow Pull): +2 to hit it with Shadow Blade this turn."},
+ "l-ca":{type:"explo",pp:1,nom:"Œil de nuit",nom_en:"Night Eye",
+  effet:"Exploration : +2 aux tests de fouille et contre les pièges.",effet_en:"Exploration: +2 to search tests and against traps."}
+};
+Object.assign(FILL,{
+ "p-a1":{type:"passif",pp:1.5,nom:"Frappe-éclair",nom_en:"Flash Strike",
+  effet:"Une Lame d'ombre lancée juste après un Pas d'ombre : +2 pour toucher et +1 dégât.",
+  effet_en:"A Shadow Blade cast right after a Shadow Step: +2 to hit and +1 damage."},
+ "p-a2":{type:"passif",pp:1.5,nom:"Repli d'ombre",nom_en:"Shadow Retreat",
+  effet:"1 fois par combat, quand une créature l'attaque : il se téléporte de 2 cases avant le jet, l'attaque est perdue.",
+  effet_en:"Once per fight, when a creature attacks him: he teleports 2 squares before the roll and the attack is lost."},
+ "p-b1":{type:"amelio",pp:1.5,nom:"Échange salvateur",nom_en:"Saving Swap",
+  effet:"Échange d'ombres peut aussi échanger deux autres personnages à portée (alliés ou créature), pas seulement lui.",
+  effet_en:"Shadow Swap can also swap two other characters in range (allies or a creature), not only himself."},
+ "p-b2":{type:"amelio",pp:1.5,nom:"Ombre repoussante",nom_en:"Repelling Shadow",
+  effet:"Ombre tirée peut aussi repousser de 3 cases ; une cible poussée contre un obstacle subit d4.",
+  effet_en:"Shadow Pull can also push 3 squares; a target pushed into an obstacle takes d4."},
+ "p-c1":{type:"sort",pp:1.5,nom:"Lame jumelle",nom_en:"Twin Blade",
+  effet:"Nouveau sort (2 Éclats, portée 2, jet) : deux Lames d'ombre contre deux créatures différentes.",
+  effet_en:"New spell (2 Shards, range 2, roll): two Shadow Blades against two different creatures."},
+ "p-c2":{type:"passif",pp:1.5,nom:"Lame tapie",nom_en:"Lurking Blade",
+  effet:"Depuis une case d'ombre, Lame d'ombre a +2 pour toucher et +1 de portée.",
+  effet_en:"From a shadow square, Shadow Blade gets +2 to hit and +1 range."}
+});
+const VOIES={A1:{fr:"Frappe-éclair",en:"Flash Strike"},A2:{fr:"Esquive",en:"Evasion"},B1:{fr:"Gardien",en:"Warden"},B2:{fr:"Geôlier",en:"Jailer"},C1:{fr:"Traque",en:"Hunt"},C2:{fr:"Ombres tranchantes",en:"Cutting Shadows"}};
+NODES.forEach(n=>Object.assign(n,FILL[n.id]||{}));
 /* ===== Mise en page ===== */
 const X={A1:170,A2:330,B1:530,B2:690,C1:890,C2:1050};
 const LX={A:250,ab:430,B:610,bc:790,C:970,ca:1150};
@@ -137,6 +174,9 @@ function draw(){
   if(!ghost){d.tabIndex=0;d.onclick=()=>{SEL=n.id;draw();};d.onkeydown=e=>{if(e.key==="Enter"){SEL=n.id;draw();}};}
   tree.appendChild(d);};
  NODES.forEach(n=>mk(n,pos(n)));
+ Object.entries(VOIES).forEach(([k,v])=>{const tx=document.createElementNS("http://www.w3.org/2000/svg","text");
+  tx.setAttribute("x",X[k]);tx.setAttribute("y",Y.coeur-40);tx.setAttribute("text-anchor","middle");tx.setAttribute("fill",getComputedStyle(document.documentElement).getPropertyValue("--"+k[0]));
+  tx.setAttribute("font-size","12");tx.setAttribute("font-weight","600");tx.textContent=k+" · "+(LANG==="en"?v.en:v.fr);svg.appendChild(tx);});
  legend();detail();budget();
 }
 function legend(){document.getElementById("legend").innerHTML=Object.entries(BRANCHES).map(([k,b])=>`<span><i class="sw" style="background:${COL[k]}"></i><b>${k}</b> ${t(b,"fr")} — ${LANG==="en"?b.style_en:b.style_fr}</span>`).join("")+
@@ -146,7 +186,7 @@ function detail(){const el=document.getElementById("detail");const n=byId[SEL];
  const pr=(n.palier==="racine"?[]:n.palier==="lisiere"&&n.voie.length===1?["racine"]:n.palier==="lisiere"?n.prereq:feeders(n));
  const nm=id=>byId[id]&&byId[id].nom?t(byId[id],"nom"):id;
  el.innerHTML=`<h2>${n.nom?t(n,"nom"):(LANG==="en"?"To define":"À définir")}</h2>
- <p class="muted">passeombre-${n.id} · ${t(TIERS[n.palier],"fr")} · ${n.voie||"—"} · ${n.type?t(TYPES[n.type],"fr"):"—"} · ${n.pp!=null?fmt(n.pp)+" PP":"—"} (${LANG==="en"?"target":"cible"} ${fmt(TIERS[n.palier].cible)} PP)</p>
+ <p class="muted">passeombre-${n.id} · ${t(TIERS[n.palier],"fr")} · ${n.voie?(n.voie+(VOIES[n.voie]?" "+(LANG==="en"?VOIES[n.voie].en:VOIES[n.voie].fr):n.voie.length===1&&BRANCHES[n.voie]?" "+t(BRANCHES[n.voie],"fr"):"")):"—"} · ${n.type?t(TYPES[n.type],"fr"):"—"} · ${n.pp!=null?fmt(n.pp)+" PP":"—"} (${LANG==="en"?"target":"cible"} ${fmt(TIERS[n.palier].cible)} PP)</p>
  <p>${n.effet?t(n,"effet"):'<span class="muted">—</span>'}</p>
  <p class="muted">${LANG==="en"?"Access":"Accès"} : ${n.palier==="pouvoir"?(LANG==="en"?"level 18, at least 5 nodes in the branch (bridges count), one of: ":"niveau 18, au moins 5 nœuds dans la branche (passerelles comprises), et l'un de : "):(n.palier==="lisiere"&&n.voie.length===2?(LANG==="en"?"one of: ":"l'un de : "):(pr.length>1?(LANG==="en"?"one of: ":"l'un de : "):""))}${pr.map(nm).join(", ")||"—"}</p>`;}
 function budget(){const rows=["racine","lisiere","penombre","profondeurs","coeur","pouvoir"].map(k=>{const ns=NODES.filter(n=>n.palier===k);const f=ns.filter(n=>n.pp!=null);
