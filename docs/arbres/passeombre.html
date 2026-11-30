@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbre du Passe-Ombre — maquette</title>
+<style>
+:root{--bg:#10151c;--panel:#18202a;--line:#2c3846;--fg:#e8ecf1;--muted:#93a1b2;
+ --A:#8f7cf0;--B:#2fb8a6;--C:#e0607a;--gold:#e8b85a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;padding:20px 24px 8px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;max-width:80ch}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;background:none;color:var(--muted);border:0;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:4px 24px 10px;color:var(--muted);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.scroll{overflow-x:auto;padding:0 12px 12px}
+.tree{position:relative;width:1240px;height:800px;margin:0 auto}
+.tree svg{position:absolute;inset:0}
+.tier{position:absolute;left:0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;width:100px;text-align:left;padding-left:8px}
+.node{position:absolute;width:136px;min-height:62px;transform:translate(-50%,-50%);background:var(--panel);
+ border:2px solid var(--c,var(--line));border-radius:10px;padding:6px 8px;cursor:pointer;text-align:center}
+.node:hover,.node:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.node.sel{box-shadow:0 0 0 3px var(--fg)}
+.node .nm{font-size:13px;font-weight:600;display:block;line-height:1.2}
+.node .meta{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.node.empty .nm{color:var(--muted);font-weight:400;font-style:italic}
+.node.bridge{border-style:dashed}
+.node.ghost{opacity:.45;cursor:default}
+.node.root{--c:var(--gold)}
+.node.power{border-width:3px;background:#1e1a10}
+.badge{display:inline-block;font-size:10px;border:1px solid var(--muted);border-radius:999px;padding:0 6px;margin-top:3px;color:var(--muted)}
+#detail{max-width:1240px;margin:8px auto 24px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#detail h2{margin:0 0 4px;font-size:18px}
+#detail p{margin:6px 0}
+.muted{color:var(--muted)}
+table{border-collapse:collapse;margin:8px auto 30px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+.ok{color:#6fd08c}.warn{color:var(--gold)}
+h3{max-width:1240px;margin:20px auto 0;padding:0 20px;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1><span data-l="fr">Arbre du Passe-Ombre</span><span data-l="en" hidden>Shadowstep tree</span></h1>
+  <p class="sub"><span data-l="fr">Maquette de travail. Cadre commun v0.1 (docs/progression.md) : racine au niveau 2, Lisière avec 3 passerelles, 6 voies sur 3 paliers, 3 pouvoirs (un seul par héros). Clique un nœud pour lire son effet.</span><span data-l="en" hidden>Working mock-up. Shared framework v0.1 (docs/progression.md): root at level 2, Edge with 3 bridges, 6 paths over 3 tiers, 3 powers (only one per hero). Click a node to read its effect.</span></p>
+ </div>
+ <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</header>
+<div class="legend" id="legend"></div>
+<div class="scroll"><div class="tree" id="tree"><svg id="links" width="1240" height="800" aria-hidden="true"></svg></div></div>
+<section id="detail" aria-live="polite"></section>
+<h3><span data-l="fr">Budget par palier</span><span data-l="en" hidden>Budget per tier</span></h3>
+<table id="budget"></table>
+
+<script>
+/* ===== Données de l'arbre (source unique, recopiée dans docs/arbres/passeombre.md) ===== */
+const BRANCHES={
+ A:{fr:"Voie du Pas",en:"Path of the Step",style_fr:"Se déplacer soi-même : se téléporter, frapper puis s'éclipser.",style_en:"Moving yourself: teleport, strike, then slip away."},
+ B:{fr:"Voie du Marionnettiste",en:"Puppeteer's Path",style_fr:"Déplacer les autres : échanger, tirer, repousser alliés et créatures.",style_en:"Moving others: swap, pull, push allies and creatures."},
+ C:{fr:"Voie de la Lame",en:"Path of the Blade",style_fr:"Dégâts d'ombre à mi-distance, surtout depuis les cases d'ombre.",style_en:"Shadow damage at mid-range, especially from shadow squares."}
+};
+const TYPES={sort:{fr:"Nouveau sort",en:"New spell"},amelio:{fr:"Amélioration",en:"Upgrade"},passif:{fr:"Passif",en:"Passive"},explo:{fr:"Exploration",en:"Exploration"},talent:{fr:"Talent",en:"Talent"},pouvoir:{fr:"Pouvoir",en:"Power"}};
+const TIERS={racine:{fr:"Racine",en:"Root",lvl:"2",cible:1},lisiere:{fr:"Lisière",en:"Edge",lvl:"3–5",cible:1},penombre:{fr:"Pénombre",en:"Twilight",lvl:"6–10",cible:1.5},profondeurs:{fr:"Profondeurs",en:"Depths",lvl:"11–15",cible:2},coeur:{fr:"Cœur du Voile",en:"Heart of the Veil",lvl:"16–20",cible:2.5},pouvoir:{fr:"Pouvoir",en:"Power",lvl:"18+",cible:5}};
+/* voie : A, B, C (Lisière), ab/bc/ca (passerelles), A1…C2 (paliers), A/B/C (pouvoirs) */
+const NODES=[
+ {id:"racine",palier:"racine",voie:"",type:"talent",pp:1,nom:"Ombre filante",nom_en:"Fleeting Shadow",
+  effet:"1 fois par tour, juste après avoir lancé un sort de placement (Pas d'ombre, Échange d'ombres, Ombre tirée), il glisse de 1 case sans action.",
+  effet_en:"Once per turn, right after casting a positioning spell (Shadow Step, Shadow Swap, Shadow Pull), he slides 1 square without an action.",prereq:[]},
+ {id:"l-a",palier:"lisiere",voie:"A",prereq:["racine"]},
+ {id:"l-ab",palier:"lisiere",voie:"ab",prereq:["l-a","l-b"]},
+ {id:"l-b",palier:"lisiere",voie:"B",type:"sort",pp:1,nom:"Ombre tirée",nom_en:"Shadow Pull",
+  effet:"Nouveau sort (1 Éclat, portée 4, jet) : la cible est tirée de 3 cases vers lui.",
+  effet_en:"New spell (1 Shard, range 4, roll): the target is pulled 3 squares toward him.",prereq:["racine"]},
+ {id:"l-bc",palier:"lisiere",voie:"bc",prereq:["l-b","l-c"]},
+ {id:"l-c",palier:"lisiere",voie:"C",prereq:["racine"]},
+ {id:"l-ca",palier:"lisiere",voie:"ca",prereq:["l-c","l-a"]},
+ ...["penombre","profondeurs","coeur"].flatMap((t,i)=>["A1","A2","B1","B2","C1","C2"].map(v=>({id:["p","f","c"][i]+"-"+v.toLowerCase(),palier:t,voie:v}))),
+ {id:"pouvoir-a",palier:"pouvoir",voie:"A"},{id:"pouvoir-b",palier:"pouvoir",voie:"B"},{id:"pouvoir-c",palier:"pouvoir",voie:"C"}
+];
+/* ===== Mise en page ===== */
+const X={A1:170,A2:330,B1:530,B2:690,C1:890,C2:1050};
+const LX={A:250,ab:430,B:610,bc:790,C:970,ca:1150};
+const PX={A:250,B:610,C:970};
+const Y={pouvoir:60,coeur:190,profondeurs:310,penombre:430,lisiere:575,racine:720};
+const COL={A:"var(--A)",B:"var(--B)",C:"var(--C)"};
+const RING=["A1","A2","B1","B2","C1","C2"];
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+function pos(n){if(n.palier==="racine")return[610,Y.racine];if(n.palier==="lisiere")return[LX[n.voie],Y.lisiere];if(n.palier==="pouvoir")return[PX[n.voie],Y.pouvoir];return[X[n.voie],Y[n.palier]];}
+function color(n){if(n.palier==="racine")return"var(--gold)";const v=n.voie;if(v.length===2&&v===v.toLowerCase())return null;return COL[v[0]];}
+/* accès : au palier précédent, sa voie ou une voie voisine de l'anneau */
+const PREV={penombre:"lisiere",profondeurs:"penombre",coeur:"profondeurs"};
+const LIS_FEED={A1:["A","ca"],A2:["A","ab"],B1:["B","ab"],B2:["B","bc"],C1:["C","bc"],C2:["C","ca"]};
+function feeders(n){
+ if(n.palier==="lisiere")return n.voie.length===1?["racine"]:[];
+ if(n.palier==="penombre")return LIS_FEED[n.voie].map(v=>"l-"+v.toLowerCase());
+ if(n.palier==="pouvoir")return["1","2"].map(k=>"c-"+(n.voie+k).toLowerCase());
+ const i=RING.indexOf(n.voie),p={profondeurs:"p",coeur:"f"}[n.palier];
+ return[RING[(i+5)%6],n.voie,RING[(i+1)%6]].map(v=>p+"-"+v.toLowerCase());
+}
+let LANG="fr",SEL=null;
+function t(o,k){return LANG==="en"?(o[k+"_en"]??o[k]):o[k];}
+function fmt(x){return LANG==="fr"?String(x).replace(".",","):String(x);}
+function draw(){
+ const tree=document.getElementById("tree"),svg=document.getElementById("links");
+ tree.querySelectorAll(".node,.tier").forEach(e=>e.remove());svg.innerHTML="";
+ const line=(a,b,c,dash)=>{const p=document.createElementNS("http://www.w3.org/2000/svg","line");
+  p.setAttribute("x1",a[0]);p.setAttribute("y1",a[1]);p.setAttribute("x2",b[0]);p.setAttribute("y2",b[1]);
+  p.setAttribute("stroke",c);p.setAttribute("stroke-width","2");p.setAttribute("opacity",".55");if(dash)p.setAttribute("stroke-dasharray","5 5");svg.appendChild(p);};
+ NODES.forEach(n=>{
+  if(n.palier==="lisiere"&&n.voie.length===2){const [a,b]=n.voie.split("");line(pos(byId["l-"+a]),pos(n),COL[a.toUpperCase()],1);line(pos(n),pos(byId["l-"+b]),COL[b.toUpperCase()],1);}
+  feeders(n).forEach(f=>{const src=byId[f];if(!src)return;const s=pos(src),d=pos(n);
+   const wrap=(n.voie==="A1"&&(src.voie==="C2"||src.voie==="ca"))||(n.voie==="C2"&&src.voie==="A1");
+   if(wrap){/* lien qui fait le tour de l'anneau : renvoi court vers le bord */
+    const left=n.voie==="A1",ex=left?95:1135,ey=d[1]+60;line([ex,ey],d,COL[src.voie[0].toUpperCase()]||"#888",1);
+    const tx=document.createElementNS("http://www.w3.org/2000/svg","text");tx.setAttribute("x",left?ex-4:ex+4);tx.setAttribute("y",ey+4);
+    tx.setAttribute("text-anchor",left?"end":"start");tx.setAttribute("fill","#93a1b2");tx.setAttribute("font-size","11");
+    tx.textContent=(left?"↔ ":"")+(src.voie==="ca"?"C–A":src.voie)+(left?"":" ↔");svg.appendChild(tx);return;}
+   line(s,d,color(n)||"#888",n.palier==="pouvoir");});
+ });
+ Object.entries(TIERS).forEach(([k,v])=>{const d=document.createElement("div");d.className="tier";d.style.top=(Y[k]-46)+"px";
+  d.innerHTML=`${LANG==="en"?v.en:v.fr}<br><span style="text-transform:none">${LANG==="en"?"lvl":"niv."} ${v.lvl}</span>`;tree.appendChild(d);});
+ const mk=(n,xy,ghost)=>{const d=document.createElement("div");const c=color(n);
+  d.className="node"+(n.nom?"":" empty")+(c?"":" bridge")+(n.palier==="racine"?" root":"")+(n.palier==="pouvoir"?" power":"")+(ghost?" ghost":"")+(SEL===n.id&&!ghost?" sel":"");
+  if(c)d.style.setProperty("--c",c);else{const[a,b]=n.voie.split("");d.style.borderImage=`linear-gradient(90deg,${getComputedStyle(document.documentElement).getPropertyValue("--"+a.toUpperCase())},${getComputedStyle(document.documentElement).getPropertyValue("--"+b.toUpperCase())}) 1`;}
+  d.style.left=xy[0]+"px";d.style.top=xy[1]+"px";
+  const label=n.palier==="lisiere"&&n.voie.length===2?(LANG==="en"?"bridge ":"passerelle ")+n.voie.toUpperCase().split("").join("–"):n.voie;
+  d.innerHTML=`<span class="nm">${n.nom?t(n,"nom"):(LANG==="en"?"to define":"à définir")}</span>`+
+   `<span class="meta">${label?label+" · ":""}${n.type?t(TYPES[n.type],"fr"):"—"}${n.pp!=null?" · "+fmt(n.pp)+" PP":""}</span>`;
+  if(!ghost){d.tabIndex=0;d.onclick=()=>{SEL=n.id;draw();};d.onkeydown=e=>{if(e.key==="Enter"){SEL=n.id;draw();}};}
+  tree.appendChild(d);};
+ NODES.forEach(n=>mk(n,pos(n)));
+ legend();detail();budget();
+}
+function legend(){document.getElementById("legend").innerHTML=Object.entries(BRANCHES).map(([k,b])=>`<span><i class="sw" style="background:${COL[k]}"></i><b>${k}</b> ${t(b,"fr")} — ${LANG==="en"?b.style_en:b.style_fr}</span>`).join("")+
+ `<span><i class="sw" style="background:var(--gold)"></i>${LANG==="en"?"Root":"Racine"}</span><span>${LANG==="en"?"Dashed = bridge (counts for both branches)":"Pointillés = passerelle (compte pour les deux branches)"}</span>`;}
+function detail(){const el=document.getElementById("detail");const n=byId[SEL];
+ if(!n){el.innerHTML=`<p class="muted">${LANG==="en"?"Select a node to see its details.":"Sélectionne un nœud pour voir sa fiche."}</p>`;return;}
+ const pr=(n.palier==="racine"?[]:n.palier==="lisiere"&&n.voie.length===1?["racine"]:n.palier==="lisiere"?n.prereq:feeders(n));
+ const nm=id=>byId[id]&&byId[id].nom?t(byId[id],"nom"):id;
+ el.innerHTML=`<h2>${n.nom?t(n,"nom"):(LANG==="en"?"To define":"À définir")}</h2>
+ <p class="muted">passeombre-${n.id} · ${t(TIERS[n.palier],"fr")} · ${n.voie||"—"} · ${n.type?t(TYPES[n.type],"fr"):"—"} · ${n.pp!=null?fmt(n.pp)+" PP":"—"} (${LANG==="en"?"target":"cible"} ${fmt(TIERS[n.palier].cible)} PP)</p>
+ <p>${n.effet?t(n,"effet"):'<span class="muted">—</span>'}</p>
+ <p class="muted">${LANG==="en"?"Access":"Accès"} : ${n.palier==="pouvoir"?(LANG==="en"?"level 18, at least 5 nodes in the branch (bridges count), one of: ":"niveau 18, au moins 5 nœuds dans la branche (passerelles comprises), et l'un de : "):(n.palier==="lisiere"&&n.voie.length===2?(LANG==="en"?"one of: ":"l'un de : "):(pr.length>1?(LANG==="en"?"one of: ":"l'un de : "):""))}${pr.map(nm).join(", ")||"—"}</p>`;}
+function budget(){const rows=["racine","lisiere","penombre","profondeurs","coeur","pouvoir"].map(k=>{const ns=NODES.filter(n=>n.palier===k);const f=ns.filter(n=>n.pp!=null);
+ const sum=f.reduce((s,n)=>s+n.pp,0);const cible=TIERS[k].cible*ns.length;const moy=f.length?sum/f.length:null;
+ const ecart=moy!=null?Math.round((moy/TIERS[k].cible-1)*100):null;
+ return`<tr><td>${t(TIERS[k],"fr")}</td><td>${f.length}/${ns.length}</td><td>${fmt(sum)}</td><td>${fmt(cible)}</td><td>${moy!=null?fmt(+moy.toFixed(2)):"—"}</td><td class="${ecart==null?"":Math.abs(ecart)<=10?"ok":"warn"}">${ecart==null?"—":(ecart>0?"+":"")+ecart+" %"}</td></tr>`;}).join("");
+ document.getElementById("budget").innerHTML=`<thead><tr><th>${LANG==="en"?"Tier":"Palier"}</th><th>${LANG==="en"?"Filled":"Remplis"}</th><th>${LANG==="en"?"Sum PP":"Somme PP"}</th><th>${LANG==="en"?"Target (all nodes)":"Cible (tous les nœuds)"}</th><th>${LANG==="en"?"Avg per node":"Moyenne par nœud"}</th><th>${LANG==="en"?"Gap":"Écart"}</th></tr></thead><tbody>${rows}</tbody>`;}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;
+ document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ document.querySelectorAll("[data-l]").forEach(e=>e.hidden=e.dataset.l!==LANG);document.documentElement.lang=LANG;draw();});
+draw();
+</script>
+</body>
+</html>
