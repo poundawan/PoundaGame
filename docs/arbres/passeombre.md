@@ -34,7 +34,7 @@ les 3 pouvoirs changent :
 
 | Pouvoir | Avant (gratuit) | Après (5 Éclats) |
 |---|---|---|
-| Mille pas | 3 Lames d'ombre gratuites au plus | **5 au plus** |
+| Mille pas | 3 Lames d'ombre gratuites au plus | **4 au plus** (5 d'abord, ramené à 4 après validation du porteur du projet) |
 | Ballet d'ombres | −2 Défense jusqu'à la fin du round | **−2 Défense pendant 2 rounds** |
 | Éclipse | 1 charge de lanterne, jusqu'à son prochain tour | **5 Éclats au lieu de la charge, pendant 2 rounds** |
 
@@ -109,7 +109,7 @@ de l'anneau (lecture du cadre validée pour cette classe, voir les questions ouv
 
 | id | Voie | Type | Nom FR / EN | Effet | PP | 💎 | Accès |
 |---|---|---|---|---|---|---|---|
-| `passeombre-pou-a` | A Voie du Pas | Pouvoir | **Mille pas** / Thousand Steps | Pouvoir, 1 fois par combat, 5 Éclats : jusqu’à la fin du tour, ses Pas d’ombre ne coûtent ni Éclat ni action, et chacun peut être suivi d’une Lame d’ombre gratuite (5 au plus).<br>*EN : Power, once per fight, 5 Shards: until the end of the turn, his Shadow Steps cost no Shard and no action, and each can be followed by a free Shadow Blade (5 at most).* | 5 | 5 | niveau 18, 5 nœuds dans la branche, et Pas en chaîne ou Marche-brume |
+| `passeombre-pou-a` | A Voie du Pas | Pouvoir | **Mille pas** / Thousand Steps | Pouvoir, 1 fois par combat, 5 Éclats : jusqu’à la fin du tour, ses Pas d’ombre ne coûtent ni Éclat ni action, et chacun peut être suivi d’une Lame d’ombre gratuite (4 au plus).<br>*EN : Power, once per fight, 5 Shards: until the end of the turn, his Shadow Steps cost no Shard and no action, and each can be followed by a free Shadow Blade (4 at most).* | 5 | 5 | niveau 18, 5 nœuds dans la branche, et Pas en chaîne ou Marche-brume |
 | `passeombre-pou-b` | B Voie du Marionnettiste | Pouvoir | **Ballet d'ombres** / Shadow Ballet | Pouvoir, 1 fois par combat, 5 Éclats : il déplace de 3 cases au plus chaque allié et chaque créature non-boss à 6 cases. Les créatures déplacées ont −2 en Défense pendant 2 rounds.<br>*EN : Power, once per fight, 5 Shards: he moves every ally and every non-boss creature within 6 squares up to 3 squares each. Moved creatures get −2 Defense for 2 rounds.* | 5 | 5 | niveau 18, 5 nœuds dans la branche, et Refuge d'ombre ou Prison d'ombre |
 | `passeombre-pou-c` | C Voie de la Lame | Pouvoir | **Éclipse** / Eclipse | Pouvoir, 1 fois par combat, 5 Éclats (plus de charge de lanterne) : pendant 2 rounds, toute la tuile compte comme cases d’ombre, et sa Lame d’ombre frappe chaque créature à 3 cases.<br>*EN : Power, once per fight, 5 Shards (no lantern charge any more): for 2 rounds, the whole tile counts as shadow squares, and his Shadow Blade hits every creature within 3 squares.* | 5 | 5 | niveau 18, 5 nœuds dans la branche, et Lame du Voile ou Nuit tranchante |
 
@@ -128,9 +128,9 @@ de l'anneau (lecture du cadre validée pour cette classe, voir les questions ouv
 Chaque nœud est chiffré à la cible de son palier. Estimation des nœuds les plus incertains, à vérifier
 par simulation :
 
-- **Mille pas** (pouvoir A) : il coûte 5 Éclats, puis donne jusqu'à 5 Lames d'ombre gratuites (d10 avec
-  Lame du Voile, +2 et +1 dégât avec Frappe-éclair) et 5 téléportations en un tour. C'est sans doute le
-  plus fort des 3 pouvoirs (voir les questions ouvertes).
+- **Mille pas** (pouvoir A) : il coûte 5 Éclats, puis donne jusqu'à 4 Lames d'ombre gratuites (d10 avec
+  Lame du Voile, +2 et +1 dégât avec Frappe-éclair) et autant de téléportations en un tour. Il reste
+  le plus offensif des 3 pouvoirs : à surveiller en simulation.
 - **Pas en chaîne** (Cœur A1) : la valeur dépend du nombre de petites créatures. C'est fort contre les
   groupes, presque nul contre un boss seul.
 - **Ombre gardienne** (Profondeurs B1) et **Prison d'ombre** (Cœur B2) : ce sont des effets de contrôle,
@@ -210,9 +210,7 @@ Pour les simulations aux niveaux 1, 5, 10, 15 et 20, on prend les nœuds jusqu'a
 5. **Ombre tirée** n'est pas encore validée dans la collection Sorts (`valide: false`). L'arbre la place en
    Lisière B, avec l'effet actuel de la bible.
 6. **Nom de la classe** : « Passe-Ombre / Shadowstep » est toujours à revoir (sujet s68).
-7. **Mille pas à 5 Lames** (renfort de la règle commune) : en un tour, ça fait 5 attaques à d10, plus
-   5 téléportations, pour 5 Éclats. C'est nettement plus fort que les deux autres pouvoirs. Avec Pas en
-   chaîne, il peut nettoyer une salle entière. Piste si les simulations le confirment : 4 Lames au plus,
-   ou pas de Pas en chaîne pendant Mille pas.
+7. **Mille pas** : *tranchée*. Le renfort de la règle commune lui donnait 5 Lames gratuites, ce qui était
+   trop fort. Le porteur du projet a validé le repli à **4 Lames au plus** (bible, `passeombre-pou-a`).
 8. **Règle commune hors du tronc** : le §4 « Coût des sorts en Éclats » est sur la branche
    `arbres/elementaliste`, pas encore sur la branche principale. Cet arbre suit ce qui est déjà dans la bible.
