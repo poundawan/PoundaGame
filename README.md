@@ -11,6 +11,7 @@ qui sert de **Maître du Jeu autonome** (ou d'assistant pour un MJ incarné).
 - [Document de concept](docs/concept.md)
 - [La Brume jouée (règles de travail)](docs/brume.md)
 - [Arbres de progression : le cadre commun](docs/progression.md)
+- [Simulations des arbres de progression](docs/simulations-arbres.md)
 - [Planches d'ambiance du Voile](docs/illustrations/voile.html)
 - [Portraits des peuples jouables](docs/illustrations/races.html)
 - [Descriptions visuelles des races (pour générateur d'images)](docs/descriptions-races.md)
