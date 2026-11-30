@@ -128,6 +128,34 @@ Les Éclats (10 à 12) font la limite naturelle.
 Les créatures plus profondes compensent cette montée douce. Écart toléré entre
 deux classes, palier par palier : **10 %** au plus.
 
+**Coût des sorts en Éclats** (ajouté le 2026-11-30, commun à tous les arbres) :
+
+- La réserve d'Éclats grandit avec les niveaux. Les sorts coûtent donc **de 1 à 6 Éclats**
+  selon leur puissance.
+- **Coût maximal d'un nouveau sort** selon le palier où il s'apprend :
+
+  | Palier | Départ | Lisière | Pénombre | Profondeurs | Cœur du Voile |
+  |---|---|---|---|---|---|
+  | Coût max | 1 | 2 | 3 | 4 | 5 |
+
+- **Une amélioration coûte au plus 1 Éclat de plus que la version d'avant.** Comme elle remplace la
+  carte, elle ne doit pas faire perdre un petit sort pas cher. Les gros effets coûteux sont donc
+  de **nouveaux sorts**, qui s'ajoutent à la main.
+- **Pouvoirs** : ils restent limités à 1 fois par combat et coûtent environ **les deux tiers de la
+  réserve de la classe au niveau 18** :
+
+  | Classe | Rempart | Tisseur | Lamesort | Pisteur | Passe-Ombre | Élémentaliste |
+  |---|---|---|---|---|---|---|
+  | Réserve au niveau 18 | 7 | 9 | 8 | 8 | 8 | 10 |
+  | Coût du pouvoir | 4 | 5 | 5 | 5 | 5 | 6 |
+
+  Un pouvoir payant est **renforcé d'environ moitié** par rapport à une version gratuite, et garde
+  son budget de 5 PP.
+- **Budget** : +1 Éclat de coût vaut environ −1 PP (c'est l'inverse de « −1 Éclat = 1 PP »). Un sort
+  qu'on rend plus cher doit gagner un effet plus fort.
+- Le coût est écrit sur chaque nœud qui donne ou modifie un sort (champ `cout` dans la bible),
+  ainsi que sur les pouvoirs.
+
 ## 5. Liens avec le reste
 
 - **Talents de race** : ils s'améliorent **automatiquement, hors de l'arbre**, d'un palier

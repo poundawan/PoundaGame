@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Élémentaliste — arbre de progression (maquette)</title>
+<style>
+  :root{
+    --bg:#14161c; --panel:#1d2029; --line:#3a3f4d; --fg:#eef0f4; --muted:#9aa1b1;
+    --A:#e8693c; --B:#4f8ee8; --C:#2fb3a0; --R:#e59ad6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px 6px}
+  h1{font-size:22px;font-weight:600;margin:0}
+  .sub{color:var(--muted);margin:2px 0 0;font-size:13px}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:6px 14px;cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:4px 22px 10px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .wrap{overflow-x:auto;padding:0 12px 12px}
+  .tree{position:relative;width:1370px;height:960px;margin:0 auto}
+  .tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .tier{position:absolute;left:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:100px;text-align:right}
+  .tree svg{overflow:visible}
+  .node{position:absolute;width:158px;min-height:74px;transform:translate(-50%,-50%);background:var(--panel);
+        border:2px solid var(--c,var(--line));border-radius:10px;padding:6px 8px;cursor:pointer;outline:none}
+  .node:hover,.node:focus-visible,.node.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent)}
+  .node.bridge{border-style:dashed}
+  .node.power{width:190px;border-width:3px;background:color-mix(in srgb,var(--c) 18%,var(--panel))}
+  .node.root{width:200px;background:color-mix(in srgb,var(--R) 18%,var(--panel))}
+  .node.empty .nm{color:var(--muted);font-style:italic}
+  .top{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--muted)}
+  .vo{font-weight:700;color:var(--c)}
+  .nm{font-weight:600;font-size:13.5px;margin:3px 0 2px}
+  .ty{font-size:11px;color:var(--muted)}
+  .pp{font-variant-numeric:tabular-nums}
+  .detail{max-width:1320px;margin:6px auto 30px;padding:0 22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  .card h2{font-size:16px;margin:0 0 6px}
+  .card p{margin:4px 0}
+  .muted{color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500}
+  th+th{text-align:right}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .ok{color:#7fd38a}.warn{color:#f0b35a}
+  .builds button{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;cursor:pointer}
+  .builds button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .node.off{opacity:.28}
+  .node .lvl{position:absolute;top:-10px;left:-10px;background:var(--fg);color:var(--bg);font-size:11px;font-weight:700;
+             border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="sub"></p>
+  </div>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<div class="legend" id="legend"></div>
+<div class="legend builds" id="builds"></div>
+<div class="wrap"><div class="tree" id="tree"><svg id="links"></svg></div></div>
+<div class="detail">
+  <div class="card" id="info"></div>
+  <div class="card" id="budget"></div>
+</div>
+
+<script>
+/* ============ Données de l'arbre (à remplir au fil des réponses) ============ */
+const BRANCHES = {
+  A:{fr:'Puissance', en:'Power',  c:'var(--A)', style:{fr:'Gros dégâts sur une cible : Brasier (feu) et Précision.', en:'Heavy damage on one target: Blaze (fire) and Precision.'}},
+  B:{fr:'Étendue',   en:'Reach',  c:'var(--B)', style:{fr:'Plusieurs cibles : Chaîne (foudre, rebonds) et Averse (pierre, zones).', en:'Several targets: Chain (lightning, bounces) and Downpour (stone, areas).'}},
+  C:{fr:'Flux',      en:'Flow',   c:'var(--C)', style:{fr:'Jouer avec la réserve d’Éclats (plafond 12) et survivre : Réserve et Givre.', en:'Playing with the Shard pool (cap 12) and staying alive: Reserve and Frost.'}}
+};
+const VOIES = {
+  A1:{fr:'Brasier',en:'Blaze'}, A2:{fr:'Précision',en:'Precision'},
+  B1:{fr:'Chaîne',en:'Chain'}, B2:{fr:'Averse',en:'Downpour'},
+  C1:{fr:'Réserve',en:'Reserve'}, C2:{fr:'Givre',en:'Frost'}
+};
+const TYPES = {
+  sort:{fr:'Nouveau sort',en:'New spell'}, amel:{fr:'Amélioration',en:'Upgrade'},
+  passif:{fr:'Passif de combat',en:'Combat passive'}, explo:{fr:'Exploration',en:'Exploration'},
+  talent:{fr:'Talent de classe',en:'Class talent'}, pouvoir:{fr:'Pouvoir',en:'Power'}, tbd:{fr:'à définir',en:'to define'}
+};
+const TIERS = [
+  {k:'pou', fr:'Pouvoirs (niv. 18+)', en:'Powers (lvl 18+)', y:70,  pp:5},
+  {k:'coe', fr:'Cœur du Voile', en:'Heart of the Veil', y:215, pp:2.5},
+  {k:'pro', fr:'Profondeurs', en:'Depths', y:360, pp:2},
+  {k:'pen', fr:'Pénombre', en:'Twilight', y:505, pp:1.5},
+  {k:'lis', fr:'Lisière', en:'Edge', y:675, pp:1},
+  {k:'rac', fr:'Racine (niv. 2)', en:'Root (lvl 2)', y:860, pp:1}
+];
+const VX = {A1:200,A2:390,B1:580,B2:770,C1:960,C2:1150};
+const RING = ['A1','A2','B1','B2','C1','C2'];
+const empty = (id,tier,voie,br,x,pp,extra={}) => Object.assign({id,tier,voie,br,x,pp,type:'tbd',nom:{fr:'—',en:'—'},effet:{fr:'',en:''},empty:true},extra);
+
+/* Nœuds : un objet par nœud. pp = budget visé ; effet vide tant que non décidé. */
+const NODES = [
+  {id:'racine',tier:'rac',voie:'—',br:'R',x:675,pp:1,type:'talent',
+   nom:{fr:'Surcharge',en:'Overcharge'},
+   effet:{fr:'1 fois par tour, en lançant un sort, tu peux payer 1 Éclat de plus pour monter son dé d’un cran (d4→d6→d8→d10→d12). Sur un sort à plusieurs dés (rebond, zone), tous ses dés montent. Un sort déjà à d12 ne monte plus.',
+          en:'Once per turn, when casting a spell, you may pay 1 extra Shard to raise its die one step (d4→d6→d8→d10→d12). On a spell with several dice (bounce, area), all its dice go up. A d12 spell cannot go higher.'}},
+  empty('lis-a','lis','A','A',295,1), empty('lis-ab','lis','AB','AB',485,1,{bridge:true}),
+  empty('lis-b','lis','B','B',675,1), empty('lis-bc','lis','BC','BC',865,1,{bridge:true}),
+  empty('lis-c','lis','C','C',1055,1), empty('lis-ca','lis','CA','CA',1230,1,{bridge:true}),
+  ...['pen','pro','coe'].flatMap(t => RING.map(v => empty(`${t}-${v.toLowerCase()}`,t,v,v[0],VX[v],TIERS.find(x=>x.k===t).pp))),
+  empty('pou-a','pou','A','A',295,5,{power:true}), empty('pou-b','pou','B','B',675,5,{power:true}), empty('pou-c','pou','C','C',1055,5,{power:true})
+];
+
+/* Contenu décidé, nœud par nœud (remplace les nœuds vides). */
+const FILL = {
+  'lis-a':{type:'amel',cout:1,nom:{fr:'Trait de feu',en:'Fire bolt'},
+    effet:{fr:'Étincelle devient Trait de feu : d8 au lieu de d6 (portée 6, 1 Éclat).',
+           en:'Spark becomes Fire bolt: d8 instead of d6 (range 6, 1 Shard).'}},
+  'lis-b':{type:'amel',cout:1,nom:{fr:'Arc de foudre',en:'Lightning arc'},
+    effet:{fr:'Décharge rebondit 2 fois au lieu d’une, et chaque rebond peut aller jusqu’à 3 cases de la créature précédente. Coût inchangé : 1 Éclat.',
+           en:'Static jolt bounces twice instead of once, and each bounce can reach up to 3 squares from the previous creature. Cost unchanged: 1 Shard.'}},
+  'lis-c':{type:'passif',nom:{fr:'Écho',en:'Echo'},
+    effet:{fr:'Quand un de tes sorts met une créature à terre, tu regagnes 1 Éclat (1 fois par tour, sans dépasser ton maximum).',
+           en:'When one of your spells takes a creature down, you regain 1 Shard (once per turn, up to your maximum).'}},
+  'lis-ab':{type:'explo',nom:{fr:'Brûle-ronces',en:'Bramble burner'},
+    effet:{fr:'Exploration, 1 fois par tuile, 1 action : tu brûles des ronces ou des racines qui bloquent un passage. Rouvre aussi une sortie fermée par l’événement « Racines ».',
+           en:'Exploration, once per tile, 1 action: you burn brambles or roots blocking a passage. Also reopens an exit closed by the “Roots” event.'}},
+  'lis-bc':{type:'explo',nom:{fr:'Pont de pierre',en:'Stone bridge'},
+    effet:{fr:'Exploration, 1 fois par mission, 1 action : tu fais surgir un pont de pierre sur une eau profonde ou un trou (jusqu’à 3 cases), ou tu dégages un éboulement.',
+           en:'Exploration, once per mission, 1 action: you raise a stone bridge over deep water or a hole (up to 3 squares), or clear a rockfall.'}},
+  'lis-ca':{type:'passif',nom:{fr:'Peau de givre',en:'Frost skin'},
+    effet:{fr:'1 fois par combat, quand tu es touché, sans action : tu subis 3 dégâts de moins.',
+           en:'Once per fight, when you are hit, without an action: you take 3 less damage.'}},
+  'pen-a1':{type:'sort',cout:3,nom:{fr:'Lance de feu',en:'Fire lance'},
+    effet:{fr:'Nouveau sort : 3 Éclats, portée 6, une cible, d12 + d6.',
+           en:'New spell: 3 Shards, range 6, one target, d12 + d6.'}},
+  'pen-a2':{type:'passif',nom:{fr:'Visée',en:'Aim'},
+    effet:{fr:'+1 pour toucher avec tes sorts à une seule cible ; +2 à la place si tu ne t’es pas déplacé ce tour.',
+           en:'+1 to hit with your single-target spells; +2 instead if you have not moved this turn.'}},
+  'pen-b1':{type:'amel',cout:2,nom:{fr:'Chaîne d’éclairs',en:'Chain lightning'},
+    effet:{fr:'Décharge (ou Arc de foudre) coûte désormais 2 Éclats : tous ses jets passent à d6, +2 rebonds, et chaque rebond peut aller jusqu’à 4 cases.',
+           en:'Static jolt (or Lightning arc) now costs 2 Shards: all its rolls become d6, +2 bounces, and each bounce can reach up to 4 squares.'}},
+  'pen-b2':{type:'amel',cout:2,nom:{fr:'Pluie de pierres',en:'Stone rain'},
+    effet:{fr:'Gravillons devient Pluie de pierres, 2 Éclats : d6 à chaque créature touchée, zone 3 × 3 à portée 5.',
+           en:'Pebble shower becomes Stone rain, 2 Shards: d6 to each creature hit, 3 × 3 area within range 5.'}},
+  'pen-c1':{type:'passif',nom:{fr:'Économe',en:'Thrifty'},
+    effet:{fr:'1 fois par tour, un sort qui te coûte 2 Éclats ou plus (Surcharge comprise) coûte 1 Éclat de moins.',
+           en:'Once per turn, a spell that costs you 2 Shards or more (Overcharge included) costs 1 Shard less.'}},
+  'pen-c2':{type:'amel',cout:1,nom:{fr:'Éclat de givre',en:'Frost shard'},
+    effet:{fr:'Flocon devient Éclat de givre : d6, et la cible a −2 en déplacement à son prochain tour au lieu de −1. Coût inchangé : 1 Éclat.',
+           en:'Snowflake becomes Frost shard: d6, and the target gets −2 movement on its next turn instead of −1. Cost unchanged: 1 Shard.'}},
+  'pro-a1':{type:'amel',cout:2,nom:{fr:'Flamme vive',en:'Living flame'},
+    effet:{fr:'Trait de feu (ou Étincelle) coûte désormais 2 Éclats : d12, et la cible brûle : elle subit d4 au début de son prochain tour.',
+           en:'Fire bolt (or Spark) now costs 2 Shards: d12, and the target burns: it takes d4 at the start of its next turn.'}},
+  'pro-a2':{type:'passif',nom:{fr:'Point faible',en:'Weak spot'},
+    effet:{fr:'1 fois par combat, sans action : ton prochain sort à une seule cible touche automatiquement et ses dégâts sont doublés.',
+           en:'Once per fight, without an action: your next single-target spell hits automatically and its damage is doubled.'}},
+  'pro-b1':{type:'passif',nom:{fr:'Conducteur',en:'Conductor'},
+    effet:{fr:'Les rebonds de tes sorts de foudre (Décharge, Orage et leurs améliorations) touchent automatiquement : seule la première cible fait un jet.',
+           en:'The bounces of your lightning spells (Static jolt, Thunderstorm and their upgrades) hit automatically: only the first target is rolled.'}},
+  'pro-b2':{type:'sort',cout:4,nom:{fr:'Éboulement',en:'Rockslide'},
+    effet:{fr:'Nouveau sort : 4 Éclats, zone 3 × 3 à portée 5, d10 à chaque créature (un jet par créature) ; la zone devient terrain difficile jusqu’à ton prochain tour.',
+           en:'New spell: 4 Shards, 3 × 3 area within range 5, d10 to each creature (one roll per creature); the area becomes difficult terrain until your next turn.'}},
+  'pro-c1':{type:'explo',nom:{fr:'Cœur de lanterne',en:'Lantern heart'},
+    effet:{fr:'Exploration, 1 fois par mission, 1 action : tu verses jusqu’à 4 Éclats dans la grande lanterne, qui regagne autant de charges.',
+           en:'Exploration, once per mission, 1 action: you pour up to 4 Shards into the great lantern, which regains as many charges.'}},
+  'pro-c2':{type:'amel',cout:2,nom:{fr:'Gel',en:'Deep freeze'},
+    effet:{fr:'Éclat de givre (ou Flocon) coûte désormais 2 Éclats : d10, et la cible est immobilisée jusqu’à la fin de son prochain tour. Contre un boss : −2 en déplacement seulement.',
+           en:'Frost shard (or Snowflake) now costs 2 Shards: d10, and the target is rooted until the end of its next turn. Against a boss: only −2 movement.'}},
+  'coe-a1':{type:'amel',cout:2,nom:{fr:'Fournaise',en:'Furnace'},
+    effet:{fr:'Lance de feu coûte 2 Éclats au lieu de 3, et la cible brûle : elle subit d6 au début de son prochain tour.',
+           en:'Fire lance costs 2 Shards instead of 3, and the target burns: it takes d6 at the start of its next turn.'}},
+  'coe-a2':{type:'passif',nom:{fr:'Coup de grâce',en:'Finishing blow'},
+    effet:{fr:'1 fois par tour, quand ton sort à une seule cible met une créature à terre, tu relances aussitôt le même sort sur une autre cible à portée, sans action ni Éclat.',
+           en:'Once per turn, when your single-target spell takes a creature down, you immediately recast the same spell on another target in range, with no action or Shard.'}},
+  'coe-b1':{type:'sort',cout:5,nom:{fr:'Orage',en:'Thunderstorm'},
+    effet:{fr:'Nouveau sort : 5 Éclats, portée 6 : d8 à la cible, puis jusqu’à 5 rebonds de d8 sur des créatures différentes, chacune à 4 cases au plus de la précédente. Décharge reste dans ta main.',
+           en:'New spell: 5 Shards, range 6: d8 to the target, then up to 5 bounces of d8 on different creatures, each within 4 squares of the previous one. Static jolt stays in your hand.'}},
+  'coe-b2':{type:'passif',nom:{fr:'Avalanche',en:'Avalanche'},
+    effet:{fr:'Tes sorts de zone touchent automatiquement chaque créature de la zone (plus de jet), et leur zone grandit d’une rangée (2 × 2 → 2 × 3, 3 × 3 → 3 × 4).',
+           en:'Your area spells automatically hit every creature in the area (no roll), and their area grows by one row (2 × 2 → 2 × 3, 3 × 3 → 3 × 4).'}},
+  'coe-c1':{type:'passif',nom:{fr:'Débordement',en:'Overflow'},
+    effet:{fr:'1 fois par combat, sans action : tu regagnes 3 Éclats (sans dépasser ton maximum).',
+           en:'Once per fight, without an action: you regain 3 Shards (up to your maximum).'}},
+  'coe-c2':{type:'sort',cout:2,nom:{fr:'Armure de givre',en:'Frost armor'},
+    effet:{fr:'Nouveau sort : 2 Éclats, toi et un allié à 4 cases, +2 Défense tout le combat (une seule Armure de givre active à la fois). La 1re créature qui touche l’un de vous au contact a −2 en déplacement à son prochain tour.',
+           en:'New spell: 2 Shards, you and one ally within 4 squares, +2 Defense for the whole fight (only one Frost armor active at a time). The first creature that hits either of you in melee gets −2 movement on its next turn.'}},
+  'pou-a':{type:'pouvoir',cout:6,nom:{fr:'Nova',en:'Nova'},
+    effet:{fr:'Pouvoir, 1 fois par combat, 6 Éclats, 1 action : une cible à 8 cases subit 5d12, sans jet pour toucher.',
+           en:'Power, once per fight, 6 Shards, 1 action: one target within 8 squares takes 5d12, no attack roll.'}},
+  'pou-b':{type:'pouvoir',cout:6,nom:{fr:'Tempête élémentaire',en:'Elemental storm'},
+    effet:{fr:'Pouvoir, 1 fois par combat, 6 Éclats, 1 action : toutes les créatures à 2 cases d’un point à portée 6 subissent 2d8, sans jet, et ont −2 en déplacement à leur prochain tour.',
+           en:'Power, once per fight, 6 Shards, 1 action: every creature within 2 squares of a point within range 6 takes 2d8, no roll, and gets −2 movement on its next turn.'}},
+  'pou-c':{type:'pouvoir',cout:6,nom:{fr:'Avatar',en:'Avatar'},
+    effet:{fr:'Pouvoir, 1 fois par combat, 6 Éclats, sans action : pendant ce tour et les 2 suivants, tes sorts coûtent 1 Éclat de moins (1 au minimum) et reçoivent la Surcharge sans payer d’Éclat de plus ; tu as +2 Défense.',
+           en:'Power, once per fight, 6 Shards, without an action: this turn and the next 2, your spells cost 1 Shard less (minimum 1) and get Overcharge without paying the extra Shard; you have +2 Defense.'}}
+};
+
+/* Arbres types pour les simulations (ordre d'achat, du niveau 2 au niveau 20). */
+const BUILDS = {
+  spe:{fr:'Spécialisé : Puissance',en:'Specialised: Power',
+       order:['racine','lis-a','lis-ca','lis-ab','pen-a1','pen-a2','pen-c2','pen-b1','lis-c','pro-a1','pro-a2','pro-b1','pro-c2','pro-c1','coe-a1','coe-a2','pou-a','coe-c2','coe-b1']},
+  mix:{fr:'Mélangé : Étendue et Flux',en:'Mixed: Reach and Flow',
+       order:['racine','lis-b','lis-c','lis-bc','pen-b1','pen-b2','pen-c2','pen-c1','lis-ab','pro-b2','pro-b1','pro-c2','pro-c1','pen-a2','coe-b2','coe-c2','pou-b','coe-c1','coe-a2']}
+};
+NODES.forEach(n=>{ if(FILL[n.id]) Object.assign(n,FILL[n.id],{empty:false}); });
+
+/* ============ Règles d'accès du cadre commun ============ */
+function parents(n){
+  if(n.tier==='lis') return n.bridge ? [] : ['racine'];   // passerelle : s'ouvre via l'un des 2 nœuds de branche
+  if(n.tier==='pen'){
+    const map = {A1:['lis-a','lis-ca'],A2:['lis-a','lis-ab'],B1:['lis-b','lis-ab'],B2:['lis-b','lis-bc'],C1:['lis-c','lis-bc'],C2:['lis-c','lis-ca']};
+    return map[n.voie];
+  }
+  if(n.tier==='pro'||n.tier==='coe'){
+    const prev = n.tier==='pro'?'pen':'pro', i = RING.indexOf(n.voie);
+    return [RING[(i+5)%6],n.voie,RING[(i+1)%6]].map(v=>`${prev}-${v.toLowerCase()}`);
+  }
+  if(n.tier==='pou') return [`coe-${n.br.toLowerCase()}1`,`coe-${n.br.toLowerCase()}2`];
+  return [];
+}
+function bridgeEnds(n){ const m={AB:['lis-a','lis-b'],BC:['lis-b','lis-c'],CA:['lis-c','lis-a']}; return m[n.voie]||[]; }
+
+/* ============ Textes de la page ============ */
+const T = {
+  title:{fr:'Élémentaliste — arbre de progression',en:'Elementalist — progression tree'},
+  sub:{fr:'Maquette de travail · cadre commun v0.1 · 💎 = coût en Éclats · clique un nœud pour voir son effet',en:'Working mock-up · shared framework v0.1 · 💎 = Shard cost · click a node to see its effect'},
+  root:{fr:'Racine',en:'Root'}, bridge:{fr:'Passerelle',en:'Bridge'},
+  prereq:{fr:'Prérequis',en:'Prerequisites'}, none:{fr:'aucun',en:'none'},
+  oneOf:{fr:'l’un de',en:'one of'}, pick:{fr:'Clique un nœud pour voir son détail.',en:'Click a node to see its details.'},
+  budget:{fr:'Budget par palier',en:'Budget per tier'}, tier:{fr:'Palier',en:'Tier'},
+  nodes:{fr:'Nœuds',en:'Nodes'}, sum:{fr:'Somme (PP)',en:'Sum (PP)'}, avg:{fr:'Moyenne / nœud',en:'Average / node'},
+  target:{fr:'Cible',en:'Target'}, gap:{fr:'Écart',en:'Gap'},
+  powerRule:{fr:'Niveau 18 et au moins 5 nœuds dans la branche (passerelles comprises). Un seul pouvoir par héros, 1 fois par combat.',
+             en:'Level 18 and at least 5 nodes in the branch (bridges count). Only one power per hero, once per fight.'},
+  style:{fr:'Style',en:'Style'}, voie:{fr:'Voie',en:'Path'}, pp:{fr:'PP',en:'PP'}
+};
+let LANG='fr', SEL=null, BUILD='';
+const tr = o => o ? (o[LANG] ?? o.fr) : '';
+const byId = Object.fromEntries(NODES.map(n=>[n.id,n]));
+const color = br => br==='R' ? 'var(--R)' : br.length===2 ? BRANCHES[br[0]].c : BRANCHES[br].c;
+const fmt = x => (LANG==='fr' ? String(x).replace('.',',') : String(x));
+
+function voieLabel(n){
+  if(n.tier==='rac') return tr(T.root);
+  if(n.bridge) return `${tr(T.bridge)} ${n.voie[0]}–${n.voie[1]}`;
+  if(n.tier==='lis'||n.tier==='pou') return tr(BRANCHES[n.br]);
+  return `${n.voie} · ${tr(VOIES[n.voie])}`;
+}
+function nodeName(id){ const n=byId[id]; return n.empty ? `${id}` : tr(n.nom); }
+
+function render(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(T[el.dataset.t]));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  // légende
+  const lg=document.getElementById('legend'); lg.replaceChildren();
+  [['R',{fr:'Racine (talent)',en:'Root (talent)'}],...Object.entries(BRANCHES).map(([k,b])=>[k,b])].forEach(([k,b])=>{
+    const s=document.createElement('span'); const i=document.createElement('i'); i.className='sw'; i.style.background=color(k);
+    s.append(i,document.createTextNode(k==='R'?tr(b):`${k} · ${tr(b)}`)); lg.append(s);
+  });
+  // arbres types
+  const bd=document.getElementById('builds'); bd.replaceChildren();
+  const lab=document.createElement('span'); lab.textContent=tr({fr:'Arbre type :',en:'Sample tree:'}); bd.append(lab);
+  [['',{fr:'aucun',en:'none'}],...Object.entries(BUILDS)].forEach(([k,b])=>{
+    const btn=document.createElement('button'); btn.type='button'; btn.textContent=tr(b);
+    btn.setAttribute('aria-pressed',String(BUILD===k)); btn.onclick=()=>{BUILD=k;render();}; bd.append(btn);
+  });
+  const order = BUILD ? BUILDS[BUILD].order : null;
+  // arbre
+  const tree=document.getElementById('tree');
+  tree.querySelectorAll('.node,.tier').forEach(e=>e.remove());
+  TIERS.forEach(t=>{const d=document.createElement('div');d.className='tier';d.style.top=(t.y-8)+'px';d.textContent=tr(t);tree.append(d);});
+  NODES.forEach(n=>{
+    const t=TIERS.find(x=>x.k===n.tier);
+    const d=document.createElement('div');
+    d.className='node'+(n.bridge?' bridge':'')+(n.power?' power':'')+(n.tier==='rac'?' root':'')+(n.empty?' empty':'')+(SEL===n.id?' sel':'');
+    d.style.left=n.x+'px'; d.style.top=t.y+'px'; d.style.setProperty('--c',color(n.br));
+    if(n.bridge) d.style.borderImage=`linear-gradient(90deg,${color(n.voie[0])},${color(n.voie[1])}) 1`;
+    d.tabIndex=0; d.dataset.id=n.id;
+    const top=document.createElement('div'); top.className='top';
+    const vo=document.createElement('span'); vo.className='vo'; vo.textContent=voieLabel(n);
+    const pp=document.createElement('span'); pp.className='pp'; pp.textContent=`${fmt(n.pp)} PP`;
+    top.append(vo,pp);
+    const nm=document.createElement('div'); nm.className='nm'; nm.textContent=tr(n.nom);
+    const ty=document.createElement('div'); ty.className='ty'; ty.textContent=tr(TYPES[n.type])+(n.cout?` · ${n.cout} 💎`:'');
+    d.append(top,nm,ty);
+    if(order){ const i=order.indexOf(n.id);
+      if(i<0) d.classList.add('off');
+      else { const l=document.createElement('span'); l.className='lvl'; l.title=tr({fr:'niveau',en:'level'}); l.textContent=String(i+2); d.append(l); } }
+    d.onclick=()=>{SEL=n.id;render();};
+    d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();SEL=n.id;render();}};
+    tree.append(d);
+  });
+  drawLinks(); drawInfo(); drawBudget();
+}
+
+function drawLinks(){
+  const svg=document.getElementById('links'); svg.replaceChildren(); const seen=new Set();
+  const ns='http://www.w3.org/2000/svg', Y=k=>TIERS.find(t=>t.k===k).y, H=37;
+  const line=(a,b,col,dash)=>{
+    const p=document.createElementNS(ns,'path');
+    const x1=a.x,y1=Y(a.tier)-(a.tier===b.tier?0:H),x2=b.x,y2=Y(b.tier)+(a.tier===b.tier?0:H);
+    let d;
+    if(a.tier===b.tier) d=`M${x1},${y1} L${x2},${y2}`;
+    else if(Math.abs(x2-x1)>500){ // lien qui fait le tour de l'anneau : deux amorces vers les bords
+      const ex=x=>x<660?118:1312, my=(y1+y2)/2;
+      d=`M${x1},${y1} C${x1},${my} ${ex(x1)},${my} ${ex(x1)},${my} M${ex(x2)},${my} C${ex(x2)},${my} ${x2},${my} ${x2},${y2}`;
+      dash=true;
+      [[ex(x1),a],[ex(x2),b]].forEach(([x,o])=>{const lab=(o===a?(b.voie):(a.bridge?a.voie[0]+'–'+a.voie[1]:a.voie));if(seen.has(x+'|'+my))return;seen.add(x+'|'+my);const t=document.createElementNS(ns,'text');t.setAttribute('x',x<660?x-4:x+4);t.setAttribute('y',my+4);
+        t.setAttribute('text-anchor',x<660?'end':'start');t.setAttribute('font-size','10');t.setAttribute('fill','#9aa1b1');
+        t.textContent='↔ '+lab;svg.append(t);});
+    } else { const my=(y1+y2)/2; d=`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`; }
+    p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke',col);
+    p.setAttribute('stroke-width',SEL&&(a.id===SEL||b.id===SEL)?3:1.6);
+    p.setAttribute('stroke-opacity',SEL&&!(a.id===SEL||b.id===SEL)?.25:.8);
+    if(dash) p.setAttribute('stroke-dasharray','5 5');
+    svg.append(p);
+  };
+  NODES.forEach(n=>{
+    parents(n).forEach(pid=>{const p=byId[pid]; line(p,n,color(n.br==='R'?'R':n.br),false);});
+    if(n.bridge) bridgeEnds(n).forEach(pid=>{const p=byId[pid]; line(p,n,'#8a90a0',true);});
+  });
+}
+
+function drawInfo(){
+  const box=document.getElementById('info'); box.replaceChildren();
+  const h=document.createElement('h2'), p=document.createElement('p');
+  if(!SEL){
+    h.textContent=tr({fr:'Les 3 branches',en:'The 3 branches'}); box.append(h);
+    Object.entries(BRANCHES).forEach(([k,b])=>{const q=document.createElement('p');const s=document.createElement('b');s.textContent=`${k} · ${tr(b)} — `;s.style.color=b.c;q.append(s,document.createTextNode(tr(b.style)));box.append(q);});
+    p.className='muted'; p.textContent=tr(T.pick); box.append(p); return;
+  }
+  const n=byId[SEL];
+  h.textContent=`${tr(n.nom)}  ·  ${voieLabel(n)}`; h.style.color=color(n.br);
+  const meta=document.createElement('p'); meta.className='muted';
+  meta.textContent=`${n.id} · ${tr(TYPES[n.type])}`+(n.cout?` · ${n.cout} ${tr({fr:'Éclat'+(n.cout>1?'s':''),en:'Shard'+(n.cout>1?'s':'')})}`:'')+` · ${fmt(n.pp)} PP`;
+  p.textContent=tr(n.effet)||'—';
+  const pr=document.createElement('p'); pr.className='muted';
+  const ps=n.bridge?bridgeEnds(n):parents(n);
+  pr.textContent=`${tr(T.prereq)} : `+(ps.length?`${tr(T.oneOf)} ${ps.map(nodeName).join(', ')}`:tr(T.none))+(n.power?` · ${tr(T.powerRule)}`:'');
+  box.append(h,meta,p,pr);
+}
+
+function drawBudget(){
+  const box=document.getElementById('budget'); box.replaceChildren();
+  const h=document.createElement('h2'); h.textContent=tr(T.budget); box.append(h);
+  const tb=document.createElement('table');
+  const head=document.createElement('tr'); [T.tier,T.nodes,T.sum,T.avg,T.target,T.gap].forEach(k=>{const th=document.createElement('th');th.textContent=tr(k);head.append(th);});
+  tb.append(head);
+  [...TIERS].reverse().forEach(t=>{
+    const ns=NODES.filter(n=>n.tier===t.k), sum=ns.reduce((s,n)=>s+n.pp,0), avg=sum/ns.length, gap=(avg-t.pp)/t.pp*100;
+    const tr_=document.createElement('tr');
+    [tr(t),ns.length,fmt(+sum.toFixed(2)),fmt(+avg.toFixed(2)),fmt(t.pp),(gap>=0?'+':'')+fmt(gap.toFixed(0))+' %'].forEach((v,i)=>{
+      const td=document.createElement('td'); td.textContent=v; if(i>0) td.className='n';
+      if(i===5) td.classList.add(Math.abs(gap)<=10?'ok':'warn'); tr_.append(td);
+    });
+    tb.append(tr_);
+  });
+  box.append(tb);
+}
+
+/* Contrôle des arbres types : accès, niveau d'ouverture des paliers, règle des pouvoirs. */
+function checkBuild(key){
+  const open={rac:2,lis:3,pen:6,pro:11,coe:16,pou:18}, own=new Set(), errs=[];
+  BUILDS[key].order.forEach((id,i)=>{
+    const n=byId[id], lvl=i+2;
+    if(!n){errs.push(`${id} inconnu`);return;}
+    if(own.has(id)) errs.push(`${id} pris deux fois`);
+    if(lvl<open[n.tier]) errs.push(`${id} au niveau ${lvl}, palier fermé`);
+    const req=n.bridge?bridgeEnds(n):parents(n);
+    if(req.length && !req.some(p=>own.has(p))) errs.push(`${id} au niveau ${lvl} sans prérequis (${req.join(', ')})`);
+    if(n.power){ const inBr=[...own].filter(o=>{const m=byId[o]; return m.tier!=='rac' && m.br.includes(n.br);}).length;
+      if(inBr<5) errs.push(`${id} : seulement ${inBr} nœuds dans la branche`); }
+    own.add(id);
+  });
+  if(BUILDS[key].order.length!==19) errs.push(`${key} : ${BUILDS[key].order.length} points au lieu de 19`);
+  if(BUILDS[key].order.filter(id=>byId[id].power).length>1) errs.push(`${key} : plus d'un pouvoir`);
+  errs.forEach(e=>console.error('Arbre type '+key+' : '+e));
+  return errs;
+}
+Object.keys(BUILDS).forEach(checkBuild);
+
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;render();});
+render();
+</script>
+</body>
+</html>
