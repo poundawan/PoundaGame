@@ -12,6 +12,7 @@ qui sert de **Maître du Jeu autonome** (ou d'assistant pour un MJ incarné).
 - [La Brume jouée (règles de travail)](docs/brume.md)
 - [Arbres de progression : le cadre commun](docs/progression.md)
 - [Simulations des arbres de progression](docs/simulations-arbres.md)
+- Arbres des classes (texte et maquette) : [Rempart](docs/arbres/rempart.md) · [Tisseur](docs/arbres/tisseur.md) · [Lamesort](docs/arbres/lamesort.md) · [Pisteur](docs/arbres/pisteur.md) · [Élémentaliste](docs/arbres/elementaliste.md) · [Passe-Ombre](docs/arbres/passeombre.md) · [coûts communs](docs/arbres/couts-communs.md)
 - [Planches d'ambiance du Voile](docs/illustrations/voile.html)
 - [Portraits des peuples jouables](docs/illustrations/races.html)
 - [Descriptions visuelles des races (pour générateur d'images)](docs/descriptions-races.md)
