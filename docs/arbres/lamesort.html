@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbre du Lamesort — maquette</title>
+<style>
+:root{--bg:#14171c;--panel:#1d2128;--line:#343a44;--fg:#e9ecf1;--muted:#9aa3b0;
+--A:#5cc3e8;--B:#f0a53c;--C:#b08cf0;--R:#f08a6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px 4px}
+h1{font:400 24px Georgia,serif;margin:0}
+.sub{color:var(--muted);margin:2px 0 0;font-size:13px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;background:none;color:var(--muted);border:0;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:6px 20px 0;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.wrap{padding:8px 12px 0;overflow-x:auto}
+svg{display:block;width:100%;min-width:900px;height:auto}
+.node rect{stroke-width:2;rx:10}
+.node{cursor:pointer}
+.node:hover rect,.node.sel rect{stroke-width:3.5}
+.node text{fill:var(--fg);font-size:13px}
+.node .t2{fill:var(--muted);font-size:11px}
+.tier{fill:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.link{stroke:#4a525e;stroke-width:1.6;fill:none}
+.link.x{stroke-dasharray:4 4}
+#detail{margin:10px 20px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:80px}
+#detail h2{margin:0 0 4px;font-size:17px}
+#detail p{margin:4px 0}
+.muted{color:var(--muted)}
+table{border-collapse:collapse;width:calc(100% - 40px);margin:10px 20px 30px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1 data-fr="Arbre du Lamesort" data-en="Spellblade tree">Arbre du Lamesort</h1>
+  <p class="sub" id="status" data-fr="Arbre complet, proposition du 30/11/2026 — cadre commun v0.1, avec la règle commune des coûts en Éclats (💎)" data-en="Complete tree, proposal of 30 Nov 2026 — shared framework v0.1, with the shared Shard-cost rule (💎)">Arbre complet, proposition du 30/11/2026 — cadre commun v0.1, avec la règle commune des coûts en Éclats (💎)</p>
+ </div>
+ <div class="lang" role="group" aria-label="Langue / Language">
+  <button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+ </div>
+</header>
+<div class="legend" id="legend"></div>
+<div class="legend"><label><span data-fr="Arbre type : " data-en="Sample build: ">Arbre type : </span><select id="buildSel" style="font:inherit;background:#1d2128;color:inherit;border:1px solid #343a44;border-radius:6px;padding:3px 6px"></select></label><span id="buildNote"></span></div>
+<div class="wrap"><svg id="tree" viewBox="0 0 1240 900" role="img" aria-label="Arbre du Lamesort"></svg></div>
+<div id="detail"><p class="muted" data-fr="Clique un nœud pour voir son effet et ses prérequis." data-en="Click a node to see its effect and prerequisites.">Clique un nœud pour voir son effet et ses prérequis.</p></div>
+<table id="budget"></table>
+<script>
+// ---------- Données ----------
+const BR={A:{fr:'Lame',en:'Blade',c:'var(--A)',hex:'#5cc3e8'},B:{fr:'Marteau',en:'Hammer',c:'var(--B)',hex:'#f0a53c'},C:{fr:'Lance',en:'Spear',c:'var(--C)',hex:'#b08cf0'}};
+const VOIES={A1:{fr:'Danse',en:'Dance'},A2:{fr:'Parade',en:'Parry'},B1:{fr:'Briseur',en:'Breaker'},B2:{fr:'Gardien',en:'Warden'},C1:{fr:'Phalange',en:'Phalanx'},C2:{fr:'Javelinier',en:'Javelineer'}};
+const TYPES={sort:{fr:'Nouveau sort',en:'New spell'},amel:{fr:'Amélioration',en:'Upgrade'},passif:{fr:'Passif',en:'Passive'},explo:{fr:'Exploration',en:'Exploration'},talent:{fr:'Talent',en:'Talent'},pouvoir:{fr:'Pouvoir',en:'Power'}};
+const TIERS={racine:{fr:'Racine · niv. 2',en:'Root · lvl 2',pp:1},lisiere:{fr:'Lisière · niv. 3–5',en:'Edge · lvl 3–5',pp:1},penombre:{fr:'Pénombre · niv. 6–10',en:'Twilight · lvl 6–10',pp:1.5},profondeurs:{fr:'Profondeurs · niv. 11–15',en:'Depths · lvl 11–15',pp:2},coeur:{fr:'Cœur du Voile · niv. 16–20',en:'Heart of the Veil · lvl 16–20',pp:2.5},pouvoir:{fr:'Pouvoirs · niv. 18+ (1 seul)',en:'Powers · lvl 18+ (only 1)',pp:5}};
+// Nœud vide par défaut : remplis au fil des réponses.
+const E=(id,tier,voie,br,extra={})=>Object.assign({id,tier,voie,br,type:'',fr:'',en:'',efr:'',een:'',pp:null,pre:''},extra);
+const N=[
+ E('lamesort-racine','racine','—','R',{type:'talent',fr:'Flux de formes',en:'Form Flow',
+   efr:'Quand ta 2e attaque du tour utilise une forme différente de la 1re, elle fait +1 dégât.',
+   een:'When your 2nd attack in a turn uses a different form from the 1st, it deals +1 damage.',pp:1,pre:'—'}),
+ E('lamesort-lis-a','lisiere','A','A'),E('lamesort-lis-ab','lisiere','AB','AB'),E('lamesort-lis-b','lisiere','B','B'),
+ E('lamesort-lis-bc','lisiere','BC','BC'),E('lamesort-lis-c','lisiere','C','C'),E('lamesort-lis-ca','lisiere','CA','CA'),
+];
+['penombre','profondeurs','coeur'].forEach((t)=>['A1','A2','B1','B2','C1','C2'].forEach((v)=>N.push(E(`lamesort-${{penombre:'pen',profondeurs:'pro',coeur:'coe'}[t]}-${v.toLowerCase()}`,t,v,v[0]))));
+['A','B','C'].forEach((b)=>N.push(E(`lamesort-pou-${b.toLowerCase()}`,'pouvoir',b,b)));
+// Lames jumelles : placée en Lisière, branche Lame (décidé au lot 1).
+Object.assign(N.find((n)=>n.id==='lamesort-lis-a'),{type:'sort',fr:'Lames jumelles',en:'Twin Blades',
+  efr:'Nouveau sort (2 Éclats) : 2 attaques d8, sur 1 ou 2 cibles adjacentes.',een:'New spell (2 Shards): 2 d8 attacks, on 1 or 2 adjacent targets.',pp:1,pre:'Racine'});
+const FILL={
+ 'lamesort-lis-b':{type:'amel',fr:'Impact',en:'Impact',pp:1,pre:'Racine',
+  efr:'Marteau amélioré : si la cible repoussée heurte un obstacle ou une créature, elle subit 1d4 de plus, et la créature heurtée aussi.',
+  een:'Upgraded Hammer: if the pushed target hits an obstacle or a creature, it takes 1d4 more, and so does the creature it hits.'},
+ 'lamesort-lis-c':{type:'sort',fr:'Javelot de lumière',en:'Light Javelin',pp:1,pre:'Racine',
+  efr:'Nouveau sort (1 Éclat) : la lance est lancée, d6 à une cible jusqu’à 4 cases.',
+  een:'New spell (1 Shard): the spear is thrown, d6 to one target up to 4 squares away.'},
+ 'lamesort-lis-ab':{type:'passif',fr:'Enclume et fil',en:'Anvil and Edge',pp:1,pre:'Lames jumelles ou Impact',
+  efr:'Une créature sonnée par ton Marteau donne +2 pour toucher à ta Lame et à tes Lames jumelles jusqu’à la fin de ton tour.',
+  een:'A creature dazed by your Hammer gives +2 to hit with your Blade and Twin Blades until the end of your turn.'},
+ 'lamesort-lis-bc':{type:'amel',fr:'Coup de hampe',en:'Haft Strike',pp:1,pre:'Impact ou Javelot de lumière',
+  efr:'Lance améliorée : la créature touchée la plus proche est repoussée d’1 case.',
+  een:'Upgraded Spear: the nearest creature hit is pushed back 1 square.'},
+};
+FILL['lamesort-lis-ca']={type:'passif',fr:'Fente',en:'Lunge',pp:1,pre:'Javelot de lumière ou Lames jumelles',
+  efr:'Si tu as utilisé la Lance ou le Javelot ce tour, ta prochaine Lame te fait avancer d’1 case gratuite avant de frapper.',
+  een:'If you used the Spear or the Javelin this turn, your next Blade lets you step 1 free square before striking.'};
+Object.assign(FILL,{
+ 'lamesort-pen-a1':{type:'explo',fr:'Trancheur de lianes',en:'Vine Cutter',pp:1.5,pre:'Lames jumelles ou Fente',
+  efr:'Exploration : +2 aux tests pour franchir la végétation (lianes, ronces). 1 fois par mission, tu tranches les Racines de la Brume : la sortie fermée se rouvre aussitôt.',
+  een:'Exploration: +2 to tests to get through vegetation (vines, brambles). Once per mission, you cut the Mist’s Roots: the closed exit reopens at once.'},
+ 'lamesort-pen-a2':{type:'passif',fr:'Contre-lame',en:'Counter-blade',pp:1.5,pre:'Lames jumelles ou Enclume et fil',
+  efr:'Quand une créature adjacente te rate au corps à corps, elle subit 1d4.',
+  een:'When an adjacent creature misses you in melee, it takes 1d4.'},
+ 'lamesort-pen-b1':{type:'explo',fr:'Brise-roc',en:'Rockbreaker',pp:1.5,pre:'Impact ou Enclume et fil',
+  efr:'Exploration : +2 aux tests de force (forcer une porte, un coffre coincé, désamorcer en cassant). 1 fois par mission, tu détruis un obstacle (rocher, souche) pour ouvrir un passage.',
+  een:'Exploration: +2 to strength tests (force a door or a stuck chest, disarm by smashing). Once per mission, you destroy an obstacle (rock, stump) to open a way.'},
+ 'lamesort-pen-b2':{type:'sort',fr:'Cercle du marteau',en:'Hammer Circle',pp:1.5,pre:'Impact ou Coup de hampe',
+  efr:'Nouveau sort (1 Éclat) : d4 à toutes les créatures adjacentes, repoussées d’1 case.',
+  een:'New spell (1 Shard): d4 to every adjacent creature, pushed back 1 square.'},
+});
+Object.assign(FILL,{
+ 'lamesort-pen-c1':{type:'passif',fr:'Garde de pointe',en:'Point Guard',pp:1.5,pre:'Javelot de lumière ou Coup de hampe',
+  efr:'1 fois par round, quand une créature arrive à côté de toi, elle subit 1d4.',
+  een:'Once per round, when a creature moves next to you, it takes 1d4.'},
+ 'lamesort-pen-c2':{type:'explo',fr:'Sonde de lumière',en:'Light Probe',pp:1.5,pre:'Javelot de lumière ou Fente',
+  efr:'Exploration : tu fouilles un point de fouille jusqu’à 2 cases (ta propre tentative), et +2 pour désamorcer un piège à distance en le déclenchant avec la lance.',
+  een:'Exploration: you search a search spot up to 2 squares away (your own attempt), and +2 to disarm a trap from a distance by triggering it with the spear.'},
+ 'lamesort-pro-a1':{type:'amel',fr:'Ballet des lames',en:'Blade Ballet',pp:2,pre:'Pénombre A1, A2 ou C2',
+  efr:'Lames jumelles améliorées : entre les 2 attaques, tu peux te déplacer jusqu’à 2 cases (les cibles n’ont plus besoin d’être côte à côte).',
+  een:'Upgraded Twin Blades: between the 2 attacks, you may move up to 2 squares (the targets no longer need to be side by side).'},
+ 'lamesort-pro-a2':{type:'sort',fr:'Lame-bouclier',en:'Shield Blade',pp:2,pre:'Pénombre A2, A1 ou B1',
+  efr:'Nouveau sort (1 Éclat, auto) : jusqu’à ton prochain tour, la 1re attaque qui touche toi ou un allié adjacent est parée (aucun dégât).',
+  een:'New spell (1 Shard, auto): until your next turn, the 1st attack that hits you or an adjacent ally is parried (no damage).'},
+});
+Object.assign(FILL,{
+ 'lamesort-pro-b1':{type:'amel',fr:'Fracas',en:'Shatter',pp:2,pre:'Pénombre B1, A2 ou B2',
+  efr:'Marteau amélioré : la cible touchée perd 1 Défense jusqu’à la fin du combat (−2 au plus).',
+  een:'Upgraded Hammer: the target hit loses 1 Defense until the end of the fight (−2 at most).'},
+ 'lamesort-pro-b2':{type:'passif',fr:'Interposition',en:'Interpose',pp:2,pre:'Pénombre B2, B1 ou C1',
+  efr:'1 fois par round, quand un allié adjacent est attaqué, tu échanges de place avec lui avant le jet : tu deviens la cible.',
+  een:'Once per round, when an adjacent ally is attacked, you swap places with them before the roll: you become the target.'},
+ 'lamesort-pro-c1':{type:'passif',fr:'Tenir la ligne',en:'Hold the Line',pp:2,pre:'Pénombre C1, B2 ou C2',
+  efr:'Une créature qui arrive à 2 cases ou moins de toi en ligne droite doit s’arrêter là (sauf les volants et le boss).',
+  een:'A creature that comes within 2 squares of you in a straight line must stop there (except flyers and the boss).'},
+ 'lamesort-pro-c2':{type:'sort',fr:'Pluie de javelots',en:'Javelin Rain',pp:2,pre:'Pénombre C2, C1 ou A1',
+  efr:'Nouveau sort (2 Éclats) : d6 à 3 créatures différentes au plus, jusqu’à 4 cases.',
+  een:'New spell (2 Shards): d6 to up to 3 different creatures, up to 4 squares away.'},
+});
+Object.assign(FILL,{
+ 'lamesort-coe-a1':{type:'sort',fr:'Lames d’orage',en:'Storm Blades',pp:2.5,pre:'Profondeurs A1, A2 ou C2',
+  efr:'Nouveau sort (2 Éclats) : tu te déplaces jusqu’à 3 cases et frappes d8 chaque créature à côté de laquelle tu passes (3 au plus).',
+  een:'New spell (2 Shards): you move up to 3 squares and strike d8 at each creature you pass next to (3 at most).'},
+ 'lamesort-coe-a2':{type:'amel',fr:'Riposte affilée',en:'Honed Riposte',pp:2.5,pre:'Profondeurs A2, A1 ou B1',
+  efr:'Contre-lame renforcée : 1d8 au lieu de 1d4, et la créature est sonnée (elle perd son prochain déplacement). Demande Contre-lame.',
+  een:'Stronger Counter-blade: 1d8 instead of 1d4, and the creature is dazed (it loses its next move). Requires Counter-blade.'},
+ 'lamesort-coe-b1':{type:'sort',fr:'Séisme',en:'Quake',pp:2.5,pre:'Profondeurs B1, A2 ou B2',
+  efr:'Nouveau sort (2 Éclats) : d6 à toutes les créatures à 2 cases ou moins ; elles perdent leur prochain déplacement.',
+  een:'New spell (2 Shards): d6 to every creature within 2 squares; they lose their next move.'},
+ 'lamesort-coe-b2':{type:'passif',fr:'Dernier rempart',en:'Last Stand',pp:2.5,pre:'Profondeurs B2, B1 ou C1',
+  efr:'1 fois par combat, quand un allié à 2 cases ou moins tomberait à 0 PV, il reste à 1 PV et tu subis les dégâts en trop.',
+  een:'Once per fight, when an ally within 2 squares would drop to 0 HP, they stay at 1 HP and you take the excess damage.'},
+});
+Object.assign(FILL,{
+ 'lamesort-coe-c1':{type:'amel',fr:'Hérisson de lumière',en:'Light Hedgehog',pp:2.5,pre:'Profondeurs C1, B2 ou C2 ; demande Garde de pointe',
+  efr:'Garde de pointe renforcée : plus de limite par round, et 1d6 au lieu de 1d4.',
+  een:'Stronger Point Guard: no longer limited per round, and 1d6 instead of 1d4.'},
+ 'lamesort-coe-c2':{type:'amel',fr:'Javelot perçant',en:'Piercing Javelin',pp:2.5,pre:'Profondeurs C2, C1 ou A1 ; demande Javelot de lumière',
+  efr:'Javelot amélioré : portée 5, il touche aussi la créature juste derrière la cible, et +2 pour toucher les volants.',
+  een:'Upgraded Javelin: range 5, it also hits the creature right behind the target, and +2 to hit flyers.'},
+ 'lamesort-pou-a':{type:'pouvoir',fr:'Mille lames',en:'Thousand Blades',pp:5,pre:'Niveau 18, 5 nœuds Lame (passerelles AB et CA comprises)',
+  efr:'Pouvoir, 1 fois par combat, 5 Éclats, 1 action : 6 attaques d8 réparties comme tu veux sur les créatures à 2 cases ou moins ; tu peux te déplacer de 2 cases entre deux attaques.',
+  een:'Power, once per fight, 5 Shards, 1 action: 6 d8 attacks split as you like among creatures within 2 squares; you may move 2 squares between two attacks.'},
+ 'lamesort-pou-b':{type:'pouvoir',fr:'Marteau du Voile',en:'Hammer of the Veil',pp:5,pre:'Niveau 18, 5 nœuds Marteau (passerelles AB et BC comprises)',
+  efr:'Pouvoir, 1 fois par combat, 5 Éclats, 1 action : 2d12 à une cible et d8 à toutes les autres créatures à 2 cases ; toutes sont repoussées de 2 cases et sonnées.',
+  een:'Power, once per fight, 5 Shards, 1 action: 2d12 to one target and d8 to every other creature within 2 squares; all are pushed back 2 squares and dazed.'},
+ 'lamesort-pou-c':{type:'pouvoir',fr:'Lance céleste',en:'Celestial Spear',pp:5,pre:'Niveau 18, 5 nœuds Lance (passerelles BC et CA comprises)',
+  efr:'Pouvoir, 1 fois par combat, 5 Éclats, 1 action : une lance de lumière traverse toute la tuile en ligne droite ; 2d10 à toutes les créatures sur la ligne, touche automatique.',
+  een:'Power, once per fight, 5 Shards, 1 action: a spear of light crosses the whole tile in a straight line; 2d10 to every creature on the line, automatic hit.'},
+});
+// Ajouts aux prérequis des améliorations qui dépendent d'un autre nœud
+FILL['lamesort-pro-a1'].pre+=' ; demande Lames jumelles';
+FILL['lamesort-coe-a2'].pre='Profondeurs A2, A1 ou B1 ; demande Contre-lame';
+// ---------- Arbres types (niveau d'achat de chaque nœud) ----------
+const BUILDS={
+ spe:{fr:'Spécialisé : Danseur de lames',en:'Specialised: Blade Dancer',lv:{'lamesort-racine':2,'lamesort-lis-a':3,'lamesort-lis-ca':4,'lamesort-lis-ab':5,
+  'lamesort-pen-a1':6,'lamesort-pen-a2':7,'lamesort-lis-b':8,'lamesort-lis-c':9,'lamesort-pen-b1':10,
+  'lamesort-pen-c2':11,'lamesort-pro-a1':12,'lamesort-pro-a2':13,'lamesort-pro-b1':14,'lamesort-pro-c2':15,
+  'lamesort-coe-a1':16,'lamesort-coe-a2':17,'lamesort-pou-a':18,'lamesort-pen-b2':19,'lamesort-coe-c2':20}},
+ mix:{fr:'Mélangé : Gardien-phalange',en:'Mixed: Warden-Phalanx',lv:{'lamesort-racine':2,'lamesort-lis-b':3,'lamesort-lis-bc':4,'lamesort-lis-c':5,
+  'lamesort-pen-b2':6,'lamesort-pen-c1':7,'lamesort-lis-a':8,'lamesort-lis-ab':9,'lamesort-pen-b1':10,
+  'lamesort-pen-c2':11,'lamesort-pro-b2':12,'lamesort-pro-c1':13,'lamesort-pro-b1':14,'lamesort-pro-c2':15,
+  'lamesort-coe-b2':16,'lamesort-coe-b1':17,'lamesort-pou-b':18,'lamesort-coe-c1':19,'lamesort-pen-a2':20}},
+};
+// Coût en Éclats (règle commune du 30/11/2026, cadre §4 ; champ « cout » de la bible)
+const COUT={'lamesort-lis-a':2,'lamesort-lis-b':1,'lamesort-lis-bc':1,'lamesort-lis-c':1,'lamesort-pen-b2':1,'lamesort-pro-a1':2,'lamesort-pro-a2':1,
+ 'lamesort-pro-b1':1,'lamesort-pro-c2':2,'lamesort-coe-a1':2,'lamesort-coe-b1':2,'lamesort-coe-c2':1,'lamesort-pou-a':5,'lamesort-pou-b':5,'lamesort-pou-c':5};
+let build='';
+Object.entries(FILL).forEach(([id,o])=>Object.assign(N.find((n)=>n.id===id),o));
+Object.entries(COUT).forEach(([id,c])=>{N.find((n)=>n.id===id).cout=c;});
+
+// ---------- Mise en page ----------
+const X={A1:150,A2:330,B1:510,B2:690,C1:870,C2:1050};
+const LX={A:240,AB:420,B:600,BC:780,C:960,CA:1140};
+const Y={pouvoir:70,coeur:215,profondeurs:360,penombre:505,lisiere:655,racine:810};
+const W=150,H=78;
+function pos(n){
+ if(n.tier==='racine')return[600,Y.racine];
+ if(n.tier==='lisiere')return[LX[n.voie],Y.lisiere];
+ if(n.tier==='pouvoir')return[{A:240,B:600,C:960}[n.voie],Y.pouvoir];
+ return[X[n.voie],Y[n.tier]];
+}
+const RING=['A1','A2','B1','B2','C1','C2'];
+function links(){
+ const L=[];const get=(t,v)=>N.find((n)=>n.tier===t&&n.voie===v);
+ ['A','B','C'].forEach((b)=>L.push([get('racine','—'),get('lisiere',b)]));
+ [['A','AB'],['B','AB'],['B','BC'],['C','BC'],['C','CA'],['A','CA']].forEach(([a,p])=>L.push([get('lisiere',a),get('lisiere',p),'x']));
+ const pen={A1:['A','CA'],A2:['A','AB'],B1:['B','AB'],B2:['B','BC'],C1:['C','BC'],C2:['C','CA']};
+ Object.entries(pen).forEach(([v,ls])=>ls.forEach((l)=>L.push([get('lisiere',l),get('penombre',v),(l==='CA'&&v==='A1')?'w':''])));
+ [['penombre','profondeurs'],['profondeurs','coeur']].forEach(([a,b])=>RING.forEach((v,i)=>{
+   L.push([get(a,v),get(b,v)]);
+   const nb=RING[(i+1)%6];const k=i===5?'w':'d';L.push([get(a,v),get(b,nb),k]);L.push([get(a,nb),get(b,v),k]);
+ }));
+ ['A','B','C'].forEach((b)=>[b+'1',b+'2'].forEach((v)=>L.push([get('coeur',v),get('pouvoir',b),'p'])));
+ return L;
+}
+// ---------- Rendu ----------
+let lang='fr',sel=null;
+const t=(o)=>o?o[lang]:'';
+const svg=document.getElementById('tree');const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+function color(n){if(n.br==='R')return'#f08a6c';if(n.br.length===2)return null;return BR[n.br].hex;}
+function wrapText(s,max){const w=s.split(' ');const out=[];let cur='';w.forEach((x)=>{if((cur+' '+x).trim().length>max){out.push(cur.trim());cur=x;}else cur+=' '+x;});out.push(cur.trim());return out.slice(0,2);}
+function draw(){
+ svg.replaceChildren();
+ const defs=el('defs',{},svg);
+ [['AB','A','B'],['BC','B','C'],['CA','C','A']].forEach(([id,a,b])=>{const g=el('linearGradient',{id:'g'+id},defs);el('stop',{offset:'0','stop-color':BR[a].hex},g);el('stop',{offset:'1','stop-color':BR[b].hex},g);});
+ Object.entries(Y).forEach(([k,y])=>{el('text',{x:8,y:y-H/2-6,class:'tier'},svg).textContent=t(TIERS[k]);});
+ links().forEach(([a,b,k])=>{if(!a||!b)return;const[x1,y1]=pos(a),[x2,y2]=pos(b);
+   if(k==='x'){ // lien de Lisière (passerelle)
+     if(a.voie==='A'&&b.voie==='CA'){el('path',{d:`M${x1-W/2} ${y1+H/2-10} C ${x1-160} ${y1+120}, ${x2} ${y2+120}, ${x2} ${y2+H/2}`,class:'link x'},svg);return;}
+     el('line',{x1:x1+(x2>x1?W/2:-W/2),y1,x2:x2+(x2>x1?-W/2:W/2),y2,class:'link x'},svg);return;}
+   if(k==='w'){ // bouclage de l'anneau (C2 ↔ A1) : traits courts vers le bord
+     const stub=(x,y,yo,dir)=>{el('line',{x1:x,y1:y+yo,x2:x+dir*100,y2:y+yo+(yo<0?-30:30),class:'link x'},svg);};
+     stub(x1,y1,y1>y2?-H/2:H/2,x1>x2?1:-1);stub(x2,y2,y1>y2?H/2:-H/2,x2>x1?1:-1);return;}
+   el('line',{x1,y1:y1+(y1>y2?-H/2:H/2),x2,y2:y2+(y1>y2?H/2:-H/2),class:'link'+(k==='d'?' x':'')},svg);});
+ N.forEach((n)=>{const[x,y]=pos(n);const g=el('g',{class:'node'+(sel===n.id?' sel':''),tabindex:0,role:'button'},svg);
+   const c=color(n);const stroke=c||`url(#g${n.br})`;
+   const lvl=build?BUILDS[build].lv[n.id]:null;if(build&&!lvl)g.setAttribute('opacity','0.28');
+   el('rect',{x:x-W/2,y:y-H/2,width:W,height:H,fill:lvl?'#2a3140':'#1d2128',stroke},g);
+   if(lvl){const lt=el('text',{x:x-W/2+6,y:y-H/2+19,class:'t2'},g);lt.textContent=(lang==='fr'?'niv. ':'lvl ')+lvl;}
+   el('rect',{x:x-W/2,y:y-H/2,width:W,height:6,fill:c||`url(#g${n.br})`,rx:3},g);
+   const name=n[lang]||'—';const lines=wrapText(name,20);
+   lines.forEach((ln,i)=>{const tx=el('text',{x,y:y-4+i*15+(lines.length===1?6:0),'text-anchor':'middle','font-weight':600},g);tx.textContent=ln;});
+   const meta=(n.type?t(TYPES[n.type]):(lang==='fr'?'à définir':'to define'))+' · '+(n.pp!=null?n.pp.toString().replace('.',lang==='fr'?',':'.')+' PP':'— PP')+(n.cout?' · 💎'+n.cout:'');
+   const tm=el('text',{x,y:y+31,'text-anchor':'middle',class:'t2'},g);tm.textContent=meta;
+   const vt=el('text',{x:x+W/2-6,y:y-H/2+19,'text-anchor':'end',class:'t2'},g);vt.textContent=n.voie==='—'?'':n.voie+(VOIES[n.voie]?' · '+t(VOIES[n.voie]):'');
+   const pick=()=>{sel=n.id;draw();detail(n);};g.addEventListener('click',pick);g.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+ });
+}
+function brName(n){if(n.br==='R')return lang==='fr'?'Racine':'Root';return n.br.split('').map((b)=>t(BR[b])).join(' / ');}
+function detail(n){const d=document.getElementById('detail');
+ const L=lang==='fr'?{v:'Voie',ty:'Type',b:'Budget',p:'Prérequis',e:'Effet',none:'À définir'}:{v:'Path',ty:'Type',b:'Budget',p:'Prerequisite',e:'Effect',none:'To define'};
+ d.innerHTML='';const h=document.createElement('h2');h.textContent=(n[lang]||L.none)+'  ';d.appendChild(h);
+ const meta=document.createElement('p');meta.className='muted';
+ meta.textContent=`${n.id} · ${t(TIERS[n.tier])} · ${L.v} ${n.voie}${VOIES[n.voie]?' '+t(VOIES[n.voie]):''} (${brName(n)}) · ${L.ty} : ${n.type?t(TYPES[n.type]):L.none} · ${L.b} : ${n.pp!=null?n.pp:'—'} PP${n.cout?` · 💎 ${n.cout} ${lang==='fr'?'Éclat'+(n.cout>1?'s':''):'Shard'+(n.cout>1?'s':'')}`:''}`;d.appendChild(meta);
+ const e=document.createElement('p');e.textContent=`${L.e} : ${(lang==='fr'?n.efr:n.een)||L.none}`;d.appendChild(e);
+ const p=document.createElement('p');p.className='muted';p.textContent=`${L.p} : ${n.pre||L.none}`;d.appendChild(p);}
+function budget(){const tb=document.getElementById('budget');tb.innerHTML='';
+ const L=lang==='fr'?['Palier','Nœuds remplis','Somme PP','Moyenne PP','Cible','Écart']:['Tier','Nodes filled','Sum PP','Average PP','Target','Gap'];
+ const tr=tb.insertRow();L.forEach((x)=>{const th=document.createElement('th');th.textContent=x;tr.appendChild(th);});
+ Object.keys(TIERS).forEach((k)=>{const ns=N.filter((n)=>n.tier===k);const f=ns.filter((n)=>n.pp!=null);const s=f.reduce((a,n)=>a+n.pp,0);
+   const avg=f.length?s/f.length:null;const r=tb.insertRow();
+   [t(TIERS[k]),`${f.length} / ${ns.length}`,s,avg!=null?avg.toFixed(2):'—',TIERS[k].pp,avg!=null?((avg/TIERS[k].pp-1)*100).toFixed(0)+' %':'—'].forEach((v,i)=>{const c=r.insertCell();c.textContent=v;if(i)c.className='n';});});}
+function legend(){const lg=document.getElementById('legend');lg.innerHTML='';
+ const items=[['#f08a6c',lang==='fr'?'Racine':'Root'],...['A','B','C'].map((b)=>[BR[b].hex,`${b} · ${t(BR[b])}`]),['linear-gradient(90deg,#5cc3e8,#f0a53c)',lang==='fr'?'Passerelle (compte pour les 2 branches)':'Bridge (counts for both branches)']];
+ items.forEach(([c,s])=>{const sp=document.createElement('span');const i=document.createElement('i');i.style.background=c;sp.appendChild(i);sp.appendChild(document.createTextNode(s));lg.appendChild(sp);});
+ const note=document.createElement('span');note.textContent=lang==='fr'?'Trait plein : accès dans la voie · pointillé : passerelle ou voie voisine':'Solid line: access within the path · dashed: bridge or neighbouring path';lg.appendChild(note);}
+function buildUI(){const sl=document.getElementById('buildSel');sl.innerHTML='';
+ [['',lang==='fr'?'Aucun':'None'],...Object.entries(BUILDS).map(([k,b])=>[k,t(b)])].forEach(([k,txt])=>{const o=document.createElement('option');o.value=k;o.textContent=txt;sl.appendChild(o);});
+ sl.value=build;sl.onchange=()=>{build=sl.value;draw();buildNote();};buildNote();}
+function buildNote(){const bn=document.getElementById('buildNote');if(!build){bn.textContent='';return;}
+ const ids=Object.keys(BUILDS[build].lv);const pts=ids.length;const pp=ids.reduce((a,id)=>a+N.find((n)=>n.id===id).pp,0);
+ bn.textContent=(lang==='fr'?`${pts} points au niveau 20 · ${pp} PP · le chiffre « niv. » indique le niveau où le nœud est pris`:`${pts} points at level 20 · ${pp} PP · “lvl” shows the level at which the node is taken`).replace('.',lang==='fr'?',':'.');}
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-lang]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ document.querySelectorAll('[data-fr]').forEach((e)=>{e.textContent=e.dataset[l];});
+ draw();legend();budget();buildUI();const n=N.find((x)=>x.id===sel);if(n)detail(n);}
+document.querySelectorAll('[data-lang]').forEach((b)=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang('fr');
+</script>
+</body>
+</html>
