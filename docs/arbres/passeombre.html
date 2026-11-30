@@ -54,7 +54,7 @@ h3{max-width:1240px;margin:20px auto 0;padding:0 20px;font-size:16px}
 <header>
  <div>
   <h1><span data-l="fr">Arbre du Passe-Ombre</span><span data-l="en" hidden>Shadowstep tree</span></h1>
-  <p class="sub"><span data-l="fr">Maquette de travail. Cadre commun v0.1 (docs/progression.md) : racine au niveau 2, Lisière avec 3 passerelles, 6 voies sur 3 paliers, 3 pouvoirs (un seul par héros). Clique un nœud pour lire son effet.</span><span data-l="en" hidden>Working mock-up. Shared framework v0.1 (docs/progression.md): root at level 2, Edge with 3 bridges, 6 paths over 3 tiers, 3 powers (only one per hero). Click a node to read its effect.</span></p>
+  <p class="sub"><span data-l="fr">Maquette de travail. Cadre commun v0.1 (docs/progression.md) : racine au niveau 2, Lisière avec 3 passerelles, 6 voies sur 3 paliers, 3 pouvoirs (un seul par héros). Clique un nœud pour lire son effet. 💎 = coût en Éclats du sort donné ou modifié (règle commune du cadre, §4 : nouveau sort au plus 1/2/3/4/5 selon le palier, amélioration au plus +1, pouvoir 5 Éclats pour le Passe-Ombre).</span><span data-l="en" hidden>Working mock-up. Shared framework v0.1 (docs/progression.md): root at level 2, Edge with 3 bridges, 6 paths over 3 tiers, 3 powers (only one per hero). Click a node to read its effect. 💎 = Shard cost of the spell granted or changed (shared rule, framework §4: new spell at most 1/2/3/4/5 by tier, upgrade at most +1, power 5 Shards for the Shadowstep).</span></p>
  </div>
  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 </header>
@@ -81,7 +81,7 @@ const NODES=[
   effet_en:"Once per turn, right after casting a positioning spell (Shadow Step, Shadow Swap, Shadow Pull), he slides 1 square without an action.",prereq:[]},
  {id:"lis-a",palier:"lisiere",voie:"A",prereq:["racine"]},
  {id:"lis-ab",palier:"lisiere",voie:"ab",prereq:["lis-a","lis-b"]},
- {id:"lis-b",palier:"lisiere",voie:"B",type:"sort",pp:1,nom:"Ombre tirée",nom_en:"Shadow Pull",
+ {id:"lis-b",cout:1,palier:"lisiere",voie:"B",type:"sort",pp:1,nom:"Ombre tirée",nom_en:"Shadow Pull",
   effet:"Nouveau sort (1 Éclat, portée 4, jet) : la cible est tirée de 3 cases vers lui.",
   effet_en:"New spell (1 Shard, range 4, roll): the target is pulled 3 squares toward him.",prereq:["racine"]},
  {id:"lis-bc",palier:"lisiere",voie:"bc",prereq:["lis-b","lis-c"]},
@@ -92,9 +92,9 @@ const NODES=[
 ];
 /* Contenu des nœuds, ajouté au fil des choix */
 const FILL={
- "lis-a":{type:"amel",pp:1,nom:"Pas allongé",nom_en:"Long Step",
+ "lis-a":{cout:1,type:"amel",pp:1,nom:"Pas allongé",nom_en:"Long Step",
   effet:"Pas d'ombre : portée 4 → 6 cases.",effet_en:"Shadow Step: range 4 → 6 squares."},
- "lis-c":{type:"amel",pp:1,nom:"Lame affûtée",nom_en:"Honed Blade",
+ "lis-c":{cout:1,type:"amel",pp:1,nom:"Lame affûtée",nom_en:"Honed Blade",
   effet:"Lame d'ombre : d6 → d8.",effet_en:"Shadow Blade: d6 → d8."},
  "lis-ab":{type:"explo",pp:1,nom:"Passage d'ombre",nom_en:"Shadow Passage",
   effet:"Exploration, 1 fois par tuile : Pas d'ombre sans Éclat, en emmenant un allié adjacent (franchir un obstacle, atteindre un point de fouille isolé).",
@@ -112,13 +112,13 @@ Object.assign(FILL,{
  "pen-a2":{type:"passif",pp:1.5,nom:"Repli d'ombre",nom_en:"Shadow Retreat",
   effet:"1 fois par combat, quand une créature l'attaque : il se téléporte de 2 cases avant le jet, l'attaque est perdue.",
   effet_en:"Once per fight, when a creature attacks him: he teleports 2 squares before the roll and the attack is lost."},
- "pen-b1":{type:"amel",pp:1.5,nom:"Échange salvateur",nom_en:"Saving Swap",
+ "pen-b1":{cout:1,type:"amel",pp:1.5,nom:"Échange salvateur",nom_en:"Saving Swap",
   effet:"Échange d'ombres peut aussi échanger deux autres personnages à portée (alliés ou créature), pas seulement lui.",
   effet_en:"Shadow Swap can also swap two other characters in range (allies or a creature), not only himself."},
- "pen-b2":{type:"amel",pp:1.5,nom:"Ombre repoussante",nom_en:"Repelling Shadow",
+ "pen-b2":{cout:1,type:"amel",pp:1.5,nom:"Ombre repoussante",nom_en:"Repelling Shadow",
   effet:"Ombre tirée peut aussi repousser de 3 cases ; une cible poussée contre un obstacle subit d4.",
   effet_en:"Shadow Pull can also push 3 squares; a target pushed into an obstacle takes d4."},
- "pen-c1":{type:"sort",pp:1.5,nom:"Lame jumelle",nom_en:"Twin Blade",
+ "pen-c1":{cout:2,type:"sort",pp:1.5,nom:"Lame jumelle",nom_en:"Twin Blade",
   effet:"Nouveau sort (2 Éclats, portée 2, jet) : deux Lames d'ombre contre deux créatures différentes.",
   effet_en:"New spell (2 Shards, range 2, roll): two Shadow Blades against two different creatures."},
  "pen-c2":{type:"passif",pp:1.5,nom:"Lame tapie",nom_en:"Lurking Blade",
@@ -126,22 +126,22 @@ Object.assign(FILL,{
   effet_en:"From a shadow square, Shadow Blade gets +2 to hit and +1 range."}
 });
 Object.assign(FILL,{
- "pro-a1":{type:"amel",pp:2,nom:"Pas tranchant",nom_en:"Cutting Step",
+ "pro-a1":{cout:1,type:"amel",pp:2,nom:"Pas tranchant",nom_en:"Cutting Step",
   effet:"Pas d'ombre inflige d4 à chaque créature adjacente à sa case d'arrivée.",
   effet_en:"Shadow Step deals d4 to every creature adjacent to his landing square."},
- "pro-a2":{type:"sort",pp:2,nom:"Voile d'ombre",nom_en:"Shadow Veil",
+ "pro-a2":{cout:1,type:"sort",pp:2,nom:"Voile d'ombre",nom_en:"Shadow Veil",
   effet:"Nouveau sort (1 Éclat, auto) : lui et un allié adjacent ont −3 pour être touchés jusqu'à son prochain tour.",
   effet_en:"New spell (1 Shard, auto): he and an adjacent ally are −3 to be hit until his next turn."},
  "pro-b1":{type:"passif",pp:2,nom:"Ombre gardienne",nom_en:"Guardian Shadow",
   effet:"1 fois par combat, quand un allié à 4 cases va être attaqué : Échange d'ombres gratuit (sans action ni Éclat), il prend sa place et l'attaque le vise à −2.",
   effet_en:"Once per fight, when an ally within 4 squares is about to be attacked: a free Shadow Swap (no action, no Shard); he takes their place and the attack targets him at −2."},
- "pro-b2":{type:"amel",pp:2,nom:"Échange forcé",nom_en:"Forced Swap",
+ "pro-b2":{cout:1,type:"amel",pp:2,nom:"Échange forcé",nom_en:"Forced Swap",
   effet:"Une créature échangée (Échange d'ombres) ou tirée/repoussée (Ombre tirée) perd son prochain déplacement.",
   effet_en:"A creature swapped (Shadow Swap) or pulled/pushed (Shadow Pull) loses its next move."},
  "pro-c1":{type:"passif",pp:2,nom:"Curée",nom_en:"Quarry",
   effet:"Contre une créature qu'il a déplacée ce tour ou qui est à moitié PV ou moins : ses Lames ont +1 cran de dé et +1 pour toucher.",
   effet_en:"Against a creature he moved this turn or at half HP or less: his Blades get +1 die step and +1 to hit."},
- "pro-c2":{type:"sort",pp:2,nom:"Gerbe d'ombre",nom_en:"Shadow Burst",
+ "pro-c2":{cout:2,type:"sort",pp:2,nom:"Gerbe d'ombre",nom_en:"Shadow Burst",
   effet:"Nouveau sort (2 Éclats, portée 3, jet) : d6 à chaque créature sur une case d'ombre dans une zone de 3 × 3 cases.",
   effet_en:"New spell (2 Shards, range 3, roll): d6 to each creature on a shadow square in a 3 × 3 area."}
 });
@@ -152,26 +152,26 @@ Object.assign(FILL,{
  "coe-a2":{type:"explo",pp:2.5,nom:"Marche-brume",nom_en:"Mistwalker",
   effet:"Il ne perd pas de Souffle hors de la lumière. En exploration, il peut aller seul jusqu'à 2 tuiles de la lanterne pour fouiller ou repérer.",
   effet_en:"He loses no Breath outside the light. While exploring, he can go alone up to 2 tiles from the lantern to search or scout."},
- "coe-b1":{type:"sort",pp:2.5,nom:"Refuge d'ombre",nom_en:"Shadow Haven",
+ "coe-b1":{cout:2,type:"sort",pp:2.5,nom:"Refuge d'ombre",nom_en:"Shadow Haven",
   effet:"Nouveau sort (2 Éclats, auto) : jusqu'à 3 alliés à 6 cases se téléportent sur des cases adjacentes à lui.",
   effet_en:"New spell (2 Shards, auto): up to 3 allies within 6 squares teleport to squares adjacent to him."},
- "coe-b2":{type:"sort",pp:2.5,nom:"Prison d'ombre",nom_en:"Shadow Prison",
+ "coe-b2":{cout:2,type:"sort",pp:2.5,nom:"Prison d'ombre",nom_en:"Shadow Prison",
   effet:"Nouveau sort (2 Éclats, portée 4, jet) : une créature (pas un boss) quitte le plateau jusqu'à la fin de son prochain tour, puis revient à sa place (ou à la case libre la plus proche).",
   effet_en:"New spell (2 Shards, range 4, roll): a creature (not a boss) leaves the board until the end of its next turn, then returns to its square (or the nearest free one)."},
- "coe-c1":{type:"amel",pp:2.5,nom:"Lame du Voile",nom_en:"Veil Blade",
+ "coe-c1":{cout:1,type:"amel",pp:2.5,nom:"Lame du Voile",nom_en:"Veil Blade",
   effet:"Lame d'ombre d8 → d10, et Lame jumelle d6 → d8.",effet_en:"Shadow Blade d8 → d10, and Twin Blade d6 → d8."},
- "coe-c2":{type:"amel",pp:2.5,nom:"Nuit tranchante",nom_en:"Cutting Night",
+ "coe-c2":{cout:2,type:"amel",pp:2.5,nom:"Nuit tranchante",nom_en:"Cutting Night",
   effet:"Gerbe d'ombre d6 → d8 ; les cases adjacentes à lui comptent comme cases d'ombre.",
   effet_en:"Shadow Burst d6 → d8; squares adjacent to him count as shadow squares."},
- "pou-a":{type:"pouvoir",pp:5,nom:"Mille pas",nom_en:"Thousand Steps",
-  effet:"1 fois par combat, jusqu'à la fin du tour : ses Pas d'ombre ne coûtent ni Éclat ni action, et chacun peut être suivi d'une Lame d'ombre gratuite (3 au plus).",
-  effet_en:"Once per fight, until the end of the turn: his Shadow Steps cost no Shard and no action, and each can be followed by a free Shadow Blade (3 at most)."},
- "pou-b":{type:"pouvoir",pp:5,nom:"Ballet d'ombres",nom_en:"Shadow Ballet",
-  effet:"1 fois par combat : il déplace de 3 cases au plus chaque allié et chaque créature non-boss à 6 cases. Les créatures déplacées ont −2 en Défense jusqu'à la fin du round.",
-  effet_en:"Once per fight: he moves every ally and every non-boss creature within 6 squares up to 3 squares each. Moved creatures get −2 Defense until the end of the round."},
- "pou-c":{type:"pouvoir",pp:5,nom:"Éclipse",nom_en:"Eclipse",
-  effet:"1 fois par combat, coûte 1 charge de lanterne : jusqu'à son prochain tour, toute la tuile compte comme cases d'ombre, et sa Lame d'ombre frappe chaque créature à 3 cases.",
-  effet_en:"Once per fight, costs 1 lantern charge: until his next turn, the whole tile counts as shadow squares, and his Shadow Blade hits every creature within 3 squares."}
+ "pou-a":{cout:5,type:"pouvoir",pp:5,nom:"Mille pas",nom_en:"Thousand Steps",
+  effet:"Pouvoir, 1 fois par combat, 5 Éclats : jusqu’à la fin du tour, ses Pas d’ombre ne coûtent ni Éclat ni action, et chacun peut être suivi d’une Lame d’ombre gratuite (5 au plus).",
+  effet_en:"Power, once per fight, 5 Shards: until the end of the turn, his Shadow Steps cost no Shard and no action, and each can be followed by a free Shadow Blade (5 at most)."},
+ "pou-b":{cout:5,type:"pouvoir",pp:5,nom:"Ballet d'ombres",nom_en:"Shadow Ballet",
+  effet:"Pouvoir, 1 fois par combat, 5 Éclats : il déplace de 3 cases au plus chaque allié et chaque créature non-boss à 6 cases. Les créatures déplacées ont −2 en Défense pendant 2 rounds.",
+  effet_en:"Power, once per fight, 5 Shards: he moves every ally and every non-boss creature within 6 squares up to 3 squares each. Moved creatures get −2 Defense for 2 rounds."},
+ "pou-c":{cout:5,type:"pouvoir",pp:5,nom:"Éclipse",nom_en:"Eclipse",
+  effet:"Pouvoir, 1 fois par combat, 5 Éclats (plus de charge de lanterne) : pendant 2 rounds, toute la tuile compte comme cases d’ombre, et sa Lame d’ombre frappe chaque créature à 3 cases.",
+  effet_en:"Power, once per fight, 5 Shards (no lantern charge any more): for 2 rounds, the whole tile counts as shadow squares, and his Shadow Blade hits every creature within 3 squares."}
 });
 /* Arbres types pour les simulations : [niveau, id] */
 const BUILDS={
@@ -242,7 +242,7 @@ function draw(){
   d.style.left=xy[0]+"px";d.style.top=xy[1]+"px";
   const label=n.palier==="lisiere"&&n.voie.length===2?(LANG==="en"?"bridge ":"passerelle ")+n.voie.toUpperCase().split("").join("–"):n.voie;
   d.innerHTML=`<span class="nm">${n.nom?t(n,"nom"):(LANG==="en"?"to define":"à définir")}</span>`+
-   `<span class="meta">${label?label+" · ":""}${n.type?L(TYPES[n.type]):"—"}${n.pp!=null?" · "+fmt(n.pp)+" PP":""}</span>`;
+   `<span class="meta">${label?label+" · ":""}${n.type?L(TYPES[n.type]):"—"}${n.pp!=null?" · "+fmt(n.pp)+" PP":""}${n.cout!=null?" · 💎"+n.cout:""}</span>`;
   if(BUILD){const hit=BUILDS[BUILD].pts.find(p=>p[1]===n.id);if(hit){const l=document.createElement("span");l.className="lvl";l.textContent=hit[0];d.appendChild(l);}else d.classList.add("dim");}
   if(!ghost){d.tabIndex=0;d.onclick=()=>{SEL=n.id;draw();};d.onkeydown=e=>{if(e.key==="Enter"){SEL=n.id;draw();}};}
   tree.appendChild(d);};
@@ -264,7 +264,7 @@ function detail(){const el=document.getElementById("detail");const n=byId[SEL];
  const pr=(n.palier==="racine"?[]:n.palier==="lisiere"&&n.voie.length===1?["racine"]:n.palier==="lisiere"?n.prereq:feeders(n));
  const nm=id=>byId[id]&&byId[id].nom?t(byId[id],"nom"):id;
  el.innerHTML=`<h2>${n.nom?t(n,"nom"):(LANG==="en"?"To define":"À définir")}</h2>
- <p class="muted">passeombre-${n.id} · ${L(TIERS[n.palier])} · ${n.voie?(n.voie+(VOIES[n.voie]?" "+(LANG==="en"?VOIES[n.voie].en:VOIES[n.voie].fr):n.voie.length===1&&BRANCHES[n.voie]?" "+L(BRANCHES[n.voie]):"")):"—"} · ${n.type?L(TYPES[n.type]):"—"} · ${n.pp!=null?fmt(n.pp)+" PP":"—"} (${LANG==="en"?"target":"cible"} ${fmt(TIERS[n.palier].cible)} PP)</p>
+ <p class="muted">passeombre-${n.id} · ${L(TIERS[n.palier])} · ${n.voie?(n.voie+(VOIES[n.voie]?" "+(LANG==="en"?VOIES[n.voie].en:VOIES[n.voie].fr):n.voie.length===1&&BRANCHES[n.voie]?" "+L(BRANCHES[n.voie]):"")):"—"} · ${n.type?L(TYPES[n.type]):"—"} · ${n.pp!=null?fmt(n.pp)+" PP":"—"} (${LANG==="en"?"target":"cible"} ${fmt(TIERS[n.palier].cible)} PP)${n.cout!=null?` · 💎 ${n.cout} ${LANG==="en"?(n.cout>1?"Shards":"Shard"):(n.cout>1?"Éclats":"Éclat")}`:""}</p>
  <p>${n.effet?t(n,"effet"):'<span class="muted">—</span>'}</p>
  <p class="muted">${LANG==="en"?"Access":"Accès"} : ${n.palier==="pouvoir"?(LANG==="en"?"level 18, at least 5 nodes in the branch (bridges count), one of: ":"niveau 18, au moins 5 nœuds dans la branche (passerelles comprises), et l'un de : "):(n.palier==="lisiere"&&n.voie.length===2?(LANG==="en"?"one of: ":"l'un de : "):(pr.length>1?(LANG==="en"?"one of: ":"l'un de : "):""))}${pr.map(nm).join(", ")||"—"}</p>`;}
 function budget(){const rows=["racine","lisiere","penombre","profondeurs","coeur","pouvoir"].map(k=>{const ns=NODES.filter(n=>n.palier===k);const f=ns.filter(n=>n.pp!=null);
