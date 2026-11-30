@@ -136,12 +136,12 @@ const CLASSES={
  passeombre:{n:'Passe-Ombre',pv:9,def:2,mai:11,ecl:5,inst:11,c:'#b59cf0',sp:['lameombre','pasombre','echange']}};
 const RACES={humain:{n:'Humain',t:'+1 en fouille ; étudie les Curiosités'},marque:{n:'Marqué',t:'Atout du familier 2 fois par combat'},saurien:{n:'Zafrane',t:"Souffle d'épice : 5 de Souffle"},
  oiseau:{n:'Peuple-oiseau',t:'Déplacement 4, racines et eau peu profonde à 1'},loutre:{n:'Loutre',t:'Nage : eau à 1, eau profonde à 2'},astreen:{n:'Astréen',t:'Voit les secrets du Voile'}};
-const FAMS={gecko:{n:'Gecko',m:'Passe-muraille : fouille un point de fouille à distance (exploration)',a:'Éclat aveuglant : créatures à 2 cases −3 à l’attaque ce round'},
+const FAMS={salamandre:{n:'Salamandre',m:'Faufilée : se glisse sous les pierres et fouille un point de fouille à distance (exploration)',a:'Éclat aveuglant : créatures à 2 cases −3 à l’attaque ce round'},
  hibou:{n:'Hibou',m:'Vigie : regarde ce qui attend derrière une sortie (exploration)',a:'Piqué : +2 à la prochaine attaque'},
  lynx:{n:'Lynx',m:'Bond : d4 à une créature à 4 cases, elle attaque le Lynx à son tour',a:'Insaisissable : −2 pour être touché jusqu’au prochain tour'},
- chacal:{n:'Chacal',m:'Chasseur : mord une créature à 4 cases (d4)',a:'Morsure : +d4 à la prochaine attaque réussie'},
- tatou:{n:'Tatou',m:'Gardien : bloque une case à 4 cases jusqu’à la fin du round',a:'Carapace : aucun dégât ce round, mais ne bouge plus'},
- panda:{n:'Panda',m:'Berceuse : endort une créature à 4 cases 1 round (pas le boss)',a:'Rêve partagé : lui et un allié à 2 cases regagnent 1 Éclat'}};
+ hermine:{n:'Hermine',m:'Chasseur : mord une créature à 4 cases (d4)',a:'Morsure : +d4 à la prochaine attaque réussie'},
+ herisson:{n:'Hérisson',m:'Gardien : bloque une case à 4 cases jusqu’à la fin du round',a:'Boule de piquants : aucun dégât ce round, mais ne bouge plus'},
+ loir:{n:'Loir',m:'Berceuse : endort une créature à 4 cases 1 round (pas le boss)',a:'Rêve partagé : lui et un allié à 2 cases regagnent 1 Éclat'}};
 const SP={
  bouclier:{n:'Coup de bouclier',c:1,r:1,t:'foe',d:6,txt:'corps à corps, d6'},
  armure:{n:'Armure de force',c:1,r:1,t:'allyself',txt:'+2 Défense tout le combat (une seule active)'},
@@ -303,7 +303,7 @@ function attackScore(h,t){let s=h.mai-h.malus-t.def;
  if(h.cls==='rempart'&&TUNE.ramp&&G.mode==='combat')s+=Math.min(TUNE.ramp,G.round-1);
  return s;}
 function hurt(t,n,src){
- if(t.side==='h'){if(t.immune){log(`${t.name} est protégé par sa carapace : aucun dégât.`,'good');return;}
+ if(t.side==='h'){if(t.immune){log(`${t.name} est protégé par la boule de piquants de son Hérisson : aucun dégât.`,'good');return;}
   t.pv-=n;if(G.stats){G.stats.dmgTaken=(G.stats.dmgTaken||0)+n;const r=Math.max(0,t.pv)/t.pv0;G.stats.minR=Math.min(G.stats.minR??1,r);if(r<=0.25)G.stats.close=(G.stats.close||0)+1;}log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'bad');if(t.pv<=0){t.pv=0;t.down=true;log(`${t.name} est à terre !`,'bad');}return;}
  t.pv-=n;log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'good');
  if(t.pv<=0)kill(t,src);
@@ -333,7 +333,7 @@ function spend(h,c){h.e-=c;G.acts--;}
 function afterAction(){if(G.over)return render();if(G.mode!=='combat')return render();const h=curHero();if(!h||h.down||G.acts<=0)nextHero();render();}
 function heroAttack(h,t,die,label){
  const s=attackScore(h,t);if(roll(s,`${label} de ${h.name} sur ${t.name}`)){
-  let dm=d(die)+h.dmgb+(h.cls==='rempart'&&TUNE.ramp&&G.mode==='combat'?Math.min(TUNE.ramp,G.round-1):0);if(h.dmgx){dm+=d(4);h.dmgx=false;log('Morsure du Chacal : +d4.','');}
+  let dm=d(die)+h.dmgb+(h.cls==='rempart'&&TUNE.ramp&&G.mode==='combat'?Math.min(TUNE.ramp,G.round-1):0);if(h.dmgx){dm+=d(4);h.dmgx=false;log('Morsure de l’Hermine : +d4.','');}
   h.hitb=0;hurt(t,dm,h);return true;}h.hitb=0;return false;}
 function castSpell(h,sid,tgt){
  const S=SP[sid];spend(h,S.c);
@@ -358,18 +358,18 @@ function castSpell(h,sid,tgt){
  afterAction();}
 function famMission(h,tgt){G.acts--;h.famRound=G.round;const F=h.fam;
  if(F==='lynx'){heroAttackFam(h,tgt,'Bond du Lynx');if(tgt.pv>0){tgt.lured=h.id;log(`${tgt.name}, furieux, ne voit plus que le Lynx.`,'');}}
- else if(F==='chacal')heroAttackFam(h,tgt,'Morsure du Chacal');
- else if(F==='tatou'){G.blocks.push(key(tgt[0],tgt[1]));log('Le Tatou se roule en boule et bloque une case.','good');}
- else if(F==='panda'){tgt.sleep=1;log(`La berceuse du Panda endort ${tgt.name}.`,'good');}
+ else if(F==='hermine')heroAttackFam(h,tgt,'Morsure de l’Hermine');
+ else if(F==='herisson'){G.blocks.push(key(tgt[0],tgt[1]));log('Le Hérisson se roule en boule et bloque une case.','good');}
+ else if(F==='loir'){tgt.sleep=1;log(`La berceuse du Loir endort ${tgt.name}.`,'good');}
  afterAction();}
 function heroAttackFam(h,t,label){if(roll(h.mai-h.malus-t.def,label+' sur '+t.name))hurt(t,d(4)+h.dmgb,h);}
 function useAtout(h){const F=h.fam;h.atout++;
- if(F==='gecko'){alive('c').filter((c)=>dist(c,h)<=2).forEach((c)=>{c.blind=1;});log('Éclat aveuglant du Gecko : −3 à l’attaque des créatures proches ce round.','good');}
+ if(F==='salamandre'){alive('c').filter((c)=>dist(c,h)<=2).forEach((c)=>{c.blind=1;});log('Éclat aveuglant de la Salamandre : −3 à l’attaque des créatures proches ce round.','good');}
  if(F==='hibou'){h.hitb=2;log('Le Hibou pique : +2 à la prochaine attaque.','good');}
  if(F==='lynx'){h.dodge=true;log('Insaisissable : −2 pour toucher '+h.name+' jusqu’à son prochain tour.','good');}
- if(F==='chacal'){h.dmgx=true;log('Le Chacal montre les crocs : +d4 à la prochaine attaque réussie.','good');}
- if(F==='tatou'){h.immune=true;G.acts=Math.min(G.acts,G.acts);h.moved=true;log('Carapace : aucun dégât pour '+h.name+' ce round.','good');}
- if(F==='panda'){h.e=Math.min(h.e0,h.e+1);const o=alive('h').filter((u)=>u!==h&&dist(u,h)<=2).sort((a,b)=>a.e-b.e)[0];if(o)o.e=Math.min(o.e0,o.e+1);log('Rêve partagé : +1 Éclat'+(o?' pour '+h.name+' et '+o.name:'')+'.','good');}
+ if(F==='hermine'){h.dmgx=true;log('L’Hermine montre les crocs : +d4 à la prochaine attaque réussie.','good');}
+ if(F==='herisson'){h.immune=true;G.acts=Math.min(G.acts,G.acts);h.moved=true;log('Boule de piquants : aucun dégât pour '+h.name+' ce round.','good');}
+ if(F==='loir'){h.e=Math.min(h.e0,h.e+1);const o=alive('h').filter((u)=>u!==h&&dist(u,h)<=2).sort((a,b)=>a.e-b.e)[0];if(o)o.e=Math.min(o.e0,o.e+1);log('Rêve partagé : +1 Éclat'+(o?' pour '+h.name+' et '+o.name:'')+'.','good');}
  render();}
 
 /* ================= Phase de la Brume ================= */
@@ -573,9 +573,9 @@ function searchPoints(who){const pts=[];tile().g.forEach((r,y)=>[...r].forEach((
 function doSearch(h,viaFam){
  const who=viaFam?'g'+h.id:h.id;const pts=searchPoints(who);if(!pts.length)return;const[x,y]=pts[0];G.tried=G.tried||{};G.tried[G.tile+key(x,y)+'|'+who]=true;
  const bonus=h.race==='humain'?1:0;
- if(roll(h.inst+bonus,`Fouille de ${viaFam?'son Gecko pour ':''}${h.name}`)){G.searched[G.tile+key(x,y)]=true;
+ if(roll(h.inst+bonus,`Fouille de ${viaFam?'sa Salamandre pour ':''}${h.name}`)){G.searched[G.tile+key(x,y)]=true;
   if(G.tile==='t1'){log(tile().clue,'story');}else gainItem(drawCard(),h,'Trouvé');}
- else log(`Rien pour ${viaFam?'le Gecko de ':''}${h.name}. Un autre membre du groupe peut tenter sa chance ici.`,'');render();}
+ else log(`Rien pour ${viaFam?'la Salamandre de ':''}${h.name}. Un autre membre du groupe peut tenter sa chance ici.`,'');render();}
 function useItem(h,it){const i=h.bag.indexOf(it);if(i<0)return;h.bag.splice(i,1);
  if(it==='soin'){h.pv=Math.min(h.pv0,h.pv+6);log(`${h.name} boit une potion de soin (+6 PV).`,'good');}
  if(it==='souffle'){h.e=h.e0;log(`${h.name} boit une potion de second souffle : Éclats au maximum.`,'good');}
@@ -684,7 +684,7 @@ function drawActive(){
   s+=`<p class="hint">Actions restantes : <b>${G.acts}</b> · le familier et son atout comptent à part</p>`;
   a+=btn('Se déplacer',`${h.mv+(h.light?1:0)} cases`,'move',G.acts<1||h.immune);
   CLASSES[h.cls].sp.forEach((sid)=>{const S=SP[sid];a+=btn(`${S.n} (${S.c}💎)`,S.txt,'sp:'+sid,G.acts<1||h.e<S.c||!targetsFor(h,S,sid).length);});
-  const F=h.fam;const famOk=['lynx','chacal','tatou','panda'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round;
+  const F=h.fam;const famOk=['lynx','hermine','herisson','loir'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round;
   a+=btn(`Mission : ${FAMS[F].n}`,FAMS[F].m,'fam',G.acts<1||!famOk||!famTargets(h).length);
   const maxA=h.race==='marque'?2:1;a+=btn(`Atout : ${FAMS[F].n}`,FAMS[F].a+(h.atout>=maxA?' (déjà utilisé)':''),'atout',h.atout>=maxA);
   h.bag.forEach((it,i)=>{a+=btn('Utiliser : '+ITEMS[it],'1 action','item:'+it,G.acts<1);});
@@ -693,7 +693,7 @@ function drawActive(){
   s+=`<p class="hint">Exploration : pas de tours, actions illimitées. Chaque héros ne fouille qu’une fois chaque point de fouille. Les Éclats ne reviennent qu’en se reposant. Clique un héros dans « Le groupe » ou sur le plateau pour le sélectionner.</p>`;
   a+=btn('Se déplacer',`${h.mv} cases · gratuit, autant que tu veux`,'move',false);
   const pts=searchPoints(h.id);const all=searchPoints();a+=btn('Fouiller',pts.length?'test d’Instinct'+(h.race==='humain'?' +1':'')+' · une seule tentative':(all.length?'déjà tenté ici':'aucun point de fouille'),'search',!pts.length);
-  if(h.fam==='gecko'){const gp=searchPoints('g'+h.id);a+=btn('Mission : Gecko','fouille à distance · sa propre tentative','gecko',!gp.length);}
+  if(h.fam==='salamandre'){const gp=searchPoints('g'+h.id);a+=btn('Mission : Salamandre','fouille à distance · sa propre tentative','salamandre',!gp.length);}
   if(h.fam==='hibou')Object.keys(tile().exits).forEach((dd)=>{if(tile().hidden&&!G.altar)return;a+=btn('Hibou : vigie '+DIRN[dd],'ce qui attend là-bas','peek:'+dd,false);});
   if(tile().g.some((r)=>r.includes('A'))&&!(G.tile==='t4'&&G.altar)&&!(G.tile==='t1'&&G.altarT1))a+=btn('Interagir avec la borne',G.tile==='t4'?'près de la porte scellée':'la dernière borne de Lugdon','altar',false);
   if(G.tile==='t3'&&!G.rapport.eau)a+=btn('Analyser l’eau du ruisseau','rapport de reconnaissance','eau',false);
@@ -710,9 +710,9 @@ function groupActions(){const T=tile();let a='';
  if(G.peek)a+=`<p class="hint">${esc(G.peek)}</p>`;
  return `<h3 style="margin-top:12px">Le groupe</h3><div class="acts">${a}</div>`;}
 function famTargets(h){const F=h.fam;
- if(F==='lynx'||F==='chacal')return alive('c').filter((c)=>dist(c,h)<=4&&!(c.kind==='lumivore'&&G.diving));
- if(F==='panda')return alive('c').filter((c)=>dist(c,h)<=4&&!c.big&&c.kind!=='leurre'&&c.kind!=='vesse');
- if(F==='tatou')return freeCells((x,y)=>Math.abs(x-h.x)+Math.abs(y-h.y)<=4);
+ if(F==='lynx'||F==='hermine')return alive('c').filter((c)=>dist(c,h)<=4&&!(c.kind==='lumivore'&&G.diving));
+ if(F==='loir')return alive('c').filter((c)=>dist(c,h)<=4&&!c.big&&c.kind!=='leurre'&&c.kind!=='vesse');
+ if(F==='herisson')return freeCells((x,y)=>Math.abs(x-h.x)+Math.abs(y-h.y)<=4);
  return [];}
 function drawRoster(){
  $('roster').innerHTML=heroes().map((h)=>{const cur=curHero()&&curHero().id===h.id;
@@ -745,8 +745,8 @@ function bestAttack(h){ // meilleur sort offensif disponible : [sid, cible, vale
  return best;}
 function aiAtout(h){const F=h.fam;const maxA=h.race==='marque'?2:1;if(h.atout>=maxA)return false;
  const near=alive('c').filter((c)=>dist(c,h)<=2).length;
- if(F==='gecko'&&near>=2)return true;if(F==='tatou'&&h.pv<=0.5*h.pv0&&near>=1)return true;if(F==='lynx'&&h.pv<=0.6*h.pv0&&near>=1)return true;
- if(F==='chacal'||F==='hibou')return alive('c').some((c)=>dist(c,h)<=6);if(F==='panda'&&h.e<=1)return true;return false;}
+ if(F==='salamandre'&&near>=2)return true;if(F==='herisson'&&h.pv<=0.5*h.pv0&&near>=1)return true;if(F==='lynx'&&h.pv<=0.6*h.pv0&&near>=1)return true;
+ if(F==='hermine'||F==='hibou')return alive('c').some((c)=>dist(c,h)<=6);if(F==='loir'&&h.e<=1)return true;return false;}
 function aiMoveCell(h){
  const R=reach(h,h.mv+(h.light?1:0));const cs=alive('c').filter((c)=>!(c.kind==='lumivore'&&G.diving));if(!cs.length)return null;
  const melee=['rempart','lamesort'].includes(h.cls);const range=melee?1:(h.cls==='passeombre'?2:Math.max(...CLASSES[h.cls].sp.map((x)=>SP[x].r).filter((r)=>r>1)));
@@ -768,14 +768,14 @@ function aiCombatStep(){
    if(!G.armor[h.id]||!byId(G.armor[h.id])||byId(G.armor[h.id]).down){const al=alive('h').filter((u)=>dist(u,h)<=1).sort((a,b)=>a.def-b.def)[0];if(al){castSpell(h,'armure',al);return;}}}
   if(h.cls==='pisteur'&&!G.illum[h.id]){const big=alive('c').find((c)=>(c.kind==='blaireau'||c.kind==='lumivore')&&dist(c,h)<=6&&!G.diving);if(big){castSpell(h,'cible',big);return;}}}
  const atk=bestAttack(h);if(atk&&atk[2]>0.2){castSpell(h,atk[0],atk[1]);return;}
- const F=h.fam;if(['lynx','chacal','panda'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round){const ts=famTargets(h);if(ts.length){const t=F==='panda'?ts.sort((a,b)=>b.att-a.att)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];famMission(h,t);return;}}
+ const F=h.fam;if(['lynx','hermine','loir'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round){const ts=famTargets(h);if(ts.length){const t=F==='loir'?ts.sort((a,b)=>b.att-a.att)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];famMission(h,t);return;}}
  if(!h.immune&&!h.aiMoved){const c=aiMoveCell(h);if(c){h.x=c[0];h.y=c[1];G.acts--;h.aiMoved=true;log(`${h.name} se déplace.`,'');afterAction();return;}}
  nextHero();render();}
 function aiExploreStep(){
  const T=tile();const hs=alive('h');
  for(const h of hs){
   if(searchPoints(h.id).length){doSearch(h,false);return;}
-  if(h.fam==='gecko'&&searchPoints('g'+h.id).length){doSearch(h,true);return;}
+  if(h.fam==='salamandre'&&searchPoints('g'+h.id).length){doSearch(h,true);return;}
   if(T.g.some((r)=>r.includes('A'))&&((G.tile==='t4'&&!G.altar)||(G.tile==='t1'&&!G.altarT1))){G.sel=h.id;const b={dataset:{act:'altar'}};h.free=false;if(G.tile==='t1'){G.altarT1=true;log('La borne s’allume une dernière fois.','story');}else{G.altar=true;log('Les signes de la borne s’embrasent : la brume recule et révèle deux chemins, au nord et à l’est. La porte reste scellée.','story');}render();return;}
   if(G.tile==='t6'&&G.flowers<4){h.free=false;G.flowers++;G.charge+=2;log(`${h.name} cueille une fleur-lanterne : +2 charges.`,'good');noteRapport('lumiere');render();return;}
   if(G.tile==='t3'&&!G.rapport.eau){doEau(h);return;}
@@ -901,7 +901,7 @@ function showSummary(){
 /* ================= Écrans ================= */
 function showSetup(){
  const races=Object.keys(RACES),cls=Object.keys(CLASSES),fams=Object.keys(FAMS);
- const def=[['Aube','humain','rempart','tatou'],['Brin','marque','tisseur','panda'],['Cyr','oiseau','elementaliste','gecko'],['Dune','loutre','pisteur','hibou'],['Éole','astreen','lamesort','chacal']];
+ const def=[['Aube','humain','rempart','herisson'],['Brin','marque','tisseur','loir'],['Cyr','oiseau','elementaliste','salamandre'],['Dune','loutre','pisteur','hibou'],['Éole','astreen','lamesort','hermine']];
  const opt=(arr,M,v)=>arr.map((k)=>`<option value="${k}" ${k===v?'selected':''}>${esc(M[k].n)}</option>`).join('');
  let rows='';for(let i=0;i<5;i++){const d0=def[i];rows+=`<div class="srow" id="row${i}"><input id="nm${i}" value="${d0[0]}" maxlength="14" aria-label="Nom du héros ${i+1}"><select id="ra${i}" aria-label="Race">${opt(races,RACES,d0[1])}</select><select id="cl${i}" aria-label="Classe">${opt(cls,CLASSES,d0[2])}</select><select id="fa${i}" aria-label="Familier">${opt(fams,FAMS,d0[3])}</select></div>`;}
  $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.3 : les règles figées de la bible, les dés lancés automatiquement.</p>
@@ -941,7 +941,7 @@ $('active').addEventListener('click',(ev)=>{const b=ev.target.closest('button[da
  if(act.startsWith('item:')){useItem(h,act.slice(5));return;}
  if(act==='end'){G.pending=null;nextHero();render();return;}
  if(act==='search'){doSearch(h,false);return;}
- if(act==='gecko'){doSearch(h,true);return;}
+ if(act==='salamandre'){doSearch(h,true);return;}
  if(act.startsWith('peek:')){const dd=act.slice(5);const to=TILES[tile().exits[dd]];h.free=false;
   const what={ruines:'des chenilles et une Phalène',saulaie:'une brume épaisse et un battement d’ailes',champi:'des champignons qui crachent… et des fleurs qui brillent',boss:'une lumière dorée immobile au-dessus d’une mare'}[to.fight]||'rien de vivant';
   G.peek=`Le Hibou survole le ${DIRN[dd]} : ${to.name}, ${what}.`;log(G.peek,'story');render();return;}
