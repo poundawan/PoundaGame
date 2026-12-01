@@ -75,7 +75,7 @@ L'essai fait directement à partir de `mah-v2.jpg` (format portrait) est à refa
   à la fois (deux lignes au plus), puis s'efface en douceur.
 - Fichier de sous-titres : `video/intro-sous-titres.ass`, généré par
   `python3 video/make_ass.py <police> 2.0` à partir de `video/phrases.tsv`.
-- Police : à choisir parmi l'aperçu `apercu-polices-intro.png` (polices libres, licence OFL).
+- Police retenue : **Almendra** (C dans `apercu-polices-intro.png`, licence OFL). Texte doré chaud,
   Texte doré chaud, contour violet sombre pour rester lisible sur la brume claire.
 
 ## Notes de production

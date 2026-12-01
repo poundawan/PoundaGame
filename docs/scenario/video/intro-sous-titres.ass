@@ -6,7 +6,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narration,Alegreya,60,&H0082D6FF,&H0082D6FF,&H003C1C28,&H8028101A,0,0,0,0,100,100,0.5,0,1,3.5,2,2,160,160,70,1
+Style: Narration,Almendra,60,&H0082D6FF,&H0082D6FF,&H003C1C28,&H8028101A,0,0,0,0,100,100,0.5,0,1,3.5,2,2,160,160,70,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
