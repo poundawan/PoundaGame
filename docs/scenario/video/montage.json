@@ -1,0 +1,33 @@
+{
+  "flux_elevenlabs": "xzkxmLY1ZB5z2Qs3sIzj",
+  "narration": {"generation_id": "OgDnePZbojhNyxK4VxIB", "fichier": "clips/narration.mp3", "debut": 2.0},
+  "sous_titres": "intro-sous-titres.ass",
+  "fondu": 0.4,
+  "plans": [
+    {"plan": "01", "debut": 0.0,   "fin": 4.4,   "clips": [{"fichier": "clips/p01.mp4", "generation_id": "ykEM96I9zJdMIAUayy0d"}]},
+    {"plan": "02", "debut": 4.4,   "fin": 11.9,  "clips": [{"fichier": "clips/p02.mp4", "generation_id": "grjEWWLgRqXmTgpAMrt4"}]},
+    {"plan": "03", "debut": 11.9,  "fin": 21.2,  "clips": [{"fichier": "clips/p03.mp4", "generation_id": "4pIKOG0Apn35poRa60W1"}]},
+    {"plan": "04", "debut": 21.2,  "fin": 27.4,  "clips": [{"fichier": "clips/p04.mp4", "generation_id": "ahFoMoVbGb6gyxfGpQLa"}]},
+    {"plan": "05", "debut": 27.4,  "fin": 37.8,  "clips": [{"fichier": "clips/p05.mp4", "generation_id": "KDCa7ND0TTjYS1SQ2xD2"}]},
+    {"plan": "06", "debut": 37.8,  "fin": 41.7,  "clips": [{"fichier": "clips/p06.mp4", "generation_id": "urcjWmgzlzkBI7YxmhYR"}]},
+    {"plan": "07", "debut": 41.7,  "fin": 53.5,  "clips": [{"fichier": "clips/p07a.mp4", "generation_id": "Q4Wog2p9brSiTouYc6Bv"},
+                                                       {"fichier": "clips/p07b.mp4", "generation_id": "zCnhxWCi44CDlg1llrGg"}]},
+    {"plan": "08", "debut": 53.5,  "fin": 56.9,  "clips": [{"fichier": "clips/p08.mp4", "generation_id": "D0Whd8kLKUCOBO5W7j9F"}]},
+    {"plan": "09", "debut": 56.9,  "fin": 68.9,  "clips": [{"fichier": "clips/p09a.mp4", "generation_id": "OsWX2ph4Goq20GAXtvPb"},
+                                                       {"fichier": "clips/p09b.mp4", "generation_id": "T7Olii0vpTrUAFoKxzd0"}]},
+    {"plan": "10", "debut": 68.9,  "fin": 83.2,  "clips": [{"fichier": "clips/p10a.mp4", "generation_id": "5pm78Mh7NT2k62UE44wd"},
+                                                       {"fichier": "clips/p10b.mp4", "generation_id": "3mCDB8kwZsKpd5wP0Jna"}]},
+    {"plan": "11", "debut": 83.2,  "fin": 86.1,  "clips": [{"fichier": "clips/p11.mp4", "generation_id": "8hqvxcR2Qp91XyRZ0nup"}]},
+    {"plan": "12", "debut": 86.1,  "fin": 92.3,  "clips": [{"fichier": "clips/p12.mp4", "generation_id": "7m8bpzwTGYZQ02uWkfR0"}]},
+    {"plan": "13", "debut": 92.3,  "fin": 102.4, "clips": [{"fichier": "clips/p13.mp4", "generation_id": "x6D2OJtaVacTA33ETgDI"}]},
+    {"plan": "14", "debut": 102.4, "fin": 124.4, "clips": [{"fichier": "clips/p14-humain.mp4",  "generation_id": "SfNs3VyJ5DNZpkEQ33Qp"},
+                                                       {"fichier": "clips/p14-marque.mp4",  "generation_id": "C2dfnHwcyCHVHRNHhCWW"},
+                                                       {"fichier": "clips/p14-mah.mp4",     "generation_id": "YLh1ROt0ZEBOCpA3c1ZM"},
+                                                       {"fichier": "clips/p14-oiseau.mp4",  "generation_id": "EvBijXqTJdPf1tnbWz9S"},
+                                                       {"fichier": "clips/p14-loutre.mp4",  "generation_id": "vUsJJYO7nlyxPEC7WnIR"},
+                                                       {"fichier": "clips/p14-astreen.mp4", "generation_id": "p4qLF7jgABExIPWkCylI"}]},
+    {"plan": "15", "debut": 124.4, "fin": 130.9, "clips": [{"fichier": "clips/p15.mp4", "generation_id": "vyZ5BXYy2oI8AF6WrGXT"}]},
+    {"plan": "16", "debut": 130.9, "fin": 152.0, "clips": [{"fichier": "clips/p16a.mp4", "generation_id": "c45hR6qB5WRGMK7nMKey"},
+                                                       {"fichier": "clips/p16b.mp4", "generation_id": "8lWkbgtzassmIv2cWngc"}]}
+  ]
+}
