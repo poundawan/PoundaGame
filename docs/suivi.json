@@ -1,289 +1,947 @@
-[
- {
-  "id": "s01",
-  "categorie": "Format",
-  "sujet": "Jeu coopératif hybride JdR × plateau",
-  "detail": "Les joueurs font équipe contre le jeu, avec une vraie part de narration.",
-  "statut": "valide"
+{
+ "description": "Instantané du suivi du projet, exporté de la bible en ligne (tableau de bord), qui reste la référence.",
+ "date": "2026-12-01",
+ "resume": {
+  "sujets": {
+   "valide": 54,
+   "plus_tard": 15,
+   "reflechir": 7
+  },
+  "taches": {
+   "a_faire": 9,
+   "en_cours": 4,
+   "fait": 14
+  }
  },
- {
-  "id": "s02",
-  "categorie": "Format",
-  "sujet": "1 à 6 joueurs",
-  "detail": "Le jeu doit fonctionner en solo comme à six.",
-  "statut": "valide"
- },
- {
-  "id": "s03",
-  "categorie": "Format",
-  "sujet": "À partir de 10 ans",
-  "detail": "Règles simples, lisibles par des enfants.",
-  "statut": "valide"
- },
- {
-  "id": "s04",
-  "categorie": "Format",
-  "sujet": "Environ 1 h par scénario",
-  "detail": "Les scénarios peuvent s'enchaîner en campagne.",
-  "statut": "valide"
- },
- {
-  "id": "s05",
-  "categorie": "Univers",
-  "sujet": "Univers fantasy",
-  "detail": "Le monde précis reste à choisir.",
-  "statut": "valide"
- },
- {
-  "id": "s06",
-  "categorie": "Matériel",
-  "sujet": "Plateau modulaire en tuiles carrées",
-  "detail": "Tuiles posées au fil de l'exploration, sur indication de l'appli.",
-  "statut": "valide"
- },
- {
-  "id": "s07",
-  "categorie": "Matériel",
-  "sujet": "Cartes, figurines et dés d4 à d20",
-  "detail": "Tous les dés de type DnD sont utilisés.",
-  "statut": "valide"
- },
- {
-  "id": "s08",
-  "categorie": "Application",
-  "sujet": "Appli indispensable, MJ autonome",
-  "detail": "Fonctionnement à la manière d'Erune : l'appli mène la partie.",
-  "statut": "valide"
- },
- {
-  "id": "s09",
-  "categorie": "Règles",
-  "sujet": "Tests : d20 ≤ caractéristique",
-  "detail": "Système façon Aria. Caractéristiques de 1 à 20. Chiffres ajustables plus tard.",
-  "statut": "valide"
- },
- {
-  "id": "s10",
-  "categorie": "Règles",
-  "sujet": "Attaque : d20 ≤ score − Armure",
-  "detail": "Armure de 0 à 6 : chaque point retire 5 % de chances de toucher.",
-  "statut": "valide"
- },
- {
-  "id": "s11",
-  "categorie": "Règles",
-  "sujet": "Critiques : 1 réussit, 20 échoue",
-  "detail": "Un 1 naturel touche toujours, même contre une grosse armure.",
-  "statut": "valide"
- },
- {
-  "id": "s12",
-  "categorie": "Règles",
-  "sujet": "Dégâts au dé de l'arme",
-  "detail": "Dague d4, épée courte d6, épée d8, hache d10, arme lourde d12.",
-  "statut": "valide"
- },
- {
-  "id": "s13",
-  "categorie": "Règles",
-  "sujet": "PV sur fiche physique et dans l'appli",
-  "detail": "Jetons sur la fiche, copie en miroir dans l'appli.",
-  "statut": "valide"
- },
- {
-  "id": "s14",
-  "categorie": "Campagne",
-  "sujet": "Héros vaincu : mission suivante possible",
-  "detail": "Il reste à terre jusqu'à la fin de la mission et gagne moins d'expérience.",
-  "statut": "valide"
- },
- {
-  "id": "s15",
-  "categorie": "Projet",
-  "sujet": "Claude réalise toute la partie technique",
-  "detail": "Appli, simulations et documents.",
-  "statut": "valide"
- },
- {
-  "id": "s16",
-  "categorie": "Univers",
-  "sujet": "Choisir l'univers",
-  "detail": "Pistes : la Brume, le Dos du Dragon, l'Archipel errant, l'Arbre-Monde, les Ruines d'Eldar, ou une autre idée.",
-  "statut": "reflechir"
- },
- {
-  "id": "s17",
-  "categorie": "Univers",
-  "sujet": "Titre du jeu",
-  "detail": "Dépend de l'univers retenu.",
-  "statut": "reflechir"
- },
- {
-  "id": "s18",
-  "categorie": "Règles",
-  "sujet": "Nombre et noms des caractéristiques",
-  "detail": "3 (Force, Adresse, Esprit) ou 4 avec le Charisme pour les dialogues.",
-  "statut": "reflechir"
- },
- {
-  "id": "s19",
-  "categorie": "Règles",
-  "sujet": "Déroulement d'un tour",
-  "detail": "2 actions par héros (se déplacer, attaquer, fouiller, interagir, compétence), puis le tour du jeu.",
-  "statut": "reflechir"
- },
- {
-  "id": "s20",
-  "categorie": "Règles",
-  "sujet": "Chronomètre de la partie",
-  "detail": "La mécanique qui fait tenir la partie en 1 h et crée la tension. Dépend de l'univers.",
-  "statut": "reflechir"
- },
- {
-  "id": "s21",
-  "categorie": "Règles",
-  "sujet": "Déplacement sur les tuiles carrées",
-  "detail": "Nombre de cases par action, diagonales autorisées ou non, obstacles.",
-  "statut": "reflechir"
- },
- {
-  "id": "s22",
-  "categorie": "Règles",
-  "sujet": "Jouer de 1 à 6 joueurs",
-  "detail": "En solo, un ou deux héros ? Comment l'appli adapte la difficulté.",
-  "statut": "reflechir"
- },
- {
-  "id": "s23",
-  "categorie": "Héros",
-  "sujet": "Classes de héros",
-  "detail": "6 proposées : Gardien, Lame, Arcaniste, Sylvain, Chasseur, Porte-Lanterne. À adapter à l'univers.",
-  "statut": "reflechir"
- },
- {
-  "id": "s24",
-  "categorie": "Campagne",
-  "sujet": "Expérience perdue en cas de défaite",
-  "detail": "Moitié de l'expérience ? Autre pénalité ?",
-  "statut": "reflechir"
- },
- {
-  "id": "s25",
-  "categorie": "Scénarios",
-  "sujet": "Premier scénario",
-  "detail": "Histoire et objectifs d'une première mission jouable.",
-  "statut": "reflechir"
- },
- {
-  "id": "s26",
-  "categorie": "Univers",
-  "sujet": "Ton du jeu",
-  "detail": "Aventure lumineuse ou ambiance plus sombre.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s27",
-  "categorie": "Règles",
-  "sujet": "Ajustement des chiffres",
-  "detail": "Échelle d'Armure, difficultés, PV : à revoir après les tests.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s28",
-  "categorie": "Règles",
-  "sujet": "Ennemis et leur comportement",
-  "detail": "Bestiaire, statistiques, règles que suit l'appli pour les faire agir.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s29",
-  "categorie": "Héros",
-  "sujet": "Progression des héros",
-  "detail": "Niveaux, nouvelles compétences, deck qui grandit.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s30",
-  "categorie": "Matériel",
-  "sujet": "Équipement et trésors",
-  "detail": "Armes, armures, objets magiques, sous forme de cartes.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s31",
-  "categorie": "Matériel",
-  "sujet": "Liste et taille des tuiles",
-  "detail": "Nombre de tuiles, dimensions, types de terrain.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s32",
-  "categorie": "Matériel",
-  "sujet": "Direction artistique",
-  "detail": "Style des illustrations, des cartes et des figurines.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s33",
-  "categorie": "Matériel",
-  "sujet": "Version à imprimer soi-même",
-  "detail": "Tuiles, cartes et fiches à imprimer pour tester autour d'une table.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s34",
-  "categorie": "Application",
-  "sujet": "Prototype de l'appli",
-  "detail": "Application web (téléphone, tablette, PC), scénarios en fichiers de données.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s35",
-  "categorie": "Application",
-  "sujet": "Mode MJ incarné",
-  "detail": "L'appli devient le tableau de bord d'un MJ humain.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s36",
-  "categorie": "Application",
-  "sujet": "Ambiance sonore et voix",
-  "detail": "Musique, bruitages, narration lue.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s37",
-  "categorie": "Application",
-  "sujet": "Narration enrichie par IA",
-  "detail": "Descriptions et dialogues improvisés, en option.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s38",
-  "categorie": "Tests",
-  "sujet": "Simulations d'équilibrage",
-  "detail": "Milliers de parties automatiques pour repérer les déséquilibres.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s39",
-  "categorie": "Tests",
-  "sujet": "Parties de test",
-  "detail": "Tester avec de vrais joueurs, puis ajuster.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s40",
-  "categorie": "Scénarios",
-  "sujet": "Campagne complète",
-  "detail": "Suite de scénarios reliés par une histoire.",
-  "statut": "plus_tard"
- },
- {
-  "id": "s41",
-  "categorie": "Projet",
-  "sujet": "Fabrication et édition",
-  "detail": "Impression, financement participatif, éditeur…",
-  "statut": "plus_tard"
- }
-]
+ "taches": [
+  {
+   "id": "t16",
+   "titre": "Ajuster la force des créatures pour des héros niveau 1",
+   "detail": "Le passage de niveau se fait en fin de mission : toute la mission 1 se joue au niveau 1. À vérifier pendant les tests.",
+   "statut": "a_faire",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "t17",
+   "titre": "Cadre de progression des talents de race",
+   "detail": "Cadre fixé (docs/progression.md §5) : les talents de race s'améliorent seuls, hors de l'arbre, aux niveaux 6, 11 et 16. Écrits : Marqués (éveil par paliers) et Humains (Atelier au niveau 6). Reste : paliers des Mah, du peuple-oiseau, des Loutres et des Astréens ; confirmer « Fusion sans épuisement » pour les Marqués.",
+   "statut": "a_faire",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "t18",
+   "titre": "Liste définitive des gadgets et améliorations des Humains",
+   "detail": "Talent Inventeur : liste provisoire (fusée éclairante, filet lesté, onguent ; améliorations des consommables). Le Grappin est retiré (doublon avec le vol plané et la nage).",
+   "statut": "a_faire",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "t09",
+   "titre": "Trouver les noms",
+   "detail": "Peuple-oiseau, Loutres, Rempart, Passe-Ombre, le monde et le jeu. (Mah : trouvé.)",
+   "statut": "a_faire",
+   "priorite": "basse",
+   "qui": "Ensemble",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "t10",
+   "titre": "Préparer une version à imprimer pour tester",
+   "detail": "Tuiles, cartes et fiches de personnage.",
+   "statut": "a_faire",
+   "priorite": "basse",
+   "qui": "Claude",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t11",
+   "titre": "Développer le prototype de l'appli",
+   "detail": "",
+   "statut": "a_faire",
+   "priorite": "basse",
+   "qui": "Claude",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t20",
+   "titre": "Rééquilibrer les arbres des classes",
+   "detail": "Décision du 30/11 : on garde les arbres tels quels pour l'instant et on ajuste en construisant les missions. Pistes notées par les simulations v11 (docs/simulations-arbres.md §5) : renforcer le Rempart ; affaiblir l'Élémentaliste à haut niveau et trancher ses 4 sorts de départ ; rapprocher les deux arbres du Pisteur ; rendre utilisable Grand tissage. À confirmer en partie réelle.",
+   "statut": "a_faire",
+   "priorite": "basse",
+   "qui": "Ensemble",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "t21",
+   "titre": "Décider du coût des pouvoirs des arbres",
+   "detail": "À revoir avec les missions (décision du 30/11 de garder les arbres tels quels pour l'instant). En simulation, les pouvoirs payants (4 à 6 Éclats) ne rapportent rien : ils prennent les Éclats des sorts ordinaires. Pistes : coût de 2 ou 3 Éclats, pouvoirs gratuits, ou payés autrement (charge de lanterne, atout du familier).",
+   "statut": "a_faire",
+   "priorite": "basse",
+   "qui": "Ensemble",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "t22",
+   "titre": "Écrire les bestiaires des profondeurs",
+   "detail": "Créatures de la Pénombre, des Profondeurs et du Cœur du Voile. Repère des simulations : PV × 1,3 en Pénombre, × 1,6 en Profondeurs et au Cœur du Voile, avec +2 en attaque, +1 en Défense et +1 cran de dégâts par profondeur. Fixer aussi le budget d'invocation et l'XP des créatures par profondeur.",
+   "statut": "a_faire",
+   "priorite": "basse",
+   "qui": "Ensemble",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "t06",
+   "titre": "Définir les créatures du Voile et le joueur Brume",
+   "detail": "Bestiaire de la forêt fait. Le rôle adverse s'appelle maintenant « la Brume » : règles v0.1 écrites et codées dans le jeu (docs/brume.md : 5 points d'invocation par combat, cumulables ; 3 événements par mission ; XP de la Brume ; mode auto). Reste : points selon le nombre d'Explorateurs, nœuds de l'arbre de la Brume, règle de choix en mode auto, tests réels.",
+   "statut": "en_cours",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "t07",
+   "titre": "Écrire le premier scénario",
+   "detail": "Mission 1 « La Lisière » en cours d'écriture (docs/scenario/mission1.md) et jouable dans le navigateur.",
+   "statut": "en_cours",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "t08",
+   "titre": "Lister les tuiles et les cartes nécessaires",
+   "detail": "7 tuiles de la mission 1 dessinées (onglet Tuiles). Reste : cartes et versos.",
+   "statut": "en_cours",
+   "priorite": "moyenne",
+   "qui": "Claude",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "t14",
+   "titre": "Concevoir l'arbre de compétences de chaque classe",
+   "detail": "Les 6 arbres v0.1 sont écrits (docs/arbres/, 28 nœuds chacun, maquettes, coûts communs en Éclats) et simulés du niveau 1 au niveau 20 (docs/simulations-arbres.md). Reste : l'équilibrage (voir les tâches « Rééquilibrer les arbres » et « Coût des pouvoirs »).",
+   "statut": "en_cours",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "t01",
+   "titre": "Définir le déroulement d'un tour",
+   "detail": "Actions des héros et des familiers, tour du Voile, gestion de la lanterne.",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "t02",
+   "titre": "Fixer les caractéristiques",
+   "detail": "Force, Adresse, Esprit, ou une seule caractéristique Magie ?",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "t03",
+   "titre": "Choisir le biome du Voile",
+   "detail": "Forêt pour la mission 1 ; d'autres biomes viendront avec les missions suivantes.",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "t04",
+   "titre": "Écrire le livret de règles v0.1",
+   "detail": "Livret de règles v0.1 rédigé dans un document à part, avec le bestiaire.",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Claude",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "t19",
+   "titre": "Coder les nouveaux talents de race dans le jeu",
+   "detail": "Fait : Inventeur (Humains), Révélations (Marqués, Curiosités), Boost d'épice (Mah), Vol plané (peuple-oiseau), Fouineuses (Loutres), retrait du +1 en fouille ; l'IA utilise les talents. Simulations (5 600 parties) : 85,5 % de victoires contre 83 % avant ; un groupe entièrement Mah monte à 91 %, à surveiller.",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Claude",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "tf1",
+   "titre": "Choisir l'univers (le Voile)",
+   "detail": "Brume naturelle, lanterne et balises, âge de l'exploration.",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "tf2",
+   "titre": "Définir les 6 races et leurs talents",
+   "detail": "",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "tf3",
+   "titre": "Définir les 6 classes et leur magie",
+   "detail": "",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t05",
+   "titre": "Définir les familiers",
+   "detail": "Liste des familiers et effet en forme Objet pour chaque classe.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t13",
+   "titre": "Générer les visuels des familiers",
+   "detail": "Les 6 familiers sont illustrés.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Toi",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t15",
+   "titre": "Générer les visuels des créatures",
+   "detail": "Les 6 créatures de la forêt sont illustrées.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Toi",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "tf4",
+   "titre": "Générer les visuels des races",
+   "detail": "Version 2 avec Gemini, style homogène et balise pour chacun.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Toi",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "tf5",
+   "titre": "Créer la bible du projet",
+   "detail": "Tableau de bord avec onglets, récapitulatifs et tâches.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Claude",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t12",
+   "titre": "Annulé : retoucher le visuel de l'Astréen",
+   "detail": "Annulé le 2026-11-29 : on garde le visuel actuel.",
+   "statut": "fait",
+   "priorite": "basse",
+   "qui": "Toi",
+   "maj": "2026-11-29"
+  }
+ ],
+ "sujets": [
+  {
+   "id": "s-astreen-talent",
+   "categorie": "Héros",
+   "sujet": "Talent des Astréens : Boussole céleste",
+   "detail": "Ils voient les constellations cachées : trésors, raccourcis et passages secrets de chaque tuile. En bonus, la direction de l'objectif.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s-secrets",
+   "categorie": "Scénarios",
+   "sujet": "Secrets du Voile et passages secrets",
+   "detail": "Trésors cachés, raccourcis et passages secrets gérés par l'appli ; les passages ouvrent des missions secondaires à niveau conseillé, faisables quand on veut.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s-souffle",
+   "categorie": "Règles",
+   "sujet": "Donner un vrai rôle au Souffle",
+   "detail": "Dans la mission 1, la lanterne éclaire toute la tuile : le Souffle, les balises et la Bulle d'air ne servent presque jamais. À exploiter dans les missions suivantes.",
+   "statut": "plus_tard",
+   "priorite": "moyenne",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s01",
+   "categorie": "Format",
+   "sujet": "Jeu coopératif hybride JdR × plateau",
+   "detail": "Les joueurs font équipe contre le jeu, avec une vraie part de narration.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s02",
+   "categorie": "Format",
+   "sujet": "1 à 6 joueurs",
+   "detail": "Le jeu doit fonctionner en solo comme à six.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s03",
+   "categorie": "Format",
+   "sujet": "À partir de 10 ans",
+   "detail": "Règles simples, lisibles par des enfants.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s04",
+   "categorie": "Format",
+   "sujet": "Environ 1 h par scénario",
+   "detail": "Les scénarios peuvent s'enchaîner en campagne.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s05",
+   "categorie": "Univers",
+   "sujet": "Univers fantasy",
+   "detail": "Genre fantasy validé ; le monde retenu est le Voile (voir « Choisir l'univers »).",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s06",
+   "categorie": "Matériel",
+   "sujet": "Plateau modulaire en tuiles carrées",
+   "detail": "Tuiles posées au fil de l'exploration, sur indication de l'appli.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s07",
+   "categorie": "Matériel",
+   "sujet": "Cartes, figurines et dés d4 à d20",
+   "detail": "Tous les dés de type DnD sont utilisés.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s08",
+   "categorie": "Application",
+   "sujet": "Appli indispensable, MJ autonome",
+   "detail": "Fonctionnement à la manière d'Erune : l'appli mène la partie.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s09",
+   "categorie": "Règles",
+   "sujet": "Tests : d20 ≤ caractéristique",
+   "detail": "Système façon Aria. Caractéristiques de 1 à 20. Chiffres ajustables plus tard.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s10",
+   "categorie": "Règles",
+   "sujet": "Attaque : d20 ≤ score − Armure",
+   "detail": "Armure de 0 à 6 : chaque point retire 5 % de chances de toucher.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s11",
+   "categorie": "Règles",
+   "sujet": "Critiques : 1 réussit, 20 échoue",
+   "detail": "Un 1 naturel touche toujours, même contre une grosse armure.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s12",
+   "categorie": "Règles",
+   "sujet": "Dégâts au dé de l'arme",
+   "detail": "Dague d4, épée courte d6, épée d8, hache d10, arme lourde d12.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s13",
+   "categorie": "Règles",
+   "sujet": "PV sur fiche physique et dans l'appli",
+   "detail": "Jetons sur la fiche, copie en miroir dans l'appli.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s14",
+   "categorie": "Campagne",
+   "sujet": "Héros vaincu : mission suivante possible",
+   "detail": "Il reste à terre jusqu'à la fin de la mission et ne touche pas le bonus de mission : il garde seulement l'XP de ses actions et combats.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s15",
+   "categorie": "Projet",
+   "sujet": "Claude réalise toute la partie technique",
+   "detail": "Appli, simulations et documents.",
+   "statut": "valide",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s16",
+   "categorie": "Univers",
+   "sujet": "Choisir l'univers",
+   "detail": "Retenu : le Voile, une brume naturelle où l'on ne voit ni ne respire sans lumière ; l'âge de l'exploration commence avec le Lumignon de Lugdon.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s17",
+   "categorie": "Univers",
+   "sujet": "Titre du jeu",
+   "detail": "Dépend de l'univers retenu.",
+   "statut": "reflechir",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s18",
+   "categorie": "Règles",
+   "sujet": "Caractéristiques",
+   "detail": "Proposition : PV, Défense (0–6, armure ou esquive selon la classe), Maîtrise (toucher, d20), Instinct (exploration, d20), Réserve d'Éclats (magie). Plus Déplacement et Souffle, fixés par la race.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s19",
+   "categorie": "Règles",
+   "sujet": "Déroulement d'un tour",
+   "detail": "Deux modes. Exploration : le groupe choisit une sortie, passe sur la tuile révélée, chaque héros fait 1 action libre, événement du Voile, la lanterne perd 1 charge. Combat : phase des Héros (2 actions chacun), phase du Voile, entretien de la lumière.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s20",
+   "categorie": "Règles",
+   "sujet": "Chronomètre de la partie",
+   "detail": "La mécanique qui fait tenir la partie en 1 h et crée la tension.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s21",
+   "categorie": "Règles",
+   "sujet": "Déplacement sur les tuiles carrées",
+   "detail": "3 cases par action pour tout le monde, 4 pour le peuple-oiseau. Pourra augmenter avec les Découvertes.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s22",
+   "categorie": "Règles",
+   "sujet": "Jouer de 1 à 6 joueurs",
+   "detail": "En solo, un ou deux héros ? Comment l'appli adapte la difficulté.",
+   "statut": "reflechir",
+   "priorite": "moyenne",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s23",
+   "categorie": "Héros",
+   "sujet": "Les 6 classes",
+   "detail": "Rempart (barrières de force), Tisseur (liens de lumière), Lamesort (armes de lumière invoquées), Pisteur (traits guidés et marques), Élémentaliste (magie élémentaire), Passe-Ombre (magie des ombres).",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s24",
+   "categorie": "Campagne",
+   "sujet": "Expérience perdue en cas de défaite",
+   "detail": "Pas de bonus de mission pour un héros tombé ; il garde l'XP de ses actions et combats.",
+   "statut": "valide",
+   "priorite": "basse",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s25",
+   "categorie": "Scénarios",
+   "sujet": "Premier scénario",
+   "detail": "Mission 1 : La Lisière. Reconnaissance depuis Lugdon, 7 tuiles de forêt, un raccourci ou un détour, le Lumivore en boss, un rapport de reconnaissance en 4 informations.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s26",
+   "categorie": "Univers",
+   "sujet": "Ton du jeu",
+   "detail": "Aventure lumineuse ou ambiance plus sombre.",
+   "statut": "plus_tard",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s27",
+   "categorie": "Règles",
+   "sujet": "Ajustement des chiffres",
+   "detail": "Échelle d'Armure, difficultés, PV : à revoir après les tests.",
+   "statut": "plus_tard",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s28",
+   "categorie": "Règles",
+   "sujet": "Ennemis et leur comportement",
+   "detail": "Bestiaire, statistiques, règles que suit l'appli pour les faire agir.",
+   "statut": "plus_tard",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s29",
+   "categorie": "Héros",
+   "sujet": "Progression des héros",
+   "detail": "À chaque niveau : un déblocage dans l'arbre de compétences (sort, aptitude, passif) et +1 PV. Tous les 3 niveaux : +1 Maîtrise ou Instinct. Tous les 5 niveaux : +1 Éclat. Tous les 10 niveaux : +1 Défense.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s30",
+   "categorie": "Matériel",
+   "sujet": "Équipement et trésors",
+   "detail": "Armes, armures, objets magiques, sous forme de cartes.",
+   "statut": "plus_tard",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s31",
+   "categorie": "Matériel",
+   "sujet": "Tuiles de 8 × 8 cases",
+   "detail": "Tuiles de 8 × 8 cases (environ 20 × 20 cm avec des cases de 2,5 cm). 8 à 12 tuiles par scénario.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s32",
+   "categorie": "Matériel",
+   "sujet": "Direction artistique",
+   "detail": "Style des illustrations, des cartes et des figurines.",
+   "statut": "plus_tard",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s33",
+   "categorie": "Matériel",
+   "sujet": "Version à imprimer soi-même",
+   "detail": "Tuiles, cartes et fiches à imprimer pour tester autour d'une table.",
+   "statut": "plus_tard",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s34",
+   "categorie": "Application",
+   "sujet": "Prototype de l'appli",
+   "detail": "Application web (téléphone, tablette, PC), scénarios en fichiers de données.",
+   "statut": "plus_tard",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s35",
+   "categorie": "Application",
+   "sujet": "Mode MJ incarné",
+   "detail": "L'appli devient le tableau de bord d'un MJ humain.",
+   "statut": "plus_tard",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s36",
+   "categorie": "Application",
+   "sujet": "Ambiance sonore et voix",
+   "detail": "Musique, bruitages, narration lue.",
+   "statut": "plus_tard",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s37",
+   "categorie": "Application",
+   "sujet": "Narration enrichie par IA",
+   "detail": "Descriptions et dialogues improvisés, en option.",
+   "statut": "plus_tard",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s38",
+   "categorie": "Tests",
+   "sujet": "Simulations d'équilibrage",
+   "detail": "Simulations automatiques pour repérer les déséquilibres. v11 (30/11/2026) : les arbres de progression des 6 classes, aux niveaux 1, 5, 10, 15 et 20.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s39",
+   "categorie": "Tests",
+   "sujet": "Parties de test",
+   "detail": "Tester avec de vrais joueurs, puis ajuster.",
+   "statut": "plus_tard",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s40",
+   "categorie": "Scénarios",
+   "sujet": "Campagne complète",
+   "detail": "Suite de scénarios reliés par une histoire.",
+   "statut": "plus_tard",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s41",
+   "categorie": "Projet",
+   "sujet": "Fabrication et édition",
+   "detail": "Impression, financement participatif, éditeur…",
+   "statut": "plus_tard",
+   "priorite": "basse",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s42",
+   "categorie": "Univers",
+   "sujet": "Tout passe par la magie",
+   "detail": "Toutes les classes sont magiques : le tank se défend par la magie, le soigneur soigne par la magie, etc.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s43",
+   "categorie": "Héros",
+   "sujet": "Race, classe et familier choisis séparément",
+   "detail": "Le joueur compose son héros en choisissant librement sa race, sa classe et son familier.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s44",
+   "categorie": "Univers",
+   "sujet": "Pas d'éléments au cœur du système",
+   "detail": "On évite un système centré sur feu/eau/terre/air, jugé trop cliché.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s45",
+   "categorie": "Héros",
+   "sujet": "Familiers : une mission et un atout (trois formes abandonnées)",
+   "detail": "Les formes Libre, Objet et Fusion sont abandonnées pour simplifier : chaque familier a une mission (1 action) et un atout (1 fois par combat). La Fusion revient au Lien 3.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s46",
+   "categorie": "Univers",
+   "sujet": "Les tuiles se révèlent quand les héros avancent",
+   "detail": "Le Voile est une brume plus ou moins épaisse. Ce sont les joueurs, en avançant avec leur lanterne, qui découvrent la tuile suivante.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s47",
+   "categorie": "Univers",
+   "sujet": "But du jeu et durée de vie avec le Voile",
+   "detail": "Si le but est de faire disparaître le Voile, comment créer de nouvelles quêtes ensuite ?",
+   "statut": "reflechir",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s48",
+   "categorie": "Univers",
+   "sujet": "Lanternes : la technologie pour entrer dans le Voile",
+   "detail": "Sans lanterne, impossible de voir ni de bien respirer dans le Voile. La lanterne transforme l'air autour d'elle : on y voit et on y respire.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s49",
+   "categorie": "Univers",
+   "sujet": "Le Voile est un élément naturel du monde",
+   "detail": "Comme la mer, la montagne ou le désert : un biome à part entière, sans explication officielle.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s50",
+   "categorie": "Règles",
+   "sujet": "Joueur Brume : un joueur incarne la Brume",
+   "detail": "Un joueur peut jouer la Brume : il déclenche les événements, invoque et contrôle les créatures, boss compris. Sinon, l'appli la joue avec les mêmes règles.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s51",
+   "categorie": "Règles",
+   "sujet": "Mode Traître",
+   "detail": "Un Passeur secret avec un objectif caché, désigné par l'appli (ou personne).",
+   "statut": "plus_tard",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s52",
+   "categorie": "Univers",
+   "sujet": "Préambule : l'âge de l'exploration du Voile",
+   "detail": "La technologie pour progresser dans le Voile vient d'être découverte. Les héros font partie des premiers explorateurs.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s53",
+   "categorie": "Univers",
+   "sujet": "Le biome du Voile",
+   "detail": "À quoi ressemble le Voile, et pourquoi il est dangereux, sans cliché glauque.",
+   "statut": "reflechir",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s54",
+   "categorie": "Univers",
+   "sujet": "Pourquoi on ne pouvait pas explorer le Voile avant",
+   "detail": "Comme sous l'eau avant le scaphandre : sans lanterne, on ne voit rien et l'on ne peut pas respirer dans le Voile.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s55",
+   "categorie": "Matériel",
+   "sujet": "Lunettes de Voile (équipement)",
+   "detail": "Des verres qui permettent de voir comme la faune du Voile.",
+   "statut": "reflechir",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s56",
+   "categorie": "Règles",
+   "sujet": "Grande lanterne magique et balises individuelles",
+   "detail": "La grande lanterne est magique : elle flotte et suit le groupe toute seule. Elle éclaire toute la tuile où elle se trouve. Chaque héros a une petite balise pour sortir de cette tuile un moment.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s57",
+   "categorie": "Héros",
+   "sujet": "Rôle du familier hors de la bulle",
+   "detail": "Créature du Voile, le familier respire la brume : il peut agir là où les héros ne peuvent pas aller.",
+   "statut": "reflechir",
+   "priorite": "moyenne",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "s58",
+   "categorie": "Héros",
+   "sujet": "Les 6 races jouables",
+   "detail": "Humains, Marqués, Mah, peuple-oiseau, Loutres, Astréens.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s59",
+   "categorie": "Héros",
+   "sujet": "Noms à trouver (races et classes)",
+   "detail": "Races : peuple-oiseau, Loutres. Classes : Rempart, Passe-Ombre. (Les Mah ont trouvé leur nom.)",
+   "statut": "reflechir",
+   "priorite": "basse",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s60",
+   "categorie": "Héros",
+   "sujet": "Talents des races",
+   "detail": "Humains : Inventeur. Marqués : Révélations. Mah : Boost d'épice. Peuple-oiseau : Vol plané. Loutres : Fouineuses. Astréens : Boussole céleste. Chaque joueur utilise son talent quand il le souhaite ; les talents s'améliorent avec les niveaux et la profondeur du Voile.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s61",
+   "categorie": "Règles",
+   "sujet": "Jauge de Souffle hors de la lumière",
+   "detail": "Proposition : chaque héros a 3 points de Souffle, quelle que soit sa race.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s63",
+   "categorie": "Héros",
+   "sujet": "Classe : Rempart (tank)",
+   "detail": "Magie : barrières de force invisibles (boucliers, murs, dômes). Rôle : protéger et provoquer.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s64",
+   "categorie": "Héros",
+   "sujet": "Classe : Tisseur (soutien)",
+   "detail": "Magie : liens de lumière, qui renforcent les alliés et entravent les ennemis. Rôle : soutien, soin, contrôle léger.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s65",
+   "categorie": "Héros",
+   "sujet": "Classe : Lamesort (mêlée)",
+   "detail": "Magie : invocation d'armes de lumière qui changent de forme. Rôle : combattant au corps à corps.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s66",
+   "categorie": "Héros",
+   "sujet": "Classe : Pisteur (distance)",
+   "detail": "Magie : traits guidés et marques de chasse. Rôle : attaque à distance, préparation du terrain.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s67",
+   "categorie": "Héros",
+   "sujet": "Classe : Élémentaliste (sorts à distance)",
+   "detail": "Magie : élémentaire (feu, givre, foudre, pierre). Rôle : gros dégâts à distance, fragile.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s68",
+   "categorie": "Héros",
+   "sujet": "Classe : Passe-Ombre (mi-distance, placement)",
+   "detail": "Magie : ombres projetées par la lanterne. Rôle : maître du placement, se déplace et déplace alliés et ennemis.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s69",
+   "categorie": "Héros",
+   "sujet": "Les 6 familiers",
+   "detail": "Salamandre de cendre, Hibou bleu, Lynx de nuit, Hermine des brumes, Hérisson de pierre, Loir des songes (faune européenne).",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  },
+  {
+   "id": "s70",
+   "categorie": "Règles",
+   "sujet": "Deux modes : Exploration et Combat",
+   "detail": "Exploration : on avance tuile par tuile, 1 action libre par héros. Combat : rounds tactiques case par case. L'appli bascule de l'un à l'autre.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s71",
+   "categorie": "Héros",
+   "sujet": "Le familier partage la case de son héros",
+   "detail": "Le familier reste sur la case de son héros sans bloquer de place, sauf quand il est envoyé en mission.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "s72",
+   "categorie": "Campagne",
+   "sujet": "Expérience et niveaux",
+   "detail": "On gagne de l'expérience en combattant, en aidant, en réussissant la mission et ses objectifs. Plusieurs niveaux possibles par mission au début, de plus en plus lent ensuite.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "s73",
+   "categorie": "Campagne",
+   "sujet": "Profondeur du Voile et difficulté",
+   "detail": "Plus on s'enfonce dans le Voile, plus les créatures sont fortes. La campagne suit cette descente.",
+   "statut": "valide",
+   "priorite": "moyenne",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "s74",
+   "categorie": "Héros",
+   "sujet": "Arbres de progression : le cadre commun",
+   "detail": "Un éventail avec des passerelles : racine au niveau 2, 3 branches, 4 paliers calés sur les profondeurs, 2 nœuds par branche et par palier, 1 pouvoir parmi 3 au niveau 18. 28 nœuds pour 19 points (+ 3 bonus).",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-11-30"
+  }
+ ]
+}
