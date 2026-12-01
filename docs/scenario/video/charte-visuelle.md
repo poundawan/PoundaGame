@@ -14,16 +14,18 @@ reconnaissable, pas de bougies aux fenêtres, rien qui évoque la Fête des Lumi
 
 ## Ordre de travail
 
-| # | Élément | Pourquoi il compte | Plans |
-|---|---|---|---|
-| 1 | Le grand Lumignon et le lumignon de poche | Objet central du jeu, doit être identique partout | 10, 11, 15, 16 |
-| 2 | La Brume et la Lisière | Décor le plus présent ; le plan 1 validé donne déjà le ton | 1, 2, 3, 7, 16 |
-| 3 | Lugdon, vue d'ensemble | La ville doit garder la même forme d'un plan à l'autre | 8, 12, 13 |
-| 4 | La Colline des Sages | Tours des mages | 9, 10 |
-| 5 | La Colline des Savants | Ateliers des ingénieurs | 9, 10 |
-| 6 | Une mage et un ingénieur de Lugdon | Les deux inventeurs du Lumignon | 9, 10 |
-| 7 | L'atelier du Lumignon (intérieur) | Lieu de l'invention | 10 |
-| 8 | Les explorateurs d'autrefois | Les tentatives ratées, vues de dos | 7 |
+| # | Élément | Pourquoi il compte | Plans | Fichier |
+|---|---|---|---|---|
+| 1 | Le grand Lumignon et le lumignon de poche | Objet central du jeu, doit être identique partout | 10, 11, 15, 16 | ✅ `charte-c1-lumignon.jpg` |
+| 2 | La Brume et la Lisière | Décor le plus présent ; le plan 1 validé donne déjà le ton | 1, 2, 3, 7, 16 | ✅ `charte-c2-lisiere.jpg` |
+| 3 | Lugdon, vue d'ensemble | La ville doit garder la même forme d'un plan à l'autre | 8, 12, 13 | ✅ `charte-c3-lugdon.jpg` |
+| 4 | La Colline des Sages | Tours des mages | 9, 10 | ✅ `charte-c4-colline-des-sages.jpg` |
+| 5 | La Colline des Savants | Ateliers des ingénieurs | 9, 10 | ✅ `charte-c5-colline-des-savants.jpg` |
+| 6 | Une mage et un ingénieur de Lugdon | Les deux inventeurs du Lumignon | 9, 10 | à faire |
+| 7 | L'atelier du Lumignon (intérieur) | Lieu de l'invention | 10 | à faire |
+| 8 | Les explorateurs d'autrefois | Les tentatives ratées, vues de dos | 7 | à faire |
+
+Les fichiers sont dans `docs/illustrations/gemini/`.
 
 Déjà disponibles (ne pas refaire) : les six peuples, le hibou bleu et le lynx de nuit
 (`docs/illustrations/gemini/`).
