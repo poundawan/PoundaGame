@@ -16,13 +16,13 @@ reconnaissable, pas de bougies aux fenêtres, rien qui évoque la Fête des Lumi
 
 | # | Élément | Pourquoi il compte | Plans | Fichier |
 |---|---|---|---|---|
-| 1 | Le grand Lumignon et le lumignon de poche | Objet central du jeu, doit être identique partout | 10, 11, 15, 16 | à refaire (v2), v1 : `charte-c1-lumignon.jpg` |
+| 1 | Le grand Lumignon et le lumignon de poche | Objet central du jeu, doit être identique partout | 10, 11, 15, 16 | ✅ v2 `charte-c1-lumignon.jpg` |
 | 2 | La Brume et la Lisière | Décor le plus présent ; mur de brume « en cascade » retenu | 1, 2, 3, 7, 16 | ✅ `charte-c2-lisiere.jpg` |
-| 3 | Lugdon, vue d'ensemble | La ville doit garder la même forme d'un plan à l'autre | 8, 12, 13 | à retoucher (v2, coupoles), v1 : `charte-c3-lugdon.jpg` |
+| 3 | Lugdon, vue d'ensemble | La ville doit garder la même forme d'un plan à l'autre | 8, 12, 13 | ✅ v1 `charte-c3-lugdon.jpg` (coupoles bleu ciel : la règle des prompts de plans les remet en bleu nuit) |
 | 4 | La Colline des Sages | Tours des mages | 9, 10 | ✅ `charte-c4-colline-des-sages.jpg` |
-| 5 | La Colline des Savants | Ateliers des ingénieurs | 9, 10 | à retoucher (v2, coupoles), v1 : `charte-c5-colline-des-savants.jpg` |
-| 6 | Le mage et l'ingénieure de Lugdon | Les deux inventeurs du Lumignon | 9, 10 | à refaire (v2) |
-| 7 | L'atelier du Lumignon (intérieur) | Lieu de l'invention | 10 | à faire |
+| 5 | La Colline des Savants | Ateliers des ingénieurs | 9, 10 | ✅ v1 `charte-c5-colline-des-savants.jpg` (même remarque) |
+| 6 | Le mage et l'ingénieure de Lugdon | Les deux inventeurs du Lumignon | 9, 10 | ✅ v2 `charte-c6-mage-et-ingenieure.jpg` |
+| 7 | L'atelier du Lumignon (intérieur) | Lieu de l'invention | 10 | ✅ `charte-c7-atelier-du-lumignon.jpg` |
 | 8 | Les explorateurs d'autrefois | Les tentatives ratées, vues de dos | 7 | ✅ `charte-c8-explorateurs-autrefois.jpg` |
 
 Les fichiers sont dans `docs/illustrations/gemini/`.

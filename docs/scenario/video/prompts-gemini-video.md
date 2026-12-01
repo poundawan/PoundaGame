@@ -19,7 +19,8 @@ mouvement en anglais. Les prompts image restent en français, comme pour les peu
 l'ingénieure), **C7** (atelier), **C8** (explorateurs d'autrefois). Fichiers :
 `charte-c1-lumignon.jpg`, `charte-c2-lisiere.jpg`, `charte-c3-lugdon.jpg`,
 `charte-c4-colline-des-sages.jpg`, `charte-c5-colline-des-savants.jpg`,
-`charte-c8-explorateurs-autrefois.jpg` (toujours prendre la dernière version validée).
+`charte-c6-mage-et-ingenieure.jpg`, `charte-c7-atelier-du-lumignon.jpg`,
+`charte-c8-explorateurs-autrefois.jpg`. La charte est complète.
 
 **Début commun à tous les prompts image** (à coller avant chaque prompt « Image ») :
 > Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées (comme C4). Le grand Lumignon flotte toujours, sans pied ni support (comme C1). Pas de texte, pas de logo.
@@ -83,7 +84,7 @@ l'ingénieure), **C7** (atelier), **C8** (explorateurs d'autrefois). Fichiers :
 **Vidéo** : The rope slowly slides back out of the mist across the grass, until its frayed, empty end comes out and comes to rest. Thin wisps of mist curl around it. Static low camera. Quiet and melancholic, not scary.
 
 ## Plan 08 — Lugdon
-**Références** : C3 (image de départ = **C3 directement**).
+**Références** : C3 (image de départ = **C3 directement**). Sur C3, les coupoles des Sages sont bleu ciel ; si l'écart avec C4 se voit trop, refaire d'abord C3 avec son prompt v2.
 **Vidéo** : Slow aerial descent toward the meeting point of the two rivers. Small boats glide on the water, birds fly over the red roofs, a thin white steam rises from the workshops' hill, the morning light grows warmer. The city layout stays exactly the same.
 
 ## Plan 09a — La Colline des Sages
