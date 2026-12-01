@@ -1,134 +1,173 @@
 # Document de concept — *Les Lanterniers* (titre provisoire)
 
-> Version 0.2 — l'univers est encore ouvert (voir §11). Les décisions déjà prises sont listées au §10.
+> Version 0.3 (1er décembre 2026). L'univers est choisi : **le Voile**. Ce document résume le jeu
+> tel qu'il est décidé aujourd'hui. Le détail vit dans la bible en ligne (tableau de bord) et dans
+> les documents liés ci-dessous. En cas de désaccord, la bible et les règles figées de la mission 1 priment.
 
 ## 1. Pitch
 
-Le royaume d'**Aldara** est rongé par **la Brume**, un brouillard vivant qui efface les terres,
-les souvenirs et ceux qui s'y perdent. Seules les **Lanternes d'Aube**, forgées dans un cristal
-ancien, peuvent la repousser.
+Les **Voiles** sont des mers de brume qui recouvrent depuis toujours des pans entiers du monde.
+Sans lumière, on n'y voit rien et on n'y respire pas : ce sont des pages blanches sur toutes les cartes.
 
-Les joueurs incarnent des **Lanterniers**, une confrérie d'aventuriers qui s'enfonce dans la Brume
-pour retrouver des villages disparus, sauver des égarés et percer le secret de son origine.
+À **Lugdon**, la cité des deux fleuves, mages et ingénieurs viennent de réussir l'impossible :
+capturer une lumière et la lier à l'air lui-même. Partout où brille le **Lumignon**, on voit et
+on respire. L'**âge de l'exploration** commence.
 
-**Pourquoi c'est bien adapté au format :**
-- La Brume justifie naturellement le **plateau modulaire** : les tuiles se révèlent au fur et à mesure
-  que la lumière avance — l'application dit quelle tuile poser et ce qu'on y découvre.
-- La **lumière de la Lanterne** est une ressource commune qui s'épuise : c'est le **chronomètre**
-  de la partie, idéal pour tenir en ~1 h et créer de la tension.
+Les joueurs sont les premiers **Explorateurs** du Voile (les Passeurs), accompagnés de leurs
+**familiers**, des créatures du Voile qui respirent la brume. Ils cartographient, fouillent,
+affrontent la faune et rapportent ce qu'ils trouvent pour préparer les premiers avant-postes.
+
+**Pourquoi ça colle au format :**
+- Le Voile justifie le **plateau modulaire** : les tuiles se révèlent quand la lumière avance.
+- La **charge du Lumignon** est une ressource commune qui s'épuise : c'est le **chronomètre**
+  de la partie (environ 1 h) et la source de tension.
+
+**Ton** : l'émerveillement d'abord, avec des moments de tension. Un Voile irisé et lumineux,
+pas un brouillard noir ; révéler une tuile lui rend ses couleurs. Pas de violence crue.
 
 ## 2. Public et format
 
 | Critère | Choix |
 |---|---|
-| Joueurs | 1 à 6 (coopératif) |
-| Âge | 10 ans et + |
-| Durée | ~1 h par scénario, scénarios enchaînables en campagne |
-| Matériel | Tuiles modulaires, cartes, figurines, dés d4/d6/d8/d10/d12/d20 |
-| Application | Indispensable (MJ autonome) ; mode MJ incarné disponible |
+| Joueurs | 1 à 6, coopératif. Un joueur peut aussi incarner **la Brume** (le rôle adverse) |
+| Âge | 10 ans et plus |
+| Durée | Environ 1 h par mission, missions enchaînées en campagne |
+| Matériel | Tuiles carrées de 8 × 8 cases, cartes, figurines, dés d4 à d20 |
+| Application | Indispensable : elle mène la partie (MJ autonome) ; mode MJ incarné plus tard |
 
-## 3. Boucle de jeu
+## 3. Les règles en bref
 
-1. **Mise en place** : l'appli indique la tuile de départ, les figurines et les cartes à préparer.
-2. **Tour des Héros** : chaque héros dispose de **2 actions** parmi :
-   - *Se déplacer* · *Attaquer* · *Fouiller* · *Interagir* (PNJ, objet, porte…) · *Compétence*
-3. **Tour de la Brume** (géré par l'appli) :
-   - la Lanterne perd de la lumière ;
-   - les ennemis s'activent (l'appli indique leurs mouvements et attaques) ;
-   - un éventuel événement narratif survient.
-4. On recommence jusqu'à la victoire (objectif du scénario) ou la défaite
-   (selon le scénario, ou tous les héros à terre).
+### Résolution
+- **Tests** : 1d20 ≤ caractéristique. Difficulté : Facile +3, Normal 0, Difficile −3, Héroïque −6.
+- **Attaque** : 1d20 ≤ Maîtrise − Défense de la cible.
+- **Critiques** : un 1 réussit toujours, un 20 rate toujours.
+- **Dégâts** : dé de l'arme ou du sort (d4 à d12).
 
-## 4. Résolution des actions (dés) — proposition « jet sous la carac »
+### Caractéristiques
+- Fixées par la **classe** : PV, Défense (0 à 6 au départ), Maîtrise (toucher), Instinct
+  (exploration), Éclats (réserve de magie).
+- Fixées par la **race** : Déplacement (3 cases, 4 pour le peuple-oiseau) et Souffle (3 pour tous).
 
-Inspiré d'Aria : **on lance 1d20 et il faut faire inférieur ou égal à son score**. Une seule règle pour tout.
+### Deux modes
+- **Exploration** : pas de tours. On agit librement sur la tuile (fouiller, interagir, se reposer),
+  puis le groupe choisit une sortie. Changer de tuile coûte 1 charge (2 dans la brume épaisse).
+- **Combat** : chaque héros joue **2 actions** (se déplacer, lancer un sort, commander son familier,
+  utiliser un objet…), puis la **Phase de la Brume** (créatures et événements), puis la lumière
+  perd 1 charge. Chaque sort coûte des Éclats ; +1 Éclat au début de chaque tour de héros.
 
-- **Caractéristiques** notées de **1 à 20** (un héros débutant a entre 8 et 14).
-- **Test simple** : `d20 ≤ score` → réussi.
-- **Difficulté** : l'appli (ou le MJ) applique un modificateur au score : Facile +3 · Normal 0 · Difficile −3 · Héroïque −6.
-- **1 naturel** = réussite critique · **20 naturel** = échec critique (complication narrative).
-- **Attaque** : `d20 ≤ score d'attaque − Armure de la cible`.
-  Ex. : Lame avec Adresse 13 contre un Rôdeur d'Armure 2 → il faut faire 11 ou moins.
-- **Dégâts** : selon l'arme / le sort → d4 (dague) · d6 (épée courte) · d8 (épée) · d10 (hache) · d12 (arme lourde / grand sort).
-- **Ennemis** : l'appli fait leurs jets avec la même règle (score d'attaque de l'ennemi − Armure du héros).
+### Lumière et Souffle
+- Le **grand Lumignon** flotte et suit le groupe ; il éclaire toute sa tuile. Sa charge est le
+  chronomètre : à 0, la mission échoue.
+- Chaque héros a un **lumignon de poche** (balise) pour s'éloigner un moment.
+- Hors de toute lumière, on perd 1 Souffle par tour ; à 0, c'est la torpeur.
 
-Les joueurs lancent de vrais dés et saisissent le résultat dans l'appli (ou cochent « réussi / raté »).
+### Héros à terre
+- Pas de mort définitive : il reste à terre jusqu'à la fin de la mission, revient à la suivante,
+  et ne touche pas le bonus d'XP de mission.
 
-## 5. Les héros (6 classes de départ)
+## 4. Les héros
 
-| Classe | Rôle | Idée de compétence |
+Le joueur choisit librement sa **race**, sa **classe** et son **familier**. Tout passe par la magie ;
+les éléments ne sont qu'une saveur de l'Élémentaliste.
+
+### 6 races (un talent chacune, utilisé quand le joueur le veut)
+
+| Race | Talent |
+|---|---|
+| Humains | **Inventeur** : gadgets (fusée éclairante, filet lesté, onguent) ou consommables améliorés |
+| Marqués | **Révélations** : seuls à étudier les Curiosités du Voile ; le talent s'éveille par paliers |
+| Mah | **Boost d'épice** : +1 Éclat et +3 PV, +1 case en combat pendant 2 rounds |
+| Peuple-oiseau *(nom à trouver)* | **Vol plané** : Déplacement 4, survole obstacles et créatures |
+| Loutres *(nom à trouver)* | **Fouineuses** : Seconde chance ou Bonne pioche en fouille, Poches profondes ; nage |
+| Astréens | **Boussole céleste** : voient les secrets de chaque tuile et la direction de l'objectif |
+
+### 6 classes
+
+| Classe | Rôle | Magie |
 |---|---|---|
-| **Gardien** | Protecteur | *Rempart* : subit les dégâts à la place d'un allié adjacent |
-| **Lame** | Agile, furtif | *Ombre* : se déplace sans provoquer les ennemis |
-| **Arcaniste** | Magie offensive | *Éclat d'Aube* : dégâts de zone qui repoussent la Brume |
-| **Sylvain** | Nature, soins | *Sève* : soigne et retire un état |
-| **Chasseur** | Distance, pièges | *Œil vif* : relance un dé d'attaque à distance |
-| **Porte-Lanterne** | Soutien, lumière | *Ranimer* : rend de la lumière à la Lanterne |
+| Rempart *(nom à revoir)* | Tank : protège et provoque | Barrières de force |
+| Tisseur | Soutien : soigne, renforce, entrave | Liens de lumière |
+| Lamesort | Corps à corps | Armes de lumière qui changent de forme |
+| Pisteur | Distance, pièges | Traits guidés et marques |
+| Élémentaliste | Gros dégâts à distance, fragile | Feu, givre, foudre, pierre |
+| Passe-Ombre *(nom à revoir)* | Placement, mi-distance | Ombres projetées par la lanterne |
 
-Chaque héros a une **fiche** (caractéristiques, PV, armure) et un **deck de compétences** qui
-grandit au fil de la campagne.
+### 6 familiers (faune européenne du Voile)
 
-## 6. Le matériel
+Salamandre de cendre, Hibou bleu, Lynx de nuit, Hermine des brumes, Hérisson de pierre,
+Loir des songes. Chacun a **une mission** (1 action : il va jusqu'à 4 cases, même dans le noir)
+et **un atout** (1 fois par combat, sans action). Il partage la case de son héros.
 
-- **Tuiles** : forêt, ruines, village, caverne, marais… (formats hexagonaux ou carrés, à décider)
-- **Cartes** : Compétences · Équipement · Trésors · États (empoisonné, aveuglé…) · Ennemis (référence)
-- **Figurines** : 6 héros + ennemis (Égarés, Rôdeurs de Brume, Bêtes, Boss)
-- **Jetons** : PV, lumière, portes, coffres, objectifs
-- **Dés** : un set complet d4 → d20 par joueur (ou à partager)
+## 5. La Brume, le rôle adverse
 
-## 7. L'application
+La Brume est jouée **par l'appli** (mode auto) ou **par un joueur**, avec les mêmes règles :
+5 points d'invocation par combat, cumulables (créature normale 1, élite 3, boss 5),
+3 événements d'exploration par mission, et son propre XP et arbre de progression.
+Détails : [brume.md](brume.md).
 
-### Mode MJ autonome (principal)
-- Narration (texte + voix/ambiance sonore à terme)
-- Instructions de pose des tuiles et des figurines
-- Intelligence des ennemis, événements, dialogues à choix
-- Suivi : lumière de la Lanterne, PV des ennemis, objectifs, tour en cours
-- **Adaptation automatique** au nombre de joueurs (1 à 6) : nombre d'ennemis, PV, lumière
-- Sauvegarde de campagne (progression, inventaire, choix narratifs)
+## 6. Progression et campagne
 
-### Mode MJ incarné
-- L'appli devient un tableau de bord pour le MJ : script du scénario, stats des ennemis,
-  tirages aléatoires, possibilité de modifier/ignorer ce que propose l'appli.
+- **XP** : vaincre des créatures, aider, réussir la mission et ses objectifs. Niveau suivant :
+  10 × niveau actuel. Niveau maximum 20.
+- **Gains automatiques** : +1 PV par niveau, +1 Maîtrise ou Instinct tous les 3 niveaux,
+  +1 Éclat tous les 5, +1 Défense tous les 10.
+- **Arbres de classe** : 1 point par niveau à partir du niveau 2, dans un arbre de 28 nœuds
+  (une racine, 3 branches reliées par des passerelles, et un seul pouvoir par héros, dès le niveau 18).
+  Cadre : [progression.md](progression.md) ; arbres : [docs/arbres/](arbres/).
+- **Talents de race** : ils s'améliorent seuls aux niveaux 6, 11 et 16.
+- **Familiers** : un niveau de Lien de 1 à 4, qui monte à chaque profondeur.
+- **Profondeurs du Voile** : Lisière (niveaux 1 à 5), Pénombre (6 à 10), Profondeurs (11 à 15),
+  Cœur du Voile (16 à 20). Plus on descend, plus les créatures sont fortes.
+- **Secrets du Voile** : passages secrets vers des missions secondaires, notés dans le Carnet
+  d'exploration avec un niveau conseillé.
 
-### Technique (proposition)
-- **Application web (PWA)** : fonctionne sur téléphone, tablette et PC, installable, utilisable hors ligne.
-- **TypeScript** pour le code.
-- **Scénarios décrits en fichiers de données** (JSON/YAML) séparés du moteur : on peut écrire
-  du contenu sans toucher au code.
-- **Simulateur** pour tester l'équilibrage (milliers de parties automatiques).
+## 7. Le matériel
 
-## 8. Structure d'un scénario (~1 h)
+- **Tuiles** : 8 × 8 cases (environ 20 × 20 cm), 8 à 12 par mission, sorties de 2 cases au milieu des côtés.
+- **Cartes** : objets (paquet à fouiller), équipement, sorts.
+- **Figurines** : héros, familiers, créatures, boss.
+- **Jetons** : PV, Éclats, charge du Lumignon.
+- **Dés** : un set d4 à d20.
 
-1. **Introduction** narrative (2 min)
-2. **Exploration** : 4 à 6 tuiles à révéler, rencontres, fouilles (30 min)
-3. **Rebondissement** : choix moral ou événement (5 min)
-4. **Climax** : combat de boss ou épreuve finale (15 min)
-5. **Épilogue** : récompenses, conséquences pour la campagne (5 min)
+## 8. L'application
 
-Premier scénario envisagé : **« Le Village qui n'existait plus »** — retrouver les habitants
-de Brumeval, disparus dans la nuit.
+- **MJ autonome** : narration (lecture à voix haute possible), pose des tuiles et des figurines,
+  comportement des créatures, suivi de la lumière, des PV et des objectifs, sauvegarde de campagne.
+- **Adaptation au groupe** : avec plus de héros, les créatures deviennent plus fortes plutôt que
+  plus nombreuses.
+- **Brume jouée par un joueur** : il est le seul à voir l'écran et saisit les actions des Explorateurs.
+- **Mode MJ incarné** : plus tard.
+- **Technique prévue** : application web utilisable hors ligne, en TypeScript, scénarios en
+  fichiers de données séparés du moteur.
 
-## 9. Feuille de route
+La **mission 1 jouable dans le navigateur** (`jeu/index.html`) n'est **pas** l'application :
+c'est une simulation qui sert à tester les règles, avec une IA qui peut jouer seule.
 
-1. ✅ Concept (ce document)
-2. ⬜ Règles de base détaillées (livret v0.1)
-3. ⬜ Contenu du 1er scénario + liste des tuiles/cartes nécessaires
-4. ⬜ Prototype de l'appli (moteur + 1er scénario jouable)
-5. ⬜ Matériel imprimable (print & play) pour tester en vrai
-6. ⬜ Simulations d'équilibrage + tests de parties
-7. ⬜ Campagne complète, mode MJ incarné, ambiance sonore
+## 9. Mission 1 : La Lisière
 
-## 10. Décisions prises
+Mission de reconnaissance à partir de Lugdon : 7 tuiles de forêt, un choix entre un raccourci
+dans la brume et un détour par une champignonnière, et un boss, le **Lumivore**, qui attire la
+lumière avec un leurre. Objectif secondaire : un **rapport de reconnaissance** en 4 informations.
+Textes : [scenario/mission1.md](scenario/mission1.md) ; tuiles : [tuiles/mission1.html](tuiles/mission1.html).
 
-- **Tests** : jet sous la caractéristique au d20, façon Aria (voir §4, à valider pour les attaques).
-- **Tuiles carrées**.
-- **Points de vie** : suivis **sur la fiche physique (jetons) et dans l'appli** en miroir.
-- **Héros vaincu** : il est « à terre » pour le reste de la mission, mais **peut faire la mission suivante** ;
-  il gagne **moins d'expérience** (ex. moitié).
-- **Ton** : à décider plus tard.
+## 10. Feuille de route
+
+1. ✅ Concept et univers (le Voile)
+2. ✅ Règles de base (livret v0.1, règles figées de la mission 1)
+3. 🔄 Premier scénario : textes et tuiles faits ; cartes et versos à faire
+4. ✅ Simulation jouable de la mission 1, avec la Brume et les talents de race
+5. 🔄 Progression : cadre et 6 arbres v0.1 faits ; équilibrage, coût des pouvoirs et paliers de race à finir
+6. ⬜ Matériel à imprimer pour tester à table
+7. ⬜ Prototype de l'application
+8. ⬜ Parties de test avec de vrais joueurs
+9. ⬜ Bestiaires des profondeurs, campagne complète, mode MJ incarné, ambiance sonore
 
 ## 11. Questions ouvertes
 
-- **Univers** : la Brume/Lanternes n'est qu'une piste, d'autres sont à l'étude.
-- Titre définitif.
-- Nombre et noms des caractéristiques (3 ou 4 ?).
+- **Noms** : titre du jeu, nom du monde, peuple-oiseau, Loutres, Rempart, Passe-Ombre.
+- **But du jeu et durée de vie** : que devient la campagne si l'on peut faire reculer le Voile ?
+- **Jouer de 1 à 6** : un ou deux héros en solo ; la mission 1 se joue aujourd'hui de 2 à 5 héros.
+- **Brume** : faut-il faire varier ses points selon le nombre d'Explorateurs ? Son XP selon la profondeur ?
+- **Équilibrage des arbres** : Rempart trop faible, Élémentaliste trop fort à haut niveau,
+  pouvoirs trop chers (voir [simulations-arbres.md](simulations-arbres.md)).
+- **Le Souffle** : lui donner un vrai rôle dans les missions suivantes (zones d'ombre, brume très épaisse).

@@ -1,0 +1,74 @@
+{
+ "rempart/spe/pou-a": {
+  "payant": 0.722,
+  "gratuit": 0.766,
+  "sans": 0.748,
+  "lance_payant": 1.93
+ },
+ "rempart/mel/pou-b": {
+  "payant": 0.691,
+  "gratuit": 0.733,
+  "sans": 0.733,
+  "lance_payant": 1.97
+ },
+ "tisseur/spe/pou-a": {
+  "payant": 0.732,
+  "gratuit": 0.734,
+  "sans": 0.728,
+  "lance_payant": 0.0
+ },
+ "tisseur/mel/pou-c": {
+  "payant": 0.869,
+  "gratuit": 0.896,
+  "sans": 0.868,
+  "lance_payant": 1.68
+ },
+ "lamesort/spe/pou-a": {
+  "payant": 0.814,
+  "gratuit": 0.898,
+  "sans": 0.828,
+  "lance_payant": 1.68
+ },
+ "lamesort/mel/pou-b": {
+  "payant": 0.785,
+  "gratuit": 0.847,
+  "sans": 0.807,
+  "lance_payant": 1.61
+ },
+ "pisteur/spe/pou-a": {
+  "payant": 0.957,
+  "gratuit": 0.99,
+  "sans": 0.969,
+  "lance_payant": 1.76
+ },
+ "pisteur/mel/pou-b": {
+  "payant": 0.707,
+  "gratuit": 0.718,
+  "sans": 0.718,
+  "lance_payant": 0.77
+ },
+ "elementaliste/spe/pou-a": {
+  "payant": 0.923,
+  "gratuit": 0.959,
+  "sans": 0.937,
+  "lance_payant": 1.43
+ },
+ "elementaliste/mel/pou-b": {
+  "payant": 0.91,
+  "gratuit": 0.96,
+  "sans": 0.901,
+  "lance_payant": 1.81
+ },
+ "passeombre/spe/pou-a": {
+  "payant": 0.817,
+  "gratuit": 0.982,
+  "sans": 0.825,
+  "lance_payant": 1.9
+ },
+ "passeombre/mel/pou-b": {
+  "payant": 0.746,
+  "gratuit": 0.808,
+  "sans": 0.788,
+  "lance_payant": 1.58
+ }
+}

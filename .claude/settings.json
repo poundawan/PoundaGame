@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push origin HEAD:claude/adoring-brahmagupta-6935xa)",
+      "Bash(git push origin pounda/brave-darwin-ij4qfw:claude/adoring-brahmagupta-6935xa)",
+      "Bash(gh api -X PUT repos/poundawan/PoundaGame/pulls/*/merge *)"
+    ]
+  }
+}

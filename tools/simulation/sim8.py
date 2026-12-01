@@ -5,7 +5,7 @@ def hit(s):
     r=d(20); return r==1 or (r!=20 and r<=s)
 CLS={'rempart':(12,3,10,2,9,'melee',6),'tisseur':(9,1,11,4,11,'ranged',6),'lamesort':(10,2,12,3,9,'melee',8),
      'pisteur':(9,1,12,3,11,'ranged',8),'elementaliste':(7,0,12,5,10,'ranged',6),'passeombre':(9,2,11,3,11,'melee',6)}
-FAMS=['gecko','hibou','lynx','chacal','tatou','panda']
+FAMS=['salamandre','hibou','lynx','hermine','herisson','loir']
 DECK=['seve']*5+['cristal']*4+['eclat']*4+['bulle']*2+['talisman','bottes','pierre','bourse']+['curio']*4
 EQUIP={'talisman','bottes','pierre','bourse'}
 class H:
@@ -35,7 +35,7 @@ def fight(Hs,crs,n,s,P,brume=False,boss=False,big=False):
     while alive(Hs) and alive(crs):
         rounds+=1
         if rounds>15: s['timeout']=True; break
-        illum=0; blind=False; immune=set(); dodge=set(); blocked=0; chacal_bonus={}
+        illum=0; blind=False; immune=set(); dodge=set(); blocked=0; morsure_bonus={}
         for h in alive(Hs):
             h.e=min(h.e0,h.e+1)
             acts=2-(1 if rounds==1 and h.role=='melee' else 0)
@@ -43,15 +43,15 @@ def fight(Hs,crs,n,s,P,brume=False,boss=False,big=False):
             # atouts (gratuits, 1 fois par combat)
             if atout[id(h)] and (big or boss or h.pv<=0.5*h.pv0):
                 f=h.fam
-                if f=='gecko' and len(alive(crs))>=2: blind=True; atout[id(h)]=False
-                elif f=='tatou' and h.pv<=0.5*h.pv0: immune.add(id(h)); atout[id(h)]=False
+                if f=='salamandre' and len(alive(crs))>=2: blind=True; atout[id(h)]=False
+                elif f=='herisson' and h.pv<=0.5*h.pv0: immune.add(id(h)); atout[id(h)]=False
                 elif f=='lynx' and h.pv<=0.6*h.pv0: dodge.add(id(h)); atout[id(h)]=False
-                elif f=='panda' and h.e<=1:
+                elif f=='loir' and h.e<=1:
                     h.e=min(h.e0,h.e+1); o=[x for x in alive(Hs) if x is not h]
                     if o: m_=min(o,key=lambda x:x.e); m_.e=min(m_.e0,m_.e+1)
                     atout[id(h)]=False
-                elif f=='chacal': chacal_bonus[id(h)]=True; atout[id(h)]=False
-                elif f=='hibou' and h.role=='ranged': chacal_bonus[id(h)]='hibou'; atout[id(h)]=False
+                elif f=='hermine': morsure_bonus[id(h)]=True; atout[id(h)]=False
+                elif f=='hibou' and h.role=='ranged': morsure_bonus[id(h)]='hibou'; atout[id(h)]=False
             for a in range(acts):
                 # objets
                 if h.pv<=0.4*h.pv0 and any(o in h.bag for o in ('soin','seve')):
@@ -61,17 +61,17 @@ def fight(Hs,crs,n,s,P,brume=False,boss=False,big=False):
                 foes=[c for c in alive(crs) if not (c.kind=='b' and diving)]
                 if not foes and not leurre: break
                 # mission du familier (sans Éclat), si plus d'Éclat ou au 1er round d'un gros combat
-                if fam_ok and foes and (h.e<=0 or (rounds==1 and (big or boss) and h.fam in ('panda','tatou','lynx'))):
+                if fam_ok and foes and (h.e<=0 or (rounds==1 and (big or boss) and h.fam in ('loir','herisson','lynx'))):
                     f=h.fam; done=True
-                    if f in ('chacal','lynx'):
+                    if f in ('hermine','lynx'):
                         t=min(foes,key=lambda c:c.pv)
                         if hit(h.m-t.df): t.pv-=d(4)+h.dmgb
                         if f=='lynx': t.lured=id(h)
-                    elif f=='panda':
+                    elif f=='loir':
                         cand=[c for c in foes if c.kind not in 'bv']
                         if cand: max(cand,key=lambda c:c.att).sleep=True
                         else: done=False
-                    elif f=='tatou': blocked+=1
+                    elif f=='herisson': blocked+=1
                     else: done=False
                     if done: fam_ok=False; continue
                 if h.e<=0: break
@@ -80,7 +80,7 @@ def fight(Hs,crs,n,s,P,brume=False,boss=False,big=False):
                     t=min(hurt,key=lambda x:x.pv); t.pv=min(t.pv0,t.pv+d(6)); h.e-=1; continue
                 if h.c=='pisteur' and boss and illum==0: illum=2; h.e-=1; continue
                 m=h.m-h.malus; b2=0
-                if chacal_bonus.get(id(h))=='hibou': b2=2
+                if morsure_bonus.get(id(h))=='hibou': b2=2
                 if boss and leurre>0 and h.role=='ranged':
                     h.e-=1
                     if hit(m-5+b2): leurre-=d(h.die)+h.dmgb
@@ -99,7 +99,7 @@ def fight(Hs,crs,n,s,P,brume=False,boss=False,big=False):
                     continue
                 if hit(m-tgt.df+bonus):
                     dmg=d(h.die)+h.dmgb
-                    if chacal_bonus.get(id(h)) is True: dmg+=d(4); chacal_bonus[id(h)]=False
+                    if morsure_bonus.get(id(h)) is True: dmg+=d(4); morsure_bonus[id(h)]=False
                     tgt.pv-=dmg
                     if tgt.pv<=0 and tgt.kind=='v' and h.role=='melee': h.pv-=d(6)
                     if tgt.pv<=0 and tgt.kind=='e': s['drop']+=1
@@ -153,7 +153,7 @@ def mission(party,route,P):
             if h.give(o): return
     def search():
         best=max(alive(Hs),key=lambda h:h.inst)
-        tries=2 if (P['fams'] and any(h.fam=='gecko' for h in alive(Hs))) else 1
+        tries=2 if (P['fams'] and any(h.fam=='salamandre' for h in alive(Hs))) else 1
         for _ in range(tries):
             if hit(best.inst) and deck: loot(deck.pop()); return
     def explore(cost=1):

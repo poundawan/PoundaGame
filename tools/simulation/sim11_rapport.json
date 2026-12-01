@@ -1,0 +1,526 @@
+{
+ "N": 2000,
+ "niveaux": {
+  "1": {
+   "K": 1.0,
+   "K_lisiere": 1.0,
+   "moyenne": 0.808,
+   "classes": {
+    "rempart/spe": {
+     "victoire": 0.758,
+     "degats": 28.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.04
+    },
+    "rempart/mel": {
+     "victoire": 0.77,
+     "degats": 28.1,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.04
+    },
+    "tisseur/spe": {
+     "victoire": 0.806,
+     "degats": 21.9,
+     "soins": 15.9,
+     "pouvoir": 0.0,
+     "a_terre": 0.17
+    },
+    "tisseur/mel": {
+     "victoire": 0.828,
+     "degats": 21.3,
+     "soins": 15.8,
+     "pouvoir": 0.0,
+     "a_terre": 0.18
+    },
+    "lamesort/spe": {
+     "victoire": 0.858,
+     "degats": 58.0,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.04
+    },
+    "lamesort/mel": {
+     "victoire": 0.865,
+     "degats": 58.2,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.05
+    },
+    "pisteur/spe": {
+     "victoire": 0.803,
+     "degats": 42.6,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.26
+    },
+    "pisteur/mel": {
+     "victoire": 0.811,
+     "degats": 42.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.27
+    },
+    "elementaliste/spe": {
+     "victoire": 0.798,
+     "degats": 48.0,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.59
+    },
+    "elementaliste/mel": {
+     "victoire": 0.796,
+     "degats": 47.6,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.59
+    },
+    "passeombre/spe": {
+     "victoire": 0.798,
+     "degats": 34.4,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.24
+    },
+    "passeombre/mel": {
+     "victoire": 0.801,
+     "degats": 34.7,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.22
+    }
+   }
+  },
+  "5": {
+   "K": 1.24,
+   "K_lisiere": 1.22,
+   "moyenne": 0.81,
+   "classes": {
+    "rempart/spe": {
+     "victoire": 0.698,
+     "degats": 18.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "rempart/mel": {
+     "victoire": 0.69,
+     "degats": 17.8,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "tisseur/spe": {
+     "victoire": 0.818,
+     "degats": 27.6,
+     "soins": 18.2,
+     "pouvoir": 0.0,
+     "a_terre": 0.01
+    },
+    "tisseur/mel": {
+     "victoire": 0.808,
+     "degats": 23.3,
+     "soins": 14.6,
+     "pouvoir": 0.0,
+     "a_terre": 0.02
+    },
+    "lamesort/spe": {
+     "victoire": 0.862,
+     "degats": 73.6,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.02
+    },
+    "lamesort/mel": {
+     "victoire": 0.89,
+     "degats": 74.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.02
+    },
+    "pisteur/spe": {
+     "victoire": 0.856,
+     "degats": 58.8,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.07
+    },
+    "pisteur/mel": {
+     "victoire": 0.829,
+     "degats": 49.6,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.06
+    },
+    "elementaliste/spe": {
+     "victoire": 0.815,
+     "degats": 64.0,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.21
+    },
+    "elementaliste/mel": {
+     "victoire": 0.827,
+     "degats": 72.9,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.27
+    },
+    "passeombre/spe": {
+     "victoire": 0.788,
+     "degats": 44.8,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.05
+    },
+    "passeombre/mel": {
+     "victoire": 0.837,
+     "degats": 41.2,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.06
+    }
+   }
+  },
+  "10": {
+   "K": 1.33,
+   "K_lisiere": 1.6,
+   "moyenne": 0.833,
+   "classes": {
+    "rempart/spe": {
+     "victoire": 0.742,
+     "degats": 9.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.11
+    },
+    "rempart/mel": {
+     "victoire": 0.719,
+     "degats": 8.4,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.1
+    },
+    "tisseur/spe": {
+     "victoire": 0.815,
+     "degats": 25.9,
+     "soins": 22.2,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "tisseur/mel": {
+     "victoire": 0.9,
+     "degats": 19.4,
+     "soins": 15.9,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "lamesort/spe": {
+     "victoire": 0.871,
+     "degats": 76.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.02
+    },
+    "lamesort/mel": {
+     "victoire": 0.846,
+     "degats": 63.1,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.02
+    },
+    "pisteur/spe": {
+     "victoire": 0.915,
+     "degats": 70.4,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.07
+    },
+    "pisteur/mel": {
+     "victoire": 0.816,
+     "degats": 60.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.11
+    },
+    "elementaliste/spe": {
+     "victoire": 0.867,
+     "degats": 96.4,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.2
+    },
+    "elementaliste/mel": {
+     "victoire": 0.841,
+     "degats": 93.2,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.27
+    },
+    "passeombre/spe": {
+     "victoire": 0.81,
+     "degats": 45.1,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.06
+    },
+    "passeombre/mel": {
+     "victoire": 0.851,
+     "degats": 50.7,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.07
+    }
+   }
+  },
+  "15": {
+   "K": 1.6,
+   "K_lisiere": 2.03,
+   "moyenne": 0.795,
+   "classes": {
+    "rempart/spe": {
+     "victoire": 0.697,
+     "degats": 13.0,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.18
+    },
+    "rempart/mel": {
+     "victoire": 0.659,
+     "degats": 13.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.17
+    },
+    "tisseur/spe": {
+     "victoire": 0.746,
+     "degats": 22.8,
+     "soins": 26.9,
+     "pouvoir": 0.0,
+     "a_terre": 0.01
+    },
+    "tisseur/mel": {
+     "victoire": 0.857,
+     "degats": 17.9,
+     "soins": 19.5,
+     "pouvoir": 0.0,
+     "a_terre": 0.01
+    },
+    "lamesort/spe": {
+     "victoire": 0.81,
+     "degats": 75.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.0
+    },
+    "lamesort/mel": {
+     "victoire": 0.79,
+     "degats": 78.8,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.13
+    },
+    "pisteur/spe": {
+     "victoire": 0.837,
+     "degats": 63.8,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "pisteur/mel": {
+     "victoire": 0.795,
+     "degats": 63.2,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "elementaliste/spe": {
+     "victoire": 0.945,
+     "degats": 132.6,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.04
+    },
+    "elementaliste/mel": {
+     "victoire": 0.904,
+     "degats": 122.1,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.08
+    },
+    "passeombre/spe": {
+     "victoire": 0.772,
+     "degats": 61.5,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "passeombre/mel": {
+     "victoire": 0.734,
+     "degats": 55.6,
+     "soins": 0.0,
+     "pouvoir": 0.0,
+     "a_terre": 0.04
+    }
+   }
+  },
+  "20": {
+   "K": 1.6,
+   "K_lisiere": 2.36,
+   "moyenne": 0.803,
+   "classes": {
+    "rempart/spe": {
+     "victoire": 0.698,
+     "degats": 6.0,
+     "soins": 0.0,
+     "pouvoir": 1.91,
+     "a_terre": 0.24
+    },
+    "rempart/mel": {
+     "victoire": 0.693,
+     "degats": 8.6,
+     "soins": 0.0,
+     "pouvoir": 1.98,
+     "a_terre": 0.22
+    },
+    "tisseur/spe": {
+     "victoire": 0.717,
+     "degats": 17.2,
+     "soins": 29.9,
+     "pouvoir": 0.0,
+     "a_terre": 0.03
+    },
+    "tisseur/mel": {
+     "victoire": 0.877,
+     "degats": 9.7,
+     "soins": 16.1,
+     "pouvoir": 1.69,
+     "a_terre": 0.03
+    },
+    "lamesort/spe": {
+     "victoire": 0.808,
+     "degats": 81.4,
+     "soins": 0.0,
+     "pouvoir": 1.68,
+     "a_terre": 0.0
+    },
+    "lamesort/mel": {
+     "victoire": 0.785,
+     "degats": 77.6,
+     "soins": 0.0,
+     "pouvoir": 1.6,
+     "a_terre": 0.13
+    },
+    "pisteur/spe": {
+     "victoire": 0.955,
+     "degats": 93.1,
+     "soins": 0.0,
+     "pouvoir": 1.76,
+     "a_terre": 0.02
+    },
+    "pisteur/mel": {
+     "victoire": 0.715,
+     "degats": 46.1,
+     "soins": 0.0,
+     "pouvoir": 0.78,
+     "a_terre": 0.06
+    },
+    "elementaliste/spe": {
+     "victoire": 0.928,
+     "degats": 154.5,
+     "soins": 0.0,
+     "pouvoir": 1.45,
+     "a_terre": 0.09
+    },
+    "elementaliste/mel": {
+     "victoire": 0.914,
+     "degats": 136.8,
+     "soins": 0.0,
+     "pouvoir": 1.82,
+     "a_terre": 0.05
+    },
+    "passeombre/spe": {
+     "victoire": 0.818,
+     "degats": 91.9,
+     "soins": 0.0,
+     "pouvoir": 1.88,
+     "a_terre": 0.02
+    },
+    "passeombre/mel": {
+     "victoire": 0.733,
+     "degats": 55.6,
+     "soins": 0.0,
+     "pouvoir": 1.58,
+     "a_terre": 0.06
+    }
+   }
+  }
+ },
+ "pouvoirs": {
+  "rempart/spe/pou-a": {
+   "avec": 0.704,
+   "sans": 0.751,
+   "utilise": 1.94
+  },
+  "rempart/mel/pou-b": {
+   "avec": 0.712,
+   "sans": 0.716,
+   "utilise": 1.95
+  },
+  "tisseur/spe/pou-a": {
+   "avec": 0.74,
+   "sans": 0.73,
+   "utilise": 0.0
+  },
+  "tisseur/mel/pou-c": {
+   "avec": 0.865,
+   "sans": 0.882,
+   "utilise": 1.67
+  },
+  "lamesort/spe/pou-a": {
+   "avec": 0.808,
+   "sans": 0.821,
+   "utilise": 1.69
+  },
+  "lamesort/mel/pou-b": {
+   "avec": 0.795,
+   "sans": 0.821,
+   "utilise": 1.62
+  },
+  "pisteur/spe/pou-a": {
+   "avec": 0.951,
+   "sans": 0.968,
+   "utilise": 1.76
+  },
+  "pisteur/mel/pou-b": {
+   "avec": 0.677,
+   "sans": 0.732,
+   "utilise": 0.76
+  },
+  "elementaliste/spe/pou-a": {
+   "avec": 0.92,
+   "sans": 0.929,
+   "utilise": 1.44
+  },
+  "elementaliste/mel/pou-b": {
+   "avec": 0.913,
+   "sans": 0.884,
+   "utilise": 1.8
+  },
+  "passeombre/spe/pou-a": {
+   "avec": 0.818,
+   "sans": 0.828,
+   "utilise": 1.89
+  },
+  "passeombre/mel/pou-b": {
+   "avec": 0.76,
+   "sans": 0.799,
+   "utilise": 1.57
+  }
+ },
+ "mille_lames": {
+  "6": 0.806,
+  "7": 0.828
+ }
+}

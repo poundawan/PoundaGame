@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbre du Tisseur — maquette</title>
+<style>
+:root{--bg:#14161c;--panel:#1d2029;--line:#343846;--fg:#ece8df;--muted:#9a9eab;--accent:#f2d07a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 100%,#262a36 0,var(--bg) 70%);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 24px 6px}
+h1{font:400 26px/1.2 Georgia,serif;margin:0}
+h1 small{display:block;font:13px system-ui;color:var(--muted);margin-top:4px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button,select{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;padding:6px 14px;cursor:pointer}
+select{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg)}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:4px 24px 0;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:8px 24px 24px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.wrap{overflow-x:auto;background:rgba(0,0,0,.15);border:1px solid var(--line);border-radius:14px}
+svg{display:block;min-width:1120px;width:100%;height:auto}
+svg text{fill:var(--fg);font-family:system-ui,sans-serif}
+.row-label{fill:var(--muted);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.node{cursor:pointer}
+.node rect.box{stroke-width:2}
+.node:hover rect.box,.node.sel rect.box{stroke:#fff}
+.node.empty .nm{fill:var(--muted);font-style:italic}
+.node.dim{opacity:.25}
+.node.on rect.box{stroke:#fff;stroke-width:3.5}
+.nm{font-size:12.5px;font-weight:600}
+.meta{font-size:11px;fill:var(--muted)}
+.pp{font-size:11px;font-weight:700}
+.link{stroke:#5b6070;stroke-width:1.6;fill:none}
+.link.wrap{stroke-dasharray:5 5}
+.link.on{stroke:#fff;stroke-width:2.6}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start;position:sticky;top:12px}
+aside h2{font:400 20px Georgia,serif;margin:0 0 6px}
+aside .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:0 6px 6px 0;color:var(--muted)}
+aside p{margin:8px 0}
+aside .vide{color:var(--muted);font-style:italic}
+section.tab{padding:0 24px 24px}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12.5px}
+th+th{text-align:right}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#7fd19b}.warn{color:#f0b35a}
+h3{font:400 19px Georgia,serif;margin:18px 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span data-fr="Arbre de progression : le Tisseur" data-en="Progression tree: the Weaver"></span>
+    <small data-fr="Maquette de travail · PoundaGame · cadre commun v0.1" data-en="Working mock-up · PoundaGame · shared framework v0.1"></small></h1>
+  <div class="bar">
+    <select id="type" aria-label="Arbre type"></select>
+    <div class="seg" role="group" aria-label="Langue / Language">
+      <button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<div class="legend" id="legend"></div>
+<main>
+  <div class="wrap"><svg id="tree" viewBox="0 0 1120 980" role="img" aria-label="Arbre du Tisseur"></svg></div>
+  <aside id="detail"></aside>
+</main>
+<section class="tab">
+  <h3 data-fr="Budget par palier" data-en="Budget by tier"></h3>
+  <table id="budget"></table>
+</section>
+<script>
+const D = {"classe": {"fr": "Tisseur", "en": "Weaver"}, "branches": {"A": {"fr": "Vie", "en": "Life", "style_fr": "Soigner, relever, rendre du Souffle.", "style_en": "Heal, revive, restore Breath.", "couleur": "#4fae7b"}, "B": {"fr": "Force", "en": "Strength", "style_fr": "Renforcer les alliés : toucher, vitesse, dégâts.", "style_en": "Empower allies: accuracy, speed, damage.", "couleur": "#e0a23a"}, "C": {"fr": "Entrave", "en": "Binding", "style_fr": "Retenir et affaiblir les créatures.", "style_en": "Hold back and weaken creatures.", "couleur": "#8a6fd1"}}, "voies": {"A1": {"fr": "Soin", "en": "Mending"}, "A2": {"fr": "Souffle", "en": "Breath"}, "B1": {"fr": "Garde", "en": "Guard"}, "B2": {"fr": "Ardeur", "en": "Ardor"}, "C1": {"fr": "Nœuds", "en": "Knots"}, "C2": {"fr": "Fils", "en": "Threads"}}, "noeuds": [{"id": "tisseur-racine", "palier": "racine", "voie": "", "prereq": [], "niveau": 2, "cible": 1, "type": "talent", "nom": {"fr": "Lien partagé", "en": "Shared bond"}, "pp": 1, "effet": {"fr": "1 fois par combat, quand tu lances un Lien sur un allié (Lien de vie, Lien de force, Lien léger), un 2e allié adjacent à la cible reçoit le même effet. Un Lien de force partagé ne dure sur le 2e allié que jusqu'à la fin du round suivant.", "en": "Once per fight, when you cast a Bond on an ally (Life bond, Strength bond, Light bond), a second ally adjacent to the target gets the same effect. A shared Strength bond only lasts on the second ally until the end of the next round."}}, {"id": "tisseur-lis-a", "palier": "lisiere", "voie": "A", "prereq": ["tisseur-racine"], "niveau": 3, "cible": 1, "type": "sort", "nom": {"fr": "Réveil", "en": "Awaken"}, "pp": 1, "effet": {"fr": "Nouveau sort (2 Éclats, auto, allié à 4 cases) : l'allié sort de la torpeur (il revient à 1 Souffle) et perd un effet négatif.", "en": "New spell (2 Shards, auto, ally within 4): the ally wakes from torpor (back to 1 Breath) and loses one negative effect."}, "note": {"fr": "Sort « plus tard » de la bible (reveil), repris tel quel.", "en": "“Later” spell from the bible (reveil), unchanged."}, "cout": 2}, {"id": "tisseur-lis-b", "palier": "lisiere", "voie": "B", "prereq": ["tisseur-racine"], "niveau": 3, "cible": 1, "type": "sort", "nom": {"fr": "Lien de garde", "en": "Guard bond"}, "pp": 1, "effet": {"fr": "Nouveau sort (1 Éclat, auto, allié à 4 cases ou soi) : +1 Défense jusqu'à la fin du round suivant.", "en": "New spell (1 Shard, auto, ally within 4 or self): +1 Defense until the end of the next round."}, "cout": 1}, {"id": "tisseur-lis-c", "palier": "lisiere", "voie": "C", "prereq": ["tisseur-racine"], "niveau": 3, "cible": 1, "type": "sort", "nom": {"fr": "Entrave", "en": "Bind"}, "pp": 1, "effet": {"fr": "Nouveau sort (1 Éclat, jet, 4 cases) : la créature ne peut pas se déplacer à son prochain tour.", "en": "New spell (1 Shard, roll, range 4): the creature can't move on its next turn."}, "note": {"fr": "Sort « plus tard » de la bible (entrave), repris tel quel.", "en": "“Later” spell from the bible (entrave), unchanged."}, "cout": 1}, {"id": "tisseur-lis-ab", "palier": "lisiere", "voie": "AB", "prereq": ["tisseur-lis-a", "tisseur-lis-b"], "niveau": 3, "passerelle": true, "cible": 1, "type": "passif", "nom": {"fr": "Élan vital", "en": "Vital surge"}, "pp": 1, "effet": {"fr": "Passif : l'allié soigné par Lien de vie gagne +1 case à son prochain déplacement.", "en": "Passive: an ally healed by Life bond gets +1 square on their next move."}}, {"id": "tisseur-lis-bc", "palier": "lisiere", "voie": "BC", "prereq": ["tisseur-lis-b", "tisseur-lis-c"], "niveau": 3, "passerelle": true, "cible": 1, "type": "passif", "nom": {"fr": "Fil tendu", "en": "Taut thread"}, "pp": 1, "effet": {"fr": "Passif : tes alliés ont +1 pour toucher une créature entravée.", "en": "Passive: your allies get +1 to hit a bound creature."}}, {"id": "tisseur-lis-ca", "palier": "lisiere", "voie": "CA", "prereq": ["tisseur-lis-c", "tisseur-lis-a"], "niveau": 3, "passerelle": true, "cible": 1, "type": "passif", "nom": {"fr": "Lien drainant", "en": "Draining bond"}, "pp": 1, "effet": {"fr": "Passif : quand ton Lien de vie blesse une créature, un allié à 4 cases (ou toi) regagne 1 PV.", "en": "Passive: when your Life bond hurts a creature, an ally within 4 (or you) regains 1 HP."}}, {"id": "tisseur-pen-a1", "palier": "penombre", "voie": "A1", "prereq": ["tisseur-lis-a", "tisseur-lis-ca"], "niveau": 6, "cible": 1.5, "type": "amelioration", "nom": {"fr": "Lien de vie ample", "en": "Wide life bond"}, "pp": 1.5, "effet": {"fr": "Lien de vie passe de d6 à d8 (soin ou dégâts) et à 5 cases de portée.", "en": "Life bond goes from d6 to d8 (healing or damage) and to range 5."}, "note": {"fr": "1 cran de dé (1 PP) + 1 case de portée (0,5 PP).", "en": "One die step (1 PP) + 1 square of range (0.5 PP)."}, "cout": 1}, {"id": "tisseur-pen-a2", "palier": "penombre", "voie": "A2", "prereq": ["tisseur-lis-a", "tisseur-lis-ab"], "niveau": 6, "cible": 1.5, "type": "exploration", "nom": {"fr": "Fil d’air", "en": "Thread of air"}, "pp": 1.5, "effet": {"fr": "2 fois par mission, sans action (en exploration ou en combat) : chaque héros à 4 cases de toi regagne 1 Souffle.", "en": "Twice per mission, without an action (exploring or in combat): every hero within 4 of you regains 1 Breath."}, "note": {"fr": "« Un Souffle rendu à tous 1 fois par mission » vaut 1 PP ; 2 fois = 1,5 PP.", "en": "“Breath back to everyone once per mission” is 1 PP; twice = 1.5 PP."}}, {"id": "tisseur-pen-b1", "palier": "penombre", "voie": "B1", "prereq": ["tisseur-lis-b", "tisseur-lis-ab"], "niveau": 6, "cible": 1.5, "type": "exploration", "nom": {"fr": "Fil de lanterne", "en": "Lantern thread"}, "pp": 1.5, "effet": {"fr": "La balise d'un allié à 4 cases (ou la tienne) tient 2 tours de plus. 1 fois par mission, sans action : +2 charges à la grande lanterne.", "en": "The beacon of an ally within 4 (or yours) lasts 2 more turns. Once per mission, without an action: +2 charges to the great lantern."}, "note": {"fr": "+2 charges 1 fois par mission (1 PP) + balise (0,5 PP).", "en": "+2 charges once per mission (1 PP) + beacon (0.5 PP)."}}, {"id": "tisseur-pen-b2", "palier": "penombre", "voie": "B2", "prereq": ["tisseur-lis-b", "tisseur-lis-bc"], "niveau": 6, "cible": 1.5, "type": "amelioration", "nom": {"fr": "Lien de force ardent", "en": "Ardent strength bond"}, "pp": 1.5, "effet": {"fr": "Lien de force donne aussi +1 aux dégâts, et sa portée passe à 6 cases.", "en": "Strength bond also gives +1 damage, and its range goes to 6."}, "note": {"fr": "+1 dégât ≈ 1 cran de dé (1 PP) + 2 cases (0,5 PP).", "en": "+1 damage ≈ one die step (1 PP) + 2 squares (0.5 PP)."}, "cout": 1}, {"id": "tisseur-pen-c1", "palier": "penombre", "voie": "C1", "prereq": ["tisseur-lis-c", "tisseur-lis-bc"], "niveau": 6, "cible": 1.5, "type": "amelioration", "nom": {"fr": "Entrave serrée", "en": "Tight bind"}, "pp": 1.5, "effet": {"fr": "Entrave passe à 6 cases, et la créature entravée a aussi −2 à ses attaques pendant son prochain tour.", "en": "Bind goes to range 6, and the bound creature also gets −2 to its attacks on its next turn."}, "cout": 1}, {"id": "tisseur-pen-c2", "palier": "penombre", "voie": "C2", "prereq": ["tisseur-lis-c", "tisseur-lis-ca"], "niveau": 6, "cible": 1.5, "type": "sort", "nom": {"fr": "Fil d’entrave", "en": "Binding thread"}, "pp": 1.5, "effet": {"fr": "Nouveau sort (1 Éclat, jet, 5 cases) : d6 de dégâts, et la créature a −1 case à son prochain déplacement.", "en": "New spell (1 Shard, roll, range 5): d6 damage, and the creature gets −1 square on its next move."}, "note": {"fr": "Reprend le sort « plus tard » Fil de lumière (d4, 4 cases), retravaillé.", "en": "Reworks the “later” spell Thread of light (d4, range 4)."}, "cout": 1}, {"id": "tisseur-pro-a1", "palier": "profondeurs", "voie": "A1", "prereq": ["tisseur-pen-a1", "tisseur-pen-c2", "tisseur-pen-a2"], "niveau": 11, "cible": 2, "type": "amelioration", "nom": {"fr": "Lien de vie rebondissant", "en": "Bouncing life bond"}, "pp": 2, "effet": {"fr": "Quand Lien de vie soigne un allié, il soigne aussi d4 PV à un 2e allié à 2 cases de la cible.", "en": "When Life bond heals an ally, it also heals d4 HP to a second ally within 2 of the target."}, "note": {"fr": "+1 cible (0,5 PP) avec un soin d4 en plus (1,5 PP).", "en": "+1 target (0.5 PP) with an extra d4 heal (1.5 PP)."}, "cout": 1}, {"id": "tisseur-pro-a2", "palier": "profondeurs", "voie": "A2", "prereq": ["tisseur-pen-a2", "tisseur-pen-a1", "tisseur-pen-b1"], "niveau": 11, "cible": 2, "type": "amelioration", "nom": {"fr": "Réveil vif", "en": "Quick awaken"}, "pp": 2, "effet": {"fr": "Réveil coûte 1 Éclat au lieu de 2, et l'allié réveillé regagne aussi d6 PV.", "en": "Awaken costs 1 Shard instead of 2, and the awakened ally also regains d6 HP."}, "note": {"fr": "−1 Éclat sur un sort à 2 (1 PP) + un soin d6 (1 PP).", "en": "−1 Shard on a 2-Shard spell (1 PP) + a d6 heal (1 PP)."}, "cout": 1}, {"id": "tisseur-pro-b1", "palier": "profondeurs", "voie": "B1", "prereq": ["tisseur-pen-b1", "tisseur-pen-a2", "tisseur-pen-b2"], "niveau": 11, "cible": 2, "type": "amelioration", "nom": {"fr": "Lien de garde tenace", "en": "Steadfast guard bond"}, "pp": 2, "effet": {"fr": "Lien de garde donne +2 Défense et dure tout le combat. Un seul Lien de garde actif à la fois : le relancer le déplace.", "en": "Guard bond gives +2 Defense and lasts the whole fight. Only one Guard bond active at a time: casting it again moves it."}, "note": {"fr": "Même schéma que Lien de force (soutien long, un seul actif).", "en": "Same pattern as Strength bond (long support, one active)."}, "cout": 1}, {"id": "tisseur-pro-b2", "palier": "profondeurs", "voie": "B2", "prereq": ["tisseur-pen-b2", "tisseur-pen-b1", "tisseur-pen-c1"], "niveau": 11, "cible": 2, "type": "passif", "nom": {"fr": "Double lien", "en": "Double bond"}, "pp": 2, "effet": {"fr": "Passif : tu peux garder 2 Liens de force actifs à la fois, sur 2 alliés différents.", "en": "Passive: you can keep 2 Strength bonds active at once, on 2 different allies."}, "note": {"fr": "Un 2e allié à +2 pour toucher tout le combat.", "en": "A second ally at +2 to hit for the whole fight."}}, {"id": "tisseur-pro-c1", "palier": "profondeurs", "voie": "C1", "prereq": ["tisseur-pen-c1", "tisseur-pen-b2", "tisseur-pen-c2"], "niveau": 11, "cible": 2, "type": "sort", "nom": {"fr": "Toile", "en": "Web"}, "pp": 2, "effet": {"fr": "Nouveau sort (2 Éclats, 5 cases) : vise une zone de 2 × 2 cases ; chaque créature dedans est entravée (un jet par créature).", "en": "New spell (2 Shards, range 5): targets a 2 × 2 area; every creature in it is bound (one roll per creature)."}, "cout": 2}, {"id": "tisseur-pro-c2", "palier": "profondeurs", "voie": "C2", "prereq": ["tisseur-pen-c2", "tisseur-pen-c1", "tisseur-pen-a1"], "niveau": 11, "cible": 2, "type": "exploration", "nom": {"fr": "Fils sensibles", "en": "Sensing threads"}, "pp": 2, "effet": {"fr": "+2 aux tests pour détecter et désamorcer les pièges. 1 fois par mission, au début d'un combat, tu entraves une créature de ton choix sans jet.", "en": "+2 to tests to detect and disarm traps. Once per mission, at the start of a fight, you bind a creature of your choice without a roll."}, "note": {"fr": "+2 à un type de test (1 PP) + un effet 1 fois par mission (1 PP).", "en": "+2 to one test type (1 PP) + a once-per-mission effect (1 PP)."}}, {"id": "tisseur-coe-a1", "palier": "coeur", "voie": "A1", "prereq": ["tisseur-pro-a1", "tisseur-pro-c2", "tisseur-pro-a2"], "niveau": 16, "cible": 2.5, "type": "sort", "nom": {"fr": "Lumière de vie", "en": "Light of life"}, "pp": 2.5, "effet": {"fr": "Nouveau sort (2 Éclats, auto) : chaque allié à 2 cases de toi (et toi) regagne d8 PV.", "en": "New spell (2 Shards, auto): every ally within 2 of you (and you) regains d8 HP."}, "note": {"fr": "Soin d8 de zone, environ 3 cibles ; le coût de 2 Éclats freine.", "en": "Area d8 heal, about 3 targets; the 2-Shard cost holds it back."}, "cout": 2}, {"id": "tisseur-coe-a2", "palier": "coeur", "voie": "A2", "prereq": ["tisseur-pro-a2", "tisseur-pro-a1", "tisseur-pro-b1"], "niveau": 16, "cible": 2.5, "type": "exploration", "nom": {"fr": "Cordée", "en": "Roped together"}, "pp": 2.5, "effet": {"fr": "Passif : les héros à 2 cases de toi ne perdent pas de Souffle hors de la lumière (en exploration et en combat).", "en": "Passive: heroes within 2 of you lose no Breath outside the light (exploring and in combat)."}, "note": {"fr": "Fort en exploration, nul si le groupe reste dans la lumière. À vérifier en jeu.", "en": "Strong when exploring, useless if the group stays in the light. To check in play."}}, {"id": "tisseur-coe-b1", "palier": "coeur", "voie": "B1", "prereq": ["tisseur-pro-b1", "tisseur-pro-a2", "tisseur-pro-b2"], "niveau": 16, "cible": 2.5, "type": "sort", "nom": {"fr": "Dôme de fils", "en": "Dome of threads"}, "pp": 2.5, "effet": {"fr": "Nouveau sort (2 Éclats, auto) : tous les alliés à 2 cases de toi (et toi) ont +2 Défense jusqu'à la fin du round suivant.", "en": "New spell (2 Shards, auto): every ally within 2 of you (and you) gets +2 Defense until the end of the next round."}, "cout": 2}, {"id": "tisseur-coe-b2", "palier": "coeur", "voie": "B2", "prereq": ["tisseur-pro-b2", "tisseur-pro-b1", "tisseur-pro-c1"], "niveau": 16, "cible": 2.5, "type": "passif", "nom": {"fr": "Frappe tissée", "en": "Woven strike"}, "pp": 2.5, "effet": {"fr": "Passif : les alliés sous ton Lien de force montent leurs dés de dégâts d'un cran (d6 → d8…).", "en": "Passive: allies under your Strength bond raise their damage dice one step (d6 → d8…)."}, "note": {"fr": "Avec Double lien, 2 alliés : à surveiller en simulation.", "en": "With Double bond, 2 allies: watch it in simulation."}}, {"id": "tisseur-coe-c1", "palier": "coeur", "voie": "C1", "prereq": ["tisseur-pro-c1", "tisseur-pro-b2", "tisseur-pro-c2"], "niveau": 16, "cible": 2.5, "type": "amelioration", "nom": {"fr": "Entrave durable", "en": "Lasting bind"}, "pp": 2.5, "effet": {"fr": "Entrave (et Toile) dure 2 tours de la créature au lieu d'un.", "en": "Bind (and Web) lasts 2 of the creature's turns instead of one."}, "note": {"fr": "Double l'effet de contrôle ; à vérifier contre les boss.", "en": "Doubles the control effect; to check against bosses."}, "cout": 1}, {"id": "tisseur-coe-c2", "palier": "coeur", "voie": "C2", "prereq": ["tisseur-pro-c2", "tisseur-pro-c1", "tisseur-pro-a1"], "niveau": 16, "cible": 2.5, "type": "amelioration", "nom": {"fr": "Fil vampire", "en": "Vampire thread"}, "pp": 2.5, "effet": {"fr": "Fil d'entrave passe à d8, et l'allié le plus blessé à 4 cases regagne la moitié des dégâts infligés (arrondie au-dessus).", "en": "Binding thread goes to d8, and the most wounded ally within 4 regains half the damage dealt (rounded up)."}, "cout": 1}, {"id": "tisseur-pou-a", "palier": "pouvoir", "voie": "A", "prereq": [], "niveau": 18, "condition": true, "cible": 5, "type": "pouvoir", "nom": {"fr": "Grand tissage", "en": "Great weaving"}, "pp": 5, "effet": {"fr": "Pouvoir, 1 fois par combat, 5 Éclats, 1 action : tous les alliés à 4 cases de toi (et toi) regagnent 3d6 PV et sortent de la torpeur.", "en": "Power, once per fight, 5 Shards, 1 action: every ally within 4 of you (and you) regains 3d6 HP and wakes from torpor."}, "cout": 5}, {"id": "tisseur-pou-b", "palier": "pouvoir", "voie": "B", "prereq": [], "niveau": 18, "condition": true, "cible": 5, "type": "pouvoir", "nom": {"fr": "Unisson", "en": "Unison"}, "pp": 5, "effet": {"fr": "Pouvoir, 1 fois par combat, 5 Éclats, 1 action : chaque allié à 6 cases de toi joue tout de suite 1 action en plus.", "en": "Power, once per fight, 5 Shards, 1 action: every ally within 6 of you immediately takes 1 extra action."}, "cout": 5}, {"id": "tisseur-pou-c", "palier": "pouvoir", "voie": "C", "prereq": [], "niveau": 18, "condition": true, "cible": 5, "type": "pouvoir", "nom": {"fr": "Grande toile", "en": "Great web"}, "pp": 5, "effet": {"fr": "Pouvoir, 1 fois par combat, 5 Éclats, 1 action : les créatures à 6 cases de toi ne peuvent ni bouger ni attaquer à leur prochain tour. Un boss fait un jet à −3 pour y échapper.", "en": "Power, once per fight, 5 Shards, 1 action: creatures within 6 of you can neither move nor attack on their next turn. A boss rolls at −3 to escape it."}, "cout": 5}], "mode": "anneau", "arbres_types": [{"id": "guerisseur", "nom": {"fr": "Spécialisé : Guérisseur (Vie)", "en": "Specialised: Healer (Life)"}, "ordre": [[2, ["racine"]], [5, ["lis-a", "lis-ab", "lis-ca"]], [10, ["pen-a1", "pen-a2", "pen-b1", "pen-c2", "lis-b"]], [15, ["pro-a1", "pro-a2", "pro-c2", "pro-b1", "pro-c1"]], [20, ["coe-a1", "coe-a2", "pou-a", "coe-c2", "coe-b1"]]], "noeuds": ["tisseur-racine", "tisseur-lis-a", "tisseur-lis-ab", "tisseur-lis-ca", "tisseur-pen-a1", "tisseur-pen-a2", "tisseur-pen-b1", "tisseur-pen-c2", "tisseur-lis-b", "tisseur-pro-a1", "tisseur-pro-a2", "tisseur-pro-c2", "tisseur-pro-b1", "tisseur-pro-c1", "tisseur-coe-a1", "tisseur-coe-a2", "tisseur-pou-a", "tisseur-coe-c2", "tisseur-coe-b1"]}, {"id": "tisserand", "nom": {"fr": "Mélangé : Tisserand de combat (Force + Entrave)", "en": "Mixed: Battle weaver (Strength + Binding)"}, "ordre": [[2, ["racine"]], [5, ["lis-b", "lis-bc", "lis-c"]], [10, ["pen-b2", "pen-c1", "pen-c2", "pen-b1", "lis-ca"]], [15, ["pro-b2", "pro-c1", "pro-c2", "pro-b1", "pro-a1"]], [20, ["coe-c1", "coe-b2", "pou-c", "coe-c2", "coe-b1"]]], "noeuds": ["tisseur-racine", "tisseur-lis-b", "tisseur-lis-bc", "tisseur-lis-c", "tisseur-pen-b2", "tisseur-pen-c1", "tisseur-pen-c2", "tisseur-pen-b1", "tisseur-lis-ca", "tisseur-pro-b2", "tisseur-pro-c1", "tisseur-pro-c2", "tisseur-pro-b1", "tisseur-pro-a1", "tisseur-coe-c1", "tisseur-coe-b2", "tisseur-pou-c", "tisseur-coe-c2", "tisseur-coe-b1"]}]};
+let L = 'fr', SEL = null, TYPE = '';
+const T = {
+  type:{sort:['Nouveau sort','New spell'],amelioration:['Amélioration','Upgrade'],passif:['Passif de combat','Combat passive'],exploration:['Exploration','Exploration'],talent:['Talent de classe','Class talent'],pouvoir:['Pouvoir','Power']},
+  palier:{racine:['Racine','Root'],lisiere:['Lisière','Edge'],penombre:['Pénombre','Twilight'],profondeurs:['Profondeurs','Depths'],coeur:['Cœur du Voile','Heart of the Veil'],pouvoir:['Pouvoirs','Powers']},
+  vide:['à définir','to define'],
+  pre:['Prérequis','Requires'],ou:[' ou ',' or '],
+  cond:['Niveau 18 et au moins 5 nœuds de la branche (passerelles comprises). Un seul pouvoir par héros.','Level 18 and at least 5 nodes in the branch (bridges included). Only one power per hero.'],
+  niv:['niveau','level'],cible:['cible','target'],clique:['Clique sur un nœud pour voir son effet.','Click a node to see its effect.'],
+  aucun:['Aucun arbre type','No sample build'],passerelle:['Passerelle','Bridge'],
+  col:['Palier','Nœuds','Somme PP','Cible','Moyenne','Écart'],colEn:['Tier','Nodes','PP sum','Target','Average','Gap']
+};
+const t = (k) => Array.isArray(k) ? k[L === 'fr' ? 0 : 1] : k;
+const tx = (o) => (o && (o[L] || o.fr)) || '';
+const byId = Object.fromEntries(D.noeuds.map(n => [n.id, n]));
+const X = {A1:120,A2:285,B1:450,B2:615,C1:780,C2:945};
+const LX = {A:202,AB:367,B:532,BC:697,C:862,CA:1027};
+const Y = {pouvoir:70,coeur:215,profondeurs:360,penombre:505,lisiere:665,racine:840};
+const W = 146, H = 84;
+function pos(n){
+  if(n.palier==='racine') return [560, Y.racine];
+  if(n.palier==='lisiere') return [LX[n.voie], Y.lisiere];
+  if(n.palier==='pouvoir') return [{A:202,B:532,C:862}[n.voie], Y.pouvoir];
+  return [X[n.voie], Y[n.palier]];
+}
+function color(n){
+  if(n.palier==='racine') return '#cfc8b8';
+  const v = n.voie[0]; return D.branches[v].couleur;
+}
+function svgEl(tag, attrs, parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function wrapText(s, max){const w=s.split(' ');const out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max&&cur){out.push(cur);cur=x;}else cur=(cur+' '+x).trim();}if(cur)out.push(cur);return out.slice(0,2);}
+function typeSet(){const at=(D.arbres_types||[]).find(a=>a.id===TYPE);return at?new Set(at.noeuds):null;}
+function draw(){
+  const svg = document.getElementById('tree'); svg.innerHTML='';
+  const defs = svgEl('defs',{},svg);
+  ['AB','BC','CA'].forEach(p=>{const g=svgEl('linearGradient',{id:'g'+p,x1:0,x2:1,y1:0,y2:0},defs);
+    svgEl('stop',{offset:'50%','stop-color':D.branches[p[0]].couleur},g);svgEl('stop',{offset:'50%','stop-color':D.branches[p[1]].couleur},g);});
+  const set = typeSet();
+  // libellés de rangée
+  for(const k in Y){if(k==='racine')continue;const tt=svgEl('text',{x:12,y:Y[k]-H/2-8,class:'row-label'},svg);tt.textContent=t(T.palier[k]);}
+  // noms de voies
+  // liens
+  const lg = svgEl('g',{},svg);
+  const links = [];
+  D.noeuds.forEach(n=>{
+    let pre = n.prereq;
+    if(n.palier==='pouvoir') pre = D.noeuds.filter(m=>m.palier==='coeur'&&m.voie[0]===n.voie).map(m=>m.id);
+    pre.forEach(pid=>links.push([byId[pid], n]));
+  });
+  links.forEach(([a,b])=>{
+    const [x1,y1]=pos(a),[x2,y2]=pos(b);
+    const wrap = Math.abs(x1-x2)>400;
+    const on = set && set.has(a.id) && set.has(b.id);
+    if(wrap){
+      // lien qui fait le tour de l'anneau (C2 ↔ A1, ou passerelle C–A ↔ A1)
+      const left = x1<x2 ? [x1,y1] : [x2,y2], right = x1<x2 ? [x2,y2] : [x1,y1];
+      const lo=Math.min(left[1],right[1]), hi=Math.max(left[1],right[1]);
+      const d=`M${right[0]+W/2},${right[1]} C${1110},${right[1]} ${1110},${(lo+hi)/2} ${1105},${(lo+hi)/2} M${left[0]-W/2},${left[1]} C${12},${left[1]} ${12},${(lo+hi)/2} ${16},${(lo+hi)/2}`;
+      svgEl('path',{d,class:'link wrap'+(on?' on':'')},lg);
+    } else {
+      svgEl('path',{d:`M${x1},${y1-H/2} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2+H/2}`,class:'link'+(on?' on':'')},lg);
+    }
+  });
+  // nœuds
+  D.noeuds.forEach(n=>{
+    const [x,y]=pos(n); const g=svgEl('g',{class:'node',tabindex:0,role:'button'},svg);
+    const nm = tx(n.nom);
+    if(!nm) g.classList.add('empty');
+    if(set){ g.classList.add(set.has(n.id)?'on':'dim'); }
+    if(SEL===n.id) g.classList.add('sel');
+    const fill = n.passerelle ? `url(#g${n.voie})` : color(n);
+    const rx = n.palier==='pouvoir'?26:(n.palier==='racine'?24:10);
+    svgEl('rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx,fill:'#1d2029',stroke:fill,class:'box'},g);
+    svgEl('rect',{x:x-W/2+3,y:y-H/2+3,width:W-6,height:8,rx:4,fill,opacity:.9},g);
+    const lines = wrapText(nm || t(T.vide), 19);
+    lines.forEach((ln,i)=>{const e=svgEl('text',{x,y:y-8+i*15-(lines.length-1)*6,'text-anchor':'middle',class:'nm'},g);e.textContent=ln;});
+    const ty = n.type ? t(T.type[n.type]) : (n.passerelle ? t(T.passerelle) : (n.palier==='pouvoir'?t(T.type.pouvoir):'—'));
+    const m=svgEl('text',{x,y:y+22,'text-anchor':'middle',class:'meta'},g);m.textContent=ty;
+    const pp=svgEl('text',{x:x+W/2-8,y:y+H/2-7,'text-anchor':'end',class:'pp',fill}, g);
+    pp.textContent=(n.cout!=null?'💎'+n.cout+' · ':'')+(n.pp!=null?String(n.pp).replace('.',L==='fr'?',':'.'):'?')+' PP';
+    const idt=svgEl('text',{x:x-W/2+8,y:y+H/2-7,class:'meta'},g);idt.textContent=n.palier==='racine'?'':(D.voies[n.voie]&&tx(D.voies[n.voie])?n.voie+' · '+tx(D.voies[n.voie]):n.voie);
+    g.addEventListener('click',()=>{SEL=n.id;draw();detail();});
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'){SEL=n.id;draw();detail();}});
+  });
+}
+function detail(){
+  const a = document.getElementById('detail');
+  const n = byId[SEL];
+  if(!n){a.innerHTML=`<h2>${tx(D.classe)}</h2>`+['A','B','C'].map(b=>`<p><b style="color:${D.branches[b].couleur}">${b} · ${tx(D.branches[b])}</b><br>${L==='fr'?D.branches[b].style_fr:D.branches[b].style_en}</p>`).join('')+`<p class="vide">${t(T.clique)}</p>`;return;}
+  const pre = n.palier==='pouvoir' ? t(T.cond) : (n.prereq.length? n.prereq.map(p=>tx(byId[p].nom)||p.replace('tisseur-','')).join(t(T.ou)) : '—');
+  const eff = tx(n.effet);
+  a.innerHTML = `<h2>${tx(n.nom)||'<span class="vide">'+t(T.vide)+'</span>'}</h2>
+  <span class="tag">${t(T.palier[n.palier])}</span>${n.voie?`<span class="tag">${n.voie}</span>`:''}${n.type?`<span class="tag">${t(T.type[n.type])}</span>`:''}<span class="tag">${n.pp!=null?n.pp:'?'} PP (${t(T.cible)} ${n.cible})</span><span class="tag">${t(T.niv)} ${n.niveau}+</span>${n.cout!=null?`<span class="tag">💎 ${n.cout} ${L==='fr'?'Éclat'+(n.cout>1?'s':''):'Shard'+(n.cout>1?'s':'')}</span>`:''}
+  <p>${eff||'<span class="vide">'+t(T.vide)+'</span>'}</p>
+  ${n.note?`<p class="vide">${tx(n.note)}</p>`:''}
+  <p><b>${t(T.pre)}</b>${L==='fr'?' :':':'} ${pre}</p><p class="vide" style="font-size:12px">${n.id}</p>`;
+}
+function budget(){
+  const rows=['racine','lisiere','penombre','profondeurs','coeur','pouvoir'].map(p=>{
+    const ns=D.noeuds.filter(n=>n.palier===p); const f=ns.filter(n=>n.pp!=null);
+    const s=f.reduce((a,n)=>a+n.pp,0); const c=ns[0].cible; const avg=f.length? s/f.length : null;
+    const gap = avg==null?'':Math.round((avg-c)/c*100);
+    const fmt=v=>v==null?'—':(Math.round(v*100)/100).toString().replace('.',L==='fr'?',':'.');
+    return `<tr><td>${t(T.palier[p])}</td><td class="n">${f.length}/${ns.length}</td><td class="n">${fmt(f.length?s:null)}</td><td class="n">${fmt(c*ns.length)}</td><td class="n">${fmt(avg)}</td><td class="n ${gap===''?'':(Math.abs(gap)<=10?'ok':'warn')}">${gap===''?'—':(gap>0?'+':'')+gap+' %'}</td></tr>`;});
+  const h=(L==='fr'?T.col:T.colEn).map(c=>`<th>${c}</th>`).join('');
+  document.getElementById('budget').innerHTML=`<thead><tr>${h}</tr></thead><tbody>${rows.join('')}</tbody>`;
+}
+function legend(){
+  document.getElementById('legend').innerHTML=['A','B','C'].map(b=>`<span><i style="background:${D.branches[b].couleur}"></i>${b} · ${tx(D.branches[b])}</span>`).join('')+`<span>— ${L==='fr'?'lien d’accès':'access link'}</span><span>┅ ${L==='fr'?'lien qui fait le tour de l’anneau (C ↔ A)':'link wrapping round the ring (C ↔ A)'}</span>`;
+  const s=document.getElementById('type');
+  s.innerHTML=`<option value="">${t(T.aucun)}</option>`+(D.arbres_types||[]).map(a=>`<option value="${a.id}" ${a.id===TYPE?'selected':''}>${tx(a.nom)}</option>`).join('');
+}
+function i18n(){document.documentElement.lang=L;document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=e.dataset[L]);}
+function all(){i18n();legend();draw();detail();budget();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b));all();}));
+document.getElementById('type').addEventListener('change',e=>{TYPE=e.target.value;draw();});
+all();
+</script>
+</body>
+</html>
