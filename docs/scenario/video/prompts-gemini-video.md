@@ -39,7 +39,7 @@ Le plan 14 (les six peuples) est déjà fait avec Kling et n'a pas de prompt ici
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Vue d'en haut, à l'aube, d'une mer de brume nacrée et irisée qui s'étend jusqu'à l'horizon, parfaitement immobile : la même brume que sur la référence de la Lisière, avec ses reflets bleu ciel, rose et nacre. Quelques sommets de montagnes sombres et la cime de quelques grands arbres en dépassent, comme des îles. Ciel d'aube doux, rose et doré, lumière chaude et rasante. Aucun personnage, aucune construction. Ambiance calme, immense, émerveillée.
 ```
 
@@ -53,7 +53,7 @@ The image starts from a soft fade from black. Slow, smooth forward glide high ab
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Vue aérienne à l'aube, très haut au-dessus de vastes vallées entièrement remplies d'une mer de brume nacrée, la même brume que sur la référence de la Lisière. Seuls émergent quelques sommets de montagnes et la cime de grands arbres, comme des îles. Ciel d'aube rose et doré, quelques oiseaux minuscules au loin.
 ```
 
@@ -75,7 +75,7 @@ Slow, steady push-in at ground level toward the towering wall of mist. The wall 
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Le cabinet d'un savant éclairé à la bougie. Sur une longue table et au mur, côte à côte : un fragment de fresque peinte sur pierre, une tapisserie brodée colorée et une carte du ciel gravée dans le bronze. Chacune représente la brume nacrée à sa façon (une vague, un dragon de brume endormi, une spirale d'étoiles). Rayon de lumière dorée, poussière qui flotte. Aucun texte lisible.
 ```
 
@@ -89,7 +89,7 @@ Slow lateral dolly from left to right past the fresco, then the tapestry, then t
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Grand panorama fantasy. Au premier plan à gauche, de grands voiliers aux voiles blanches sur une mer bleue étincelante. Au centre, sur des pics rocheux, des maisons-nids rondes en bois et en plumes, d'où plane une silhouette ailée rousse (le peuple-oiseau de la référence, vu de loin). À droite, sur un sommet enneigé, un observatoire d'argent à coupole sous un ciel crépusculaire étoilé. Tout au fond, sur toute la largeur de l'horizon, la mer de brume nacrée.
 ```
 
@@ -103,7 +103,7 @@ Slow pan from left to right across the panorama. The sails of the ships fill wit
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Vue de dessus d'une vieille carte en parchemin dépliée sur une table en bois : rivières, petites villes, forêts et montagnes dessinées à l'encre brune et à l'aquarelle, et au milieu de grandes zones blanches, totalement vides, aux bords flous comme de la brume. Un lumignon de poche (celui de la référence) posé dans un coin éclaire la carte. Aucun texte lisible.
 ```
 
@@ -125,7 +125,7 @@ The three old-time explorers stand still, seen from behind. The one holding the 
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Gros plan, à ras de l'herbe, au pied du mur de brume de la Lisière : une longue corde (la même que celle de l'explorateur d'autrefois) sort de la brume et traîne sur l'herbe. Palette légèrement passée, comme une vieille gravure coloriée. Personne à l'image.
 ```
 
@@ -148,7 +148,7 @@ Slow aerial descent toward the meeting point of the two rivers. Small boats glid
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Pas de texte, pas de logo.
 La Colline des Sages de la référence. Sur un balcon fleuri d'une tour à coupole bleu nuit étoilée d'or, le mage de la référence (même visage, même robe de savant indigo), vu de trois quarts dos, bras croisés, regarde au loin, par-dessus le fleuve, la Colline des Savants et ses cheminées.
 ```
 
@@ -162,7 +162,7 @@ Slow orbit around the balcony, ending behind the mage as he looks across the riv
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Pas de texte, pas de logo.
 La Colline des Savants de la référence. Sur une terrasse d'atelier, l'ingénieure de la référence (même visage, cheveux roux dans un foulard vert, gilet de cuir, ceinture d'outils), vue de trois quarts dos, poings sur les hanches, regarde au loin, par-dessus le fleuve, la Colline des Sages et ses coupoles bleu nuit étoilées d'or.
 ```
 
@@ -176,7 +176,7 @@ Slow orbit around the terrace, ending behind the engineer as she looks across th
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
 L'atelier de la référence. Au centre, le mage et l'ingénieure de la référence (mêmes visages, mêmes tenues), côte à côte, penchés ensemble au-dessus de la sphère de verre et de laiton posée sur l'établi (même dessin que le Lumignon). Leurs visages sont attentifs, éclairés par en dessous. La sphère est encore éteinte, avec juste une petite étincelle dorée au centre.
 ```
 
@@ -190,7 +190,7 @@ Slow push-in on the sphere. A warm golden light ignites inside it and slowly gro
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
 L'atelier de la référence, plus large, rempli d'une brume nacrée qui traîne. Au centre, le Lumignon (même dessin que la référence) brille d'une lumière dorée et a dégagé autour de lui une grande bulle d'air clair et scintillant, où les couleurs de l'atelier sont vives.
 ```
 
@@ -204,7 +204,7 @@ Slow pull-back revealing the room. The golden light spreads like a soft wave, pu
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
 Une place de Lugdon au crépuscule (mêmes maisons de pierre claire et toits rouges que la référence). Une foule émerveillée, vue de dos, lève les bras vers le grand Lumignon de la référence (même dessin exact), qui flotte juste au-dessus des têtes et commence à monter. Sa lumière dorée éclaire les façades.
 ```
 
@@ -218,7 +218,7 @@ The great Lumignon rises slowly and floats higher above the crowd; the camera ti
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Pas de texte, pas de logo.
 Lugdon de nuit (même ville que la référence), vue depuis le fleuve entre les deux rives. Dans les clochers des deux côtés, de grandes cloches de bronze. Des gens sortent dans les rues et sur les ponts, la lumière chaude des portes ouvertes se répand sur les pavés. Ciel bleu profond étoilé qui se reflète dans les fleuves. Pas de bougies aux fenêtres, pas de feux d'artifice.
 ```
 
@@ -232,7 +232,7 @@ The bronze bells start swinging in the bell towers on both banks. Joyful people 
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Pas de texte, pas de logo.
 Tôt le matin, la grande porte de Lugdon (même pierre claire, mêmes toits rouges que la référence). Des messagers à cheval, sacoches en bandoulière et petits fanions, franchissent la porte. Devant eux, plusieurs routes partent dans des directions différentes à travers les collines vertes. Au fond, sur le fleuve, un grand voilier quitte le port.
 ```
 
@@ -246,7 +246,7 @@ The messengers gallop out through the gate and split onto the different roads. I
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Une grande salle de pierre aux hautes fenêtres, pleine de volontaires de tous les peuples, un peu flous. Au premier plan, vu de dos, un petit groupe mêlé d'Explorateurs (silhouettes et vêtements reconnaissables des références, sans voir les visages), chacun tenant un lumignon de poche allumé. Sur l'épaule de l'un d'eux, le hibou bleu de la référence, tourné vers nous.
 ```
 
@@ -260,7 +260,7 @@ Slow forward glide through the blurred crowd, settling just behind the small gro
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
 Une cour d'entraînement ensoleillée à l'heure dorée. Au fond, des Explorateurs vus de dos déroulent une carte vierge sur une table et allument des lumignons de poche (même dessin que la référence). Au premier plan, le lynx de nuit de la référence (pelage gris-bleu tacheté d'argent) marche dans la cour.
 ```
 
@@ -274,7 +274,7 @@ The lynx walks across the courtyard, then suddenly stops and pricks up its tufte
 
 **Prompt image** :
 ```text
-Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
+Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Le grand Lumignon flotte toujours, sans pied ni support. Pas de texte, pas de logo.
 La Lisière de la référence au crépuscule. Devant le mur de brume, un petit groupe d'Explorateurs vus de dos (silhouettes des références), chacun avec son lumignon de poche allumé. Au-dessus d'eux, le grand Lumignon de la référence (même dessin exact), encore éteint. Plus loin derrière, une foule attend sur la route pavée.
 ```
 
