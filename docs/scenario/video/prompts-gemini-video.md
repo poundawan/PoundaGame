@@ -88,8 +88,8 @@ l'ingénieure), **C7** (atelier), **C8** (explorateurs d'autrefois). Fichiers :
 
 ## Plan 09a — La Colline des Sages
 **Références** : `humain-v1.jpg`, C4, C6.
-**Image** : La Colline des Sages de la référence. Sur un balcon fleuri d'une tour à coupole bleu nuit étoilée d'or, le mage de la référence (même visage, même manteau indigo), vu de trois quarts dos, bras croisés, regarde au loin, par-dessus le fleuve, la Colline des Savants et ses cheminées.
-**Vidéo** : Slow orbit around the balcony, ending behind the mage as he looks across the river at the far hill. Small glowing blue butterflies of light drift around the towers, his long indigo coat moves in the breeze. He lifts his chin slightly, proud.
+**Image** : La Colline des Sages de la référence. Sur un balcon fleuri d'une tour à coupole bleu nuit étoilée d'or, le mage de la référence (même visage, même robe de savant indigo), vu de trois quarts dos, bras croisés, regarde au loin, par-dessus le fleuve, la Colline des Savants et ses cheminées.
+**Vidéo** : Slow orbit around the balcony, ending behind the mage as he looks across the river at the far hill. Small glowing blue butterflies of light drift around the towers, his long indigo scholar robe and stole move in the breeze. He lifts his chin slightly, proud.
 
 ## Plan 09b — La Colline des Savants
 **Références** : `humain-v1.jpg`, C5, C6.
