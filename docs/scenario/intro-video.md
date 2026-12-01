@@ -40,6 +40,44 @@ hermine-v2, herisson, loir).
 | 15 | « Beaucoup se sont présentés… Vous en faites partie. » | 9 s | Une grande salle pleine de volontaires ; la caméra traverse la foule et s'arrête sur un petit groupe mêlé (plusieurs peuples), chacun tenant une lanterne-balise allumée ; un familier à leurs pieds lève les yeux. | races + `familier-hibou-v2.jpg`, `familier-hermine-v2.jpg` |
 | 16 | « Les jours suivants passent comme un rêve… Le départ est pour ce soir. » | 18 s | Montage doux : apprendre à lire une carte vide, allumer un lumignon de poche, un lynx qui s'arrête et dresse l'oreille ; puis, au crépuscule, le grand Lumignon s'allume au-dessus de la porte de la ville, face au mur de brume de la Lisière. Fondu au noir. | races + `familier-lynx-v1.jpg` |
 
+## Calage sur la narration (prise 1, 2 min 28)
+
+La voix démarre à **2,0 s** (le plan 1 s'ouvre en silence). Temps ci-dessous = temps dans la vidéo.
+Minutage tiré de la transcription mot à mot de la prise 1 (`video/phrases.tsv`).
+
+| Plan | Début | Fin | Durée | Clip(s) Kling 2.5 Turbo à générer |
+|---|---|---|---|---|
+| 1 | 0,0 | 4,4 | 4,4 s | ✅ fait (5 s) |
+| 2 | 4,4 | 11,9 | 7,5 s | 1 × 10 s |
+| 3 | 11,9 | 21,2 | 9,3 s | 1 × 10 s |
+| 4 | 21,2 | 27,4 | 6,2 s | 1 × 10 s |
+| 5 | 27,4 | 37,8 | 10,4 s | 1 × 10 s, ou 3 × 5 s (navires, nids, observatoire) |
+| 6 | 37,8 | 41,7 | 3,9 s | 1 × 5 s |
+| 7 | 41,7 | 53,5 | 11,8 s | 1 × 10 s + 1 × 5 s |
+| 8 | 53,5 | 56,9 | 3,4 s | 1 × 5 s |
+| 9 | 56,9 | 68,9 | 12,0 s | 2 × 10 s (les deux collines) |
+| 10 | 68,9 | 83,2 | 14,3 s | 1 × 10 s + 1 × 5 s |
+| 11 | 83,2 | 86,1 | 2,9 s | 1 × 5 s |
+| 12 | 86,1 | 92,3 | 6,2 s | 1 × 10 s |
+| 13 | 92,3 | 102,4 | 10,1 s | 1 × 10 s |
+| 14 | 102,4 | 124,4 | 22,0 s | 6 × 5 s, un par peuple, ≈ 3,7 s gardées chacun |
+| 15 | 124,4 | 130,9 | 6,5 s | 1 × 10 s |
+| 16 | 130,9 | 152,0 | 21,1 s | 2 × 10 s |
+
+**Plan 14** : chaque clip part de l'illustration du peuple, mise au format 16:9 sans
+retouche du personnage (`video/depart/*-16x9.jpg`, fond de brume prolongé sur les côtés).
+L'essai fait directement à partir de `mah-v2.jpg` (format portrait) est à refaire avec
+`mah-v2-16x9.jpg`.
+
+## Texte à l'écran
+
+- Le texte lu s'affiche en bas de l'image, **mot à mot au rythme de la voix**, une phrase
+  à la fois (deux lignes au plus), puis s'efface en douceur.
+- Fichier de sous-titres : `video/intro-sous-titres.ass`, généré par
+  `python3 video/make_ass.py <police> 2.0` à partir de `video/phrases.tsv`.
+- Police : à choisir parmi l'aperçu `apercu-polices-intro.png` (polices libres, licence OFL).
+  Texte doré chaud, contour violet sombre pour rester lisible sur la brume claire.
+
 ## Notes de production
 
 - Le plan 16 se termine sur la Lisière : la mission 1 enchaîne avec « Ce soir, toute la ville
