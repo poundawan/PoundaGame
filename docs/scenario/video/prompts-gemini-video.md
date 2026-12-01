@@ -15,11 +15,14 @@ mouvement en anglais. Les prompts image restent en français, comme pour les peu
 
 **Références** (dans `docs/illustrations/gemini/`) : `humain-v1.jpg` = style ; les images de la
 [charte visuelle](charte-visuelle.md) sont notées **C1** (Lumignon), **C2** (Lisière),
-**C3** (Lugdon), **C4** (Colline des Sages), **C5** (Colline des Savants), **C6** (mage et
-ingénieur), **C7** (atelier), **C8** (explorateurs d'autrefois).
+**C3** (Lugdon), **C4** (Colline des Sages), **C5** (Colline des Savants), **C6** (le mage et
+l'ingénieure), **C7** (atelier), **C8** (explorateurs d'autrefois). Fichiers :
+`charte-c1-lumignon.jpg`, `charte-c2-lisiere.jpg`, `charte-c3-lugdon.jpg`,
+`charte-c4-colline-des-sages.jpg`, `charte-c5-colline-des-savants.jpg`,
+`charte-c8-explorateurs-autrefois.jpg` (toujours prendre la dernière version validée).
 
 **Début commun à tous les prompts image** (à coller avant chaque prompt « Image ») :
-> Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Pas de texte, pas de logo.
+> Illustration de décor pour un jeu de société fantasy familial (dès 10 ans), format 16:9. Reprends exactement le style des images de référence jointes : peinture numérique lumineuse et colorée, contours doux, textures légères, rendu proche des illustrations de jeux de plateau modernes. Garde exactement le dessin des lieux, objets et personnages des références. Brume nacrée et irisée (reflets bleu ciel, rose, nacre), jamais de brouillard noir ; lumière dorée et chaude. Sur la Colline des Sages, les coupoles sont toujours bleu nuit constellées d'étoiles dorées (comme C4). Le grand Lumignon flotte toujours, sans pied ni support (comme C1). Pas de texte, pas de logo.
 
 **Fin commune à tous les prompts vidéo** (à coller après chaque prompt « Vidéo ») :
 > Keep exactly the painted style, colors, characters and design of the start image; do not add new characters or objects. Slow, smooth, cinematic motion, one single continuous shot, no cuts. No text, letters or subtitles on screen. Gentle ambient sound only, no music, no voices.
@@ -85,17 +88,17 @@ ingénieur), **C7** (atelier), **C8** (explorateurs d'autrefois).
 
 ## Plan 09a — La Colline des Sages
 **Références** : `humain-v1.jpg`, C4, C6.
-**Image** : La Colline des Sages de la référence. Sur un balcon fleuri d'une tour à coupole bleue, la mage de la référence (même visage, même robe indigo), vue de trois quarts dos, bras croisés, regarde au loin, par-dessus le fleuve, la Colline des Savants et ses cheminées.
-**Vidéo** : Slow orbit around the balcony, ending behind the mage as she looks across the river at the far hill. Small pale-blue magic lights drift around the towers, her indigo robe and stole move in the breeze. She lifts her chin slightly, proud.
+**Image** : La Colline des Sages de la référence. Sur un balcon fleuri d'une tour à coupole bleu nuit étoilée d'or, le mage de la référence (même visage, même manteau indigo), vu de trois quarts dos, bras croisés, regarde au loin, par-dessus le fleuve, la Colline des Savants et ses cheminées.
+**Vidéo** : Slow orbit around the balcony, ending behind the mage as he looks across the river at the far hill. Small glowing blue butterflies of light drift around the towers, his long indigo coat moves in the breeze. He lifts his chin slightly, proud.
 
 ## Plan 09b — La Colline des Savants
 **Références** : `humain-v1.jpg`, C5, C6.
-**Image** : La Colline des Savants de la référence. Sur une terrasse d'atelier, l'ingénieur de la référence (même visage, barbe rousse, tablier de cuir, lunettes de laiton sur le front), vu de trois quarts dos, poings sur les hanches, regarde au loin, par-dessus le fleuve, la Colline des Sages et ses tours bleues.
-**Vidéo** : Slow orbit around the terrace, ending behind the engineer as he looks across the river at the far hill. Brass gears turn on the facades, chimneys puff white steam, a small crane lifts a crate. He shakes his head slightly, skeptical, then scratches his beard.
+**Image** : La Colline des Savants de la référence. Sur une terrasse d'atelier, l'ingénieure de la référence (même visage, cheveux roux dans un foulard vert, gilet de cuir, ceinture d'outils), vue de trois quarts dos, poings sur les hanches, regarde au loin, par-dessus le fleuve, la Colline des Sages et ses coupoles bleu nuit étoilées d'or.
+**Vidéo** : Slow orbit around the terrace, ending behind the engineer as she looks across the river at the far hill. Brass gears turn on the facades, chimneys puff white steam, a small crane lifts a crate. She shakes her head slightly with a skeptical half-smile and tucks a red curl back under her scarf.
 
 ## Plan 10a — L'invention du Lumignon
 **Références** : `humain-v1.jpg`, C1, C6, C7.
-**Image** : L'atelier de la référence. Au centre, la mage et l'ingénieur de la référence, côte à côte, penchés ensemble au-dessus de la sphère de verre et de laiton posée sur l'établi (même dessin que le Lumignon). Leurs visages sont attentifs, éclairés par en dessous. La sphère est encore éteinte, avec juste une petite étincelle dorée au centre.
+**Image** : L'atelier de la référence. Au centre, le mage et l'ingénieure de la référence (mêmes visages, mêmes tenues), côte à côte, penchés ensemble au-dessus de la sphère de verre et de laiton posée sur l'établi (même dessin que le Lumignon). Leurs visages sont attentifs, éclairés par en dessous. La sphère est encore éteinte, avec juste une petite étincelle dorée au centre.
 **Vidéo** : Slow push-in on the sphere. A warm golden light ignites inside it and slowly grows; the air around begins to sparkle with tiny golden motes; the faces of the mage and the engineer light up with wonder, they glance at each other and smile.
 
 ## Plan 10b — On voit, et on respire
