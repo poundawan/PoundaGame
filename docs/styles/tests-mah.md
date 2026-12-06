@@ -1,6 +1,6 @@
 # Tests de style graphique : l'héroïne mah
 
-> But : trouver l'identité visuelle propre au jeu. On teste 14 styles sur le même personnage,
+> But : trouver l'identité visuelle propre au jeu. On teste 15 styles sur le même personnage,
 > l'héroïne mah, puis on compare.
 
 ## Mode d'emploi (Gemini)
@@ -43,6 +43,7 @@ Noter chaque style de 1 à 3 sur :
 | 12. Miniature persane | | | | | | | |
 | 13. Gouache de livre jeunesse | | | | | | | |
 | 14. Figurine peinte (3D) | | | | | | | |
+| 15. Comics animé façon Spider-Verse | | | | | | | |
 
 ---
 
@@ -220,4 +221,18 @@ Style : photographie en studio d'une figurine de jeu de plateau en résine d'env
 Personnage : une jeune femme d'environ 25 ans, très belle, d'une beauté élégante et digne, inspirée de la Perse ancienne. Signe distinctif très visible : sa peau est d'un orange safran vif et uniforme, nettement non humaine, plus cuivrée sur les joues, les paupières et le bout des doigts. Grands yeux en amande presque noirs, soulignés de khôl, regard fier avec une pointe de mélancolie. Longs cheveux noirs ondulés, libres, sans foulard, avec quelques fines mèches blanches. Tenue neuve et soignée (aucune usure) en bleu lapis-lazuli, rouge grenade, turquoise et or : longue tunique fendue rouge grenade brodée de motifs persans dorés, large ceinture d'étoffe turquoise brodée d'or, manteau d'expédition ouvert bleu lapis bordé d'un galon doré, manches retroussées, pantalon de voyage ivoire, ceintures de cuir fauve à pochettes, bottes de marche lacées brun-rouge. Bijoux en or : quelques bagues fines et un petit pendentif contenant des filaments d'épice rouge. Sacoche en cuir en bandoulière d'où dépassent des cartes roulées. À la main, une lanterne-balise en laiton et verre, allumée, qui diffuse une lumière dorée chaude. Allure de noble exilée, courageuse et déterminée.
 
 Cadrage : figurine en pied, de trois quarts, posée sur une table, fond flou clair et nacré. Pas de texte, pas de logo, pas de signature.
+```
+
+### 15. Comics animé façon Spider-Verse
+
+> Comme pour Arcane, on décrit les traits du style sans citer le film.
+
+```text
+Illustration de personnage pour un jeu de société fantasy familial (dès 10 ans).
+
+Style : image d'animation qui imite une page de comics imprimée et la pousse à l'extrême. Rendu 3D peint à la main, recouvert de techniques d'impression : trames de points (points Ben-Day) dans les ombres et les dégradés, hachures encrées dessinées à la main sur le visage et les plis, contours noirs épais et irréguliers. Léger décalage des couleurs d'impression sur les bords (effet de mauvais repérage cyan, magenta, jaune), sans brouiller le visage. Couleurs très saturées, contrastes forts, aplats graphiques. Le halo de la lanterne est fait de cercles de trame dorés et de traits de lumière dessinés. Quelques éclats graphiques et formes géométriques flottent autour d'elle, comme des fragments de brume colorée. Énergique, moderne et joyeux, pas sombre.
+
+Personnage : une jeune femme d'environ 25 ans, très belle, d'une beauté élégante et digne, inspirée de la Perse ancienne. Signe distinctif très visible : sa peau est d'un orange safran vif et uniforme, nettement non humaine, plus cuivrée sur les joues, les paupières et le bout des doigts. Grands yeux en amande presque noirs, soulignés de khôl, regard fier avec une pointe de mélancolie. Longs cheveux noirs ondulés, libres, sans foulard, avec quelques fines mèches blanches. Tenue neuve et soignée (aucune usure) en bleu lapis-lazuli, rouge grenade, turquoise et or : longue tunique fendue rouge grenade brodée de motifs persans dorés, large ceinture d'étoffe turquoise brodée d'or, manteau d'expédition ouvert bleu lapis bordé d'un galon doré, manches retroussées, pantalon de voyage ivoire, ceintures de cuir fauve à pochettes, bottes de marche lacées brun-rouge. Bijoux en or : quelques bagues fines et un petit pendentif contenant des filaments d'épice rouge. Sacoche en cuir en bandoulière d'où dépassent des cartes roulées. À la main, une lanterne-balise en laiton et verre, allumée, qui diffuse une lumière dorée chaude. Allure de noble exilée, courageuse et déterminée.
+
+Cadrage : personnage en pied, de trois quarts, pose dynamique, sur un fond clair de brume nacrée traité en trames de points pastel. Pas de texte, pas de bulles, pas d'onomatopées, pas de logo, pas de signature.
 ```
