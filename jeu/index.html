@@ -880,7 +880,7 @@ function aiExploreStep(){
  const avgE=hs.reduce((a,h)=>a+h.e/h.e0,0)/hs.length;
  const hurtG=hs.some((h)=>h.pv<=0.5*h.pv0)||hs.reduce((a,h)=>a+h.pv/h.pv0,0)/hs.length<0.7;const reserve=(G.tile==='t5'||G.tile==='t6')?(TUNE.resB??11):(TUNE.resA??15);
  if((avgE<0.6||hurtG)&&G.charge>reserve&&(G.aiRest||0)<(TUNE.restCap??4)){G.aiRest=(G.aiRest||0)+1;rest();return;}
- let dir=ex[0];if(ex.length>1){const ok=SIM.forceRoute?SIM.forceRoute==='detour':(hs.length>=4&&hs.every((h)=>h.pv>=0.6*h.pv0)&&G.charge>=18);dir=ok?'E':'N';log(ok?'Le groupe se sent fort : il prend le détour par la champignonnière.':'Le groupe préfère le raccourci par la saulaie.','story');}
+ let dir=ex[0];if(ex.length>1){const ok=SIM.forceRoute?SIM.forceRoute==='detour':(hs.length>=2&&hs.every((h)=>h.pv>=0.6*h.pv0)&&G.charge>=18);dir=ok?'E':'N';log(ok?'Le groupe se sent fort : il prend le détour par la champignonnière.':'Le groupe préfère le raccourci par la saulaie.','story');}
  G.aiRest=0;advance(dir);}
 function aiStep(){if(!G||G.over)return false;
  if(G.mode==='combat'){const h=curHero();if(h&&h.id!==SIM.lastHero){SIM.lastHero=h.id;h.aiMoved=false;}aiCombatStep();}else aiExploreStep();
@@ -999,7 +999,7 @@ function showSetup(){
  let rows='';for(let i=0;i<5;i++){const d0=def[i];rows+=`<div class="srow" id="row${i}"><input id="nm${i}" value="${d0[0]}" maxlength="14" aria-label="Nom du héros ${i+1}"><select id="ra${i}" aria-label="Race">${opt(races,RACES,d0[1])}</select><select id="cl${i}" aria-label="Classe">${opt(cls,CLASSES,d0[2])}</select><select id="fa${i}" aria-label="Familier">${opt(fams,FAMS,d0[3])}</select></div>`;}
  $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.3 : les règles figées de la bible, les talents de race et la Brume, les dés lancés automatiquement.</p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">La Brume <select id="bm" style="width:auto"><option value="auto">jouée par l’appli</option><option value="joueur">jouée par un joueur</option></select></label><p class="hint" id="bmh"></p>
- <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4,5].map((n)=>`<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4,5].map((n)=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label>
  <div class="setup">${rows}</div><p class="hint">Chaque héros a une race différente. À 2 héros : +1 aux dégâts et +3 PV chacun. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="go">Entrer dans le Voile</button><button type="button" class="btn" id="simfull">Simuler la partie<small>l’IA joue, tu regardes tout</small></button><button type="button" class="btn" id="simfast">Simulation rapide<small>résultat et résumé, puis replay</small></button><label class="btn" for="rpfile" style="cursor:pointer">Ouvrir un replay<small>fichier .json téléchargé</small></label><input type="file" id="rpfile" accept=".json,application/json" hidden></div><p class="hint" id="rperr"></p>`;
  $('overlay').hidden=false;

@@ -3,12 +3,13 @@
 Jeu de société hybride **JdR × plateau** en univers fantasy, accompagné d'une application
 qui sert de **Maître du Jeu autonome** (ou d'assistant pour un MJ incarné).
 
-- 1 à 6 joueurs · dès 10 ans · ~1 h par scénario
+- 2 joueurs en coopération (un joueur seul mène les 2 héros) · dès 10 ans · ~1 h par scénario
 - Plateau modulaire en tuiles, cartes, figurines, dés polyédriques (d4 → d20)
 
 ## Documentation
 
 - [Document de concept](docs/concept.md)
+- [Le jeu à deux : recentrage](docs/duo.md)
 - [La Brume jouée (règles de travail)](docs/brume.md)
 - [Arbres de progression : le cadre commun](docs/progression.md)
 - [Simulations des arbres de progression](docs/simulations-arbres.md)

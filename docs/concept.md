@@ -1,6 +1,8 @@
 # Document de concept — *Les Lanterniers* (titre provisoire)
 
-> Version 0.3 (1er décembre 2026). L'univers est choisi : **le Voile**. Ce document résume le jeu
+> Version 0.4 (7 décembre 2026). L'univers est choisi : **le Voile**. Le jeu est recentré sur
+> **2 joueurs en coopération** : voir [duo.md](duo.md), qui prime sur ce document en cas de désaccord.
+> Ce document résume le jeu
 > tel qu'il est décidé aujourd'hui. Le détail vit dans la bible en ligne (tableau de bord) et dans
 > les documents liés ci-dessous. En cas de désaccord, la bible et les règles figées de la mission 1 priment.
 
@@ -29,7 +31,7 @@ pas un brouillard noir ; révéler une tuile lui rend ses couleurs. Pas de viole
 
 | Critère | Choix |
 |---|---|
-| Joueurs | 1 à 6, coopératif. Un joueur peut aussi incarner **la Brume** (le rôle adverse) |
+| Joueurs | **2 héros, coopératif** ; un joueur seul joue les 2 héros. Variante non prioritaire : un 3e joueur incarne **la Brume** (le rôle adverse) |
 | Âge | 10 ans et plus |
 | Durée | Environ 1 h par mission, missions enchaînées en campagne |
 | Matériel | Tuiles carrées de 8 × 8 cases, cartes, figurines, dés d4 à d20 |
@@ -62,12 +64,14 @@ pas un brouillard noir ; révéler une tuile lui rend ses couleurs. Pas de viole
 - Hors de toute lumière, on perd 1 Souffle par tour ; à 0, c'est la torpeur.
 
 ### Héros à terre
-- Pas de mort définitive : il reste à terre jusqu'à la fin de la mission, revient à la suivante,
-  et ne touche pas le bonus d'XP de mission.
+- Pas de mort définitive. À deux, le partenaire peut **relever** un héros à terre (2 actions sur une
+  case voisine, il revient à la moitié de ses PV). Si les deux sont à terre, la mission échoue.
+  Détails et chiffres à tester : [duo.md](duo.md) §3.
 
 ## 4. Les héros
 
-Le joueur choisit librement sa **race**, sa **classe** et son **familier**. Tout passe par la magie ;
+Le joueur choisit librement sa **race**, sa **classe** et son **familier**. Chaque classe doit
+pouvoir tenir seule : toutes les paires de classes doivent pouvoir réussir une mission ([duo.md](duo.md) §4). Tout passe par la magie ;
 les éléments ne sont qu'une saveur de l'Élémentaliste.
 
 ### 6 races (un talent chacune, utilisé quand le joueur le veut)
@@ -100,7 +104,8 @@ et **un atout** (1 fois par combat, sans action). Il partage la case de son hér
 
 ## 5. La Brume, le rôle adverse
 
-La Brume est jouée **par l'appli** (mode auto) ou **par un joueur**, avec les mêmes règles :
+La Brume est jouée **par l'appli** (mode normal) ou, en variante non prioritaire, **par un joueur**,
+avec les mêmes règles :
 5 points d'invocation par combat, cumulables (créature normale 1, élite 3, boss 5),
 3 événements d'exploration par mission, et son propre XP et arbre de progression.
 Détails : [brume.md](brume.md).
@@ -133,8 +138,7 @@ Détails : [brume.md](brume.md).
 
 - **MJ autonome** : narration (lecture à voix haute possible), pose des tuiles et des figurines,
   comportement des créatures, suivi de la lumière, des PV et des objectifs, sauvegarde de campagne.
-- **Adaptation au groupe** : avec plus de héros, les créatures deviennent plus fortes plutôt que
-  plus nombreuses.
+- **Jeu à deux** : rencontres équilibrées pour 2 héros ; en solo, le joueur mène les deux héros.
 - **Brume jouée par un joueur** : il est le seul à voir l'écran et saisit les actions des Explorateurs.
 - **Mode MJ incarné** : plus tard.
 - **Technique prévue** : application web utilisable hors ligne, en TypeScript, scénarios en
@@ -156,6 +160,7 @@ Textes : [scenario/mission1.md](scenario/mission1.md) ; tuiles : [tuiles/mission
 2. ✅ Règles de base (livret v0.1, règles figées de la mission 1)
 3. 🔄 Premier scénario : textes et tuiles faits ; cartes et versos à faire
 4. ✅ Simulation jouable de la mission 1, avec la Brume et les talents de race
+4 bis. 🔄 Recentrage sur 2 joueurs en coopération ([duo.md](duo.md))
 5. 🔄 Progression : cadre et 6 arbres v0.1 faits ; équilibrage, coût des pouvoirs et paliers de race à finir
 6. ⬜ Matériel à imprimer pour tester à table
 7. ⬜ Prototype de l'application
@@ -166,8 +171,9 @@ Textes : [scenario/mission1.md](scenario/mission1.md) ; tuiles : [tuiles/mission
 
 - **Noms** : titre du jeu, nom du monde, peuple-oiseau, Loutres, Rempart, Passe-Ombre.
 - **But du jeu et durée de vie** : que devient la campagne si l'on peut faire reculer le Voile ?
-- **Jouer de 1 à 6** : un ou deux héros en solo ; la mission 1 se joue aujourd'hui de 2 à 5 héros.
-- **Brume** : faut-il faire varier ses points selon le nombre d'Explorateurs ? Son XP selon la profondeur ?
+- **Jeu à deux** : héros relevés, combinaisons en duo, autonomie des classes, rôle des familiers
+  (voir [duo.md](duo.md)).
+- **Brume** : son XP selon la profondeur ? (Son budget est désormais fixé pour 2 héros.)
 - **Équilibrage des arbres** : Rempart trop faible, Élémentaliste trop fort à haut niveau,
   pouvoirs trop chers (voir [simulations-arbres.md](simulations-arbres.md)).
 - **Le Souffle** : lui donner un vrai rôle dans les missions suivantes (zones d'ombre, brume très épaisse).

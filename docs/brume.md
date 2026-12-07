@@ -1,6 +1,10 @@
 # La Brume jouée — règles de travail (v0.1)
 
 > Règles codées dans la mission 1 jouable (`jeu/index.html`, v0.3). Les chiffres sont à confirmer par les tests.
+>
+> **7 décembre 2026 : le jeu est recentré sur 2 joueurs en coopération** ([duo.md](duo.md)).
+> La Brume jouée par l'appli devient le mode normal ; la Brume jouée par un joueur reste une
+> **variante non prioritaire**, et son arbre (§7) est mis en attente. Budget à refixer pour 2 héros.
 
 ## 1. Le rôle
 
@@ -109,6 +113,6 @@ valent 1 point par combat au plus. La Brume appartient à la campagne, pas au jo
 
 ## 9. Questions ouvertes
 
-- Le nombre de points par combat variera-t-il avec le nombre d'Explorateurs ? À fixer par les tests.
+- Le budget de points par combat est désormais fixé pour 2 héros : 4 points proposés, à tester ([duo.md](duo.md) §8).
 
 Nom retenu pour le rôle : **la Brume** (le « Voile » reste le nom des lieux).
