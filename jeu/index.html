@@ -253,7 +253,7 @@ function roll(score,label){const r=d(20);const ok=r===1||(r!==20&&r<=score);log(
 /* ================= Mise en place ================= */
 function newGame(cfg,bmode){
  const n=cfg.length;
- G={tile:'t1',from:null,mode:'explore',round:0,charge:(TUNE.start??34),log:[],units:[],order:[],turn:0,acts:0,sel:null,pending:null,deck:shuffle(DECK0.slice()),searched:{},flowers:0,
+ G={tile:'t1',from:null,mode:'explore',round:0,charge:(TUNE.start??33),log:[],units:[],order:[],turn:0,acts:0,sel:null,pending:null,deck:shuffle(DECK0.slice()),searched:{},flowers:0,
   armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,rapport:{eau:false,borne:false,lumiere:false,predateur:false},stats:{tiles:[],fights:[],kills:{},items:[],secrets:0,talents:{}},phase:0,revel:[],lastFail:null,offer:null,
   brume:{mode:bmode==='joueur'?'joueur':'auto',pts:0,gained:0,spent:0,ev:(TUNE.bEv??3),evT:{}},bphase:null,roots:null,thick:false,canDive:false};
  cfg.forEach((h,i)=>{const C=CLASSES[h.cls];const duo=n===2;
@@ -731,7 +731,7 @@ function clickCell(x,y){
 /* ================= Rendu ================= */
 function render(){
  if(!G||SIM.silent)return;
- $('lfill').style.width=Math.max(0,Math.min(100,G.charge/(TUNE.start??34)*100))+'%';$('lnum').textContent=Math.max(0,G.charge);
+ $('lfill').style.width=Math.max(0,Math.min(100,G.charge/(TUNE.start??33)*100))+'%';$('lnum').textContent=Math.max(0,G.charge);
  $('mode').textContent=G.mode==='combat'?`Combat · round ${G.round}`:'Exploration';
  const T=tile();$('tilename').textContent=T.name;$('tilerole').textContent=T.role+(T.brume?' · −1 charge':'');
  drawBoard();drawBrume();drawActive();drawRoster();drawFoes();

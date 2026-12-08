@@ -1,6 +1,6 @@
-# Simulations du jeu à deux — mission 1 (v1 à v5, 2026-12-08)
+# Simulations du jeu à deux — mission 1 (v1 à v6, 2026-12-08)
 
-> **La v5 (§10) est le réglage actuel du jeu.** Les versions précédentes restent pour mémoire. Les versions précédentes restent pour mémoire.
+> **La v6 (§11) est le réglage actuel du jeu.** Les versions précédentes restent pour mémoire. Les versions précédentes restent pour mémoire.
 
 > Script : [`tools/simulation/duo.js`](../tools/simulation/duo.js) (résultats bruts : `duo_resultats.json`).
 > Règles testées : celles de [duo.md](duo.md), codées dans `jeu/index.html`.
@@ -295,3 +295,21 @@ marchant. Ce qui lui manquait, ce sont les dégâts.
   (charges du Lumignon ou PV des créatures).
 - Le Rempart redevient la classe la plus basse (81 %), ses paires avec l'Élémentaliste, le Tisseur et
   le Lamesort sont à 76-78 %.
+
+## 11. v6 : réglage commun de la difficulté
+
+La v5 donnait 84 % pour une cible d'environ 82 %. Le Rempart n'est pas modifié (décision du 2026-12-08).
+
+| Réglage (300 parties par paire et par chemin) | Mission | Classes |
+|---|---|---|
+| **33 charges au départ** (retenu) | **82 %** | 78 à 85 % |
+| 32 charges | 80 % | 75 à 84 % |
+| Créatures PV ×1,5 | 78 % | 75 à 79 % |
+
+### Résultat v6 (500 parties par paire et par chemin, 15 000 parties)
+
+- **Victoire 83 %** (raccourci 81 %, détour 85 %). Échecs : lanterne 10 %, héros 7 %. Un héros passe
+  sous 25 % de ses PV dans 44 % des parties.
+- **Paires** : de 75 % (Rempart + Lamesort) à 90 % (Lamesort + Pisteur), toutes dans la cible.
+- **Classes** : Rempart 79 %, Tisseur 83 %, Lamesort 83 %, Élémentaliste 83 %, Passe-Ombre 84 %, Pisteur 86 %.
+- **Races** : 82 à 84 %. **Familiers** : de 80 % (Hérisson) à 87 % (Hermine).

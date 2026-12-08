@@ -150,7 +150,7 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
 
 - **Créatures plus dures** (v2, simulée) : +2 en attaque, dés de dégâts d'un cran au-dessus
   (Chenille d6, Phalène d6, Cracheur d6, Blaireau d10, Langue du Lumivore d8), PV ×1,4 par rapport à la
-  colonne « 2 héros » du bestiaire. Le Lumignon part avec **34 charges**.
+  colonne « 2 héros » du bestiaire. Le Lumignon part avec **33 charges**.
 - **Brume** : budget fixé pour 2 héros. On part de **4 points par combat** *(à tester)* ; la question
   du budget selon le nombre d'Explorateurs disparaît.
 - **Créatures** : peu de créatures, chacune plus intéressante. Les essaims (5 Chenilles au Chaos de
