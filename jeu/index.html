@@ -404,8 +404,8 @@ function castSpell(h,sid,tgt){
  else if(sid==='decharge'){heroAttack(h,tgt,4,'Décharge');const o=alive('c').filter((u)=>u!==tgt&&dist(u,tgt)<=2).sort((a,b)=>dist(a,tgt)-dist(b,tgt))[0];if(o){log('L’éclair rebondit…','');heroAttack(h,o,4,'Rebond');}}
  else if(sid==='gravillons'){const[x,y]=tgt;const hit=new Set();[[x,y],[x+1,y],[x,y+1],[x+1,y+1]].forEach(([a,b])=>{const u=unitAt(a,b);if(u&&u.side==='c')hit.add(u);});
    if(!hit.size)log('Les gravillons ne touchent personne.','');[...hit].forEach((u)=>heroAttack(h,u,4,'Gravillons'));}
- else if(sid==='pasombre'){h.x=tgt[0];h.y=tgt[1];log(`${h.name} disparaît dans une ombre et réapparaît plus loin.`,'');}
- else if(sid==='echange'){if(tgt.side==='c'&&!roll(attackScore(h,tgt),'Échange d’ombres sur '+tgt.name)){}else{const x=h.x,y=h.y;h.x=tgt.x;h.y=tgt.y;tgt.x=x;tgt.y=y;log(`${h.name} échange sa place avec ${tgt.name}.`,'');}}
+ else if(sid==='pasombre'){h.x=tgt[0];h.y=tgt[1];h.aiMoved=true;h.moved=true;log(`${h.name} disparaît dans une ombre et réapparaît plus loin.`,'');}
+ else if(sid==='echange'){h.aiMoved=true;h.moved=true;if(tgt.side==='c'&&!roll(attackScore(h,tgt),'Échange d’ombres sur '+tgt.name)){}else{const x=h.x,y=h.y;h.x=tgt.x;h.y=tgt.y;tgt.x=x;tgt.y=y;log(`${h.name} échange sa place avec ${tgt.name}.`,'');}}
  else heroAttack(h,tgt,S.d,S.n);
  afterAction();}
 function famMission(h,tgt){if(!(DUO.fam()&&DUO.famFree()))G.acts--;h.famRound=G.round;const F=h.fam;
@@ -925,18 +925,18 @@ function poCell(h,want){ // case libre à 4 cases ou moins, à distance « want 
  let best=null,bv=1e9;freeCells((x,y)=>Math.abs(x-h.x)+Math.abs(y-h.y)<=4&&!(x===h.x&&y===h.y)).forEach(([x,y])=>{const p={x,y};
   if(cs.some((c)=>dist(p,c)<=1&&c.kind!=='vesse'))return;const dt=want?dist(p,want):Math.min(...cs.map((c)=>dist(p,c)));if(dt>2)return;
   const v=(2-dt)*3+(cell(x,y)==='F'?-1:0)+Math.abs(x-h.x)*0.01;if(v<bv){bv=v;best=[x,y];}});return best;}
-function aiOmbre(h){
+function aiOmbre(h){if(h.aiMoved)return false;
  const cs=alive('c').filter((c)=>!(c.kind==='lumivore'&&G.diving));if(!cs.length)return false;
  const st=(G.stats.po=G.stats.po||{echange:0,fuite:0,approche:0});
  // 1. Échange : sortir le partenaire blessé du contact
  const p=alive('h').find((u)=>u!==h);
- if(!(TUNE.poNo1??true)&&p&&h.e>=1&&h.poSwap!==G.round&&dist(h,p)<=4&&p.pv/p.pv0<=0.4&&h.pv/h.pv0>=p.pv/p.pv0+0.25&&cs.some((c)=>dist(c,p)===1&&c.att>0)){
+ if(!(TUNE.poNo1??true)&&p&&h.e>=SP.echange.c&&h.poSwap!==G.round&&dist(h,p)<=4&&p.pv/p.pv0<=0.4&&h.pv/h.pv0>=p.pv/p.pv0+0.25&&cs.some((c)=>dist(c,p)===1&&c.att>0)){
   h.poSwap=G.round;st.echange++;castSpell(h,'echange',p);return true;}
  // 2. Pas d'ombre : fuir quand il est entouré ou blessé au contact, en gardant de quoi frapper
  const adj=cs.filter((c)=>dist(c,h)===1&&c.att>0).length;
- if(!(TUNE.poNo2??true)&&h.e>=2&&(adj>=2||(adj>=1&&h.pv/h.pv0<=0.5))){const c=poCell(h,null);if(c){st.fuite++;castSpell(h,'pasombre',c);return true;}}
+ if(!(TUNE.poNo2??true)&&h.e>=SP.pasombre.c+1&&(adj>=2||(adj>=1&&h.pv/h.pv0<=0.5))){const c=poCell(h,null);if(c){st.fuite++;castSpell(h,'pasombre',c);return true;}}
  // 3. Pas d'ombre : rejoindre la portée 2 quand la marche ne suffit pas
- if(!TUNE.poNo3&&h.e>=2&&G.acts===2&&!cs.some((c)=>dist(c,h)<=2)){const R=reach(h,mvOf(h));let ok=false;R.forEach((v,k)=>{const[x,y]=k.split(',').map(Number);if(cs.some((c)=>dist({x,y},c)<=2))ok=true;});
+ if(!TUNE.poNo3&&h.e>=SP.pasombre.c+1&&G.acts===2&&!cs.some((c)=>dist(c,h)<=2)){const R=reach(h,mvOf(h));let ok=false;R.forEach((v,k)=>{const[x,y]=k.split(',').map(Number);if(cs.some((c)=>dist({x,y},c)<=2))ok=true;});
   if(!ok){const tgt=cs.slice().sort((a,b)=>a.pv-b.pv)[0];const c=poCell(h,tgt);if(c){st.approche++;castSpell(h,'pasombre',c);return true;}}}
  return false;}
 function aiGadget(h){const g=h.gadget;
