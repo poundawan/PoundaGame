@@ -100,7 +100,8 @@ les éléments ne sont qu'une saveur de l'Élémentaliste.
 
 Salamandre de cendre, Hibou bleu, Lynx de nuit, Hermine des brumes, Hérisson de pierre,
 Loir des songes. Chacun a **une mission** (1 action : il va jusqu'à 4 cases, même dans le noir)
-et **un atout** (1 fois par combat, sans action). Il partage la case de son héros.
+et **un atout** (1 fois par combat, sans action). C'est un vrai équipier : il a sa case et ses PV,
+et les créatures peuvent l'attaquer ([duo.md](duo.md) §6).
 
 ## 5. La Brume, le rôle adverse
 

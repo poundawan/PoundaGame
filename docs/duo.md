@@ -1,6 +1,6 @@
 # Le jeu à deux — recentrage (v0.1)
 
-> Décidé le 2026-12-07. Le jeu se recentre sur **2 joueurs en coopération**.
+> Décidé le 2026-12-07, choix de conception validés le 2026-12-08. Le jeu se recentre sur **2 joueurs en coopération**.
 > Ce document fixe les décisions et liste les adaptations. Les chiffres marqués *(à tester)*
 > sont des propositions de travail, à confirmer par simulation puis à table.
 > Il prime sur les passages de `concept.md`, `brume.md`, `progression.md` et des arbres
@@ -14,6 +14,13 @@
 | Solo | **Un joueur seul joue les 2 héros.** Pas de règles solo séparées. |
 | Brume jouée par un joueur | **Gardée comme variante, plus prioritaire.** La Brume jouée par l'appli devient le mode normal. On n'investit plus dans l'arbre de la Brume tant que le jeu à deux n'est pas réglé. |
 | Classes | **Les 6 classes sont gardées et rendues plus autonomes** : chaque paire de classes doit pouvoir réussir une mission. |
+| Héros à terre | **Le partenaire le relève** (§3). Validé le 2026-12-08. |
+| Coopération | **Simple d'abord** : règle commune « Ensemble » et un nœud de duo par arbre (§5). Validé le 2026-12-08. |
+| Familier | **Vrai équipier** : il a ses PV et peut être attaqué (§6). Validé le 2026-12-08. |
+| Races | **Curiosités et secrets ouverts à tous** ; Marqués et Astréens le font mieux (§7). Validé le 2026-12-08. |
+| Doublons | **Tout unique** : les deux héros ont une classe, une race et un familier différents. Donc **15 paires** de classes à équilibrer. Validé le 2026-12-08. |
+| Tuiles | **On garde 8 × 8 cases.** Validé le 2026-12-08. |
+| Textes | **Écrits pour un binôme** : « Vous êtes deux », choix à deux voix (« l'un de vous… l'autre… »), sans nommer race ni classe (§9). Validé le 2026-12-08. |
 
 ## 2. Principe directeur : la paire, pas le groupe
 
@@ -60,8 +67,7 @@ la v0.1, avec ce document en entrée).
 | **Élémentaliste** | 7 PV, Défense 0 : ne survit que si l'autre tient la ligne ; déjà trop fort à haut niveau. | Plus de contrôle défensif (givre, mur de pierre) en échange d'un peu de dégâts ; quelques PV de plus au départ. |
 | **Passe-Ombre** | Placement, mi-distance : dépend d'un partenaire qui fixe les créatures. | Ses ombres servent aussi à **fuir et esquiver** ; Échange avec le partenaire comme outil central. |
 
-Objectif d'équilibrage : **toutes les paires** (15 paires de classes différentes, 21 si l'on autorise
-deux héros de la même classe) entre **70 % et 90 %** de victoires sur la mission 1, sans paire
+Objectif d'équilibrage : **les 15 paires** de classes (deux héros n'ont jamais la même classe) entre **70 % et 90 %** de victoires sur la mission 1, sans paire
 « obligatoire » *(à tester)*.
 
 ## 5. Combinaisons en duo
@@ -79,13 +85,21 @@ Ce qui fait l'identité du jeu à deux. Proposition *(à tester)* :
 
 ## 6. Les familiers prennent de la place
 
-Avec 2 héros, il y a 4 figurines sur le plateau : le familier compte autant qu'un équipier.
-Pistes *(à tester)* :
+Avec 2 héros, il y a 4 figurines sur le plateau. **Décision : le familier est un vrai équipier.**
+Règles de travail *(à tester)* :
 
-- La **mission** du familier reste 1 action, mais il peut agir aussi quand son héros est à terre.
-- Le familier peut **occuper une case** pour bloquer un passage (comme le Hérisson aujourd'hui),
-  sans pouvoir être attaqué ; ou bien il reçoit quelques PV et peut l'être (à choisir).
+- Le familier a **sa propre case** (il ne partage plus celle de son héros) et **ses propres PV** :
+  **4 + 2 par niveau de Lien** (6 en Lisière). Défense 1. Les créatures peuvent l'attaquer.
+- Il **bloque** sa case comme un héros : les créatures ne la traversent pas.
+- À 0 PV, il est **épuisé** : il se retire sur la case de son héros et ne fait plus rien jusqu'au
+  prochain repos. Il ne meurt jamais.
+- Sa **mission** reste 1 action du héros ; il agit aussi quand son héros est à terre (1 mission par round,
+  sans action).
+- Les créatures choisissent leur cible entre héros et familiers (l'appli suit une règle simple :
+  la cible la plus proche, puis la plus blessée).
 - La **Fusion** (Lien 3) devient un moment fort, sans épuiser le familier pour tout le combat.
+- À revoir avec ce changement : le Lynx (Bond, Insaisissable) et le Hérisson (Gardien) jouent déjà
+  le rôle d'équipier ; leurs missions seront peut-être à différencier.
 
 ## 7. Races qui verrouillent du contenu
 
@@ -114,13 +128,15 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
 
 - ✅ `concept.md` (format, Brume, questions ouvertes) et `brume.md` (variante).
 - ⬜ `scenario/regles-script.md` : passer de « toute combinaison de 2 à 5 Explorateurs » à
-  « deux Explorateurs » (« Vous êtes deux »), et autoriser des textes plus proches du binôme.
+  « deux Explorateurs » (« Vous êtes deux »). Décidé : les textes s'adressent à un **binôme**,
+  avec des choix à deux voix (« l'un de vous… l'autre… »), toujours sans nommer race ni classe.
   À faire dans la conversation « Règles des scripts », seule à modifier ce document.
 - ⬜ `scenario/mission1.md` : introduction (« Vous êtes deux ») et rencontres du Chaos de pierres.
 - ⬜ `progression.md` : §6 (nouveau héros en cours de campagne : remplacer un héros du duo),
   §7 (la Brume n'est plus prioritaire).
 - ⬜ Arbres des 6 classes : autonomie (§4) et nœud de duo (§5).
-- ⬜ `jeu/index.html` : relever un héros, règle « Ensemble », races (§7), Brume à 4 points.
+- ⬜ `jeu/index.html` : relever un héros, règle « Ensemble », familiers équipiers (§6), races (§7),
+  classes et familiers uniques, Brume à 4 points.
   Déjà fait : l'IA peut prendre le détour par la champignonnière à 2 héros, et la partie se lance à
   2 héros par défaut.
 
