@@ -128,12 +128,12 @@ const OPP={E:'O',O:'E',N:'S',S:'N'};
 const DIRN={E:'est',O:'ouest',N:'nord',S:'sud'};
 const COL={'.':'#a9c98a',T:'#2f5b3a',R:'#8d8a80',M:'#9b8f7a',F:'#6fa25a',D:'#8a6a45',W:'#7fb8d6',O:'#3f7fa8',P:'#c9a24a',A:'#d9b35a',L:'#f2c14b',S:'#a9c98a',K:'#a9c98a',V:'#a9c98a',H:'#d8d1bc',Z:'#355446',G:'#a9c98a','*':'#c8d7e8'};
 const CLASSES={
- rempart:{n:'Rempart',pv:12,def:3,mai:10,ecl:4,inst:9,c:'#9fb7d9',sp:['bouclier','armure','riposte']},
- tisseur:{n:'Tisseur',pv:9,def:1,mai:11,ecl:6,inst:11,c:'#f2d07a',sp:['lienvie','lienforce','lienleger']},
- lamesort:{n:'Lamesort',pv:10,def:2,mai:12,ecl:5,inst:9,c:'#f08a6c',sp:['lame','marteau','lance']},
- pisteur:{n:'Pisteur',pv:9,def:1,mai:12,ecl:5,inst:11,c:'#9ed38a',sp:['arc','cible','piege']},
- elementaliste:{n:'Élémentaliste',pv:7,def:0,mai:12,ecl:7,inst:10,c:'#e59ad6',sp:['etincelle','flocon','decharge','gravillons']},
- passeombre:{n:'Passe-Ombre',pv:9,def:2,mai:11,ecl:5,inst:11,c:'#b59cf0',sp:['lameombre','pasombre','echange']}};
+ rempart:{n:'Rempart',pv:24,def:3,mai:10,ecl:4,inst:9,c:'#9fb7d9',sp:['bouclier','armure','riposte']},
+ tisseur:{n:'Tisseur',pv:12,def:1,mai:11,ecl:6,inst:11,c:'#f2d07a',sp:['lienvie','lienforce','lienleger']},
+ lamesort:{n:'Lamesort',pv:13,def:2,mai:12,ecl:5,inst:9,c:'#f08a6c',sp:['lame','marteau','lance']},
+ pisteur:{n:'Pisteur',pv:12,def:1,mai:12,ecl:5,inst:11,c:'#9ed38a',sp:['arc','cible','piege']},
+ elementaliste:{n:'Élémentaliste',pv:10,def:0,mai:12,ecl:7,inst:10,c:'#e59ad6',sp:['etincelle','flocon','decharge','gravillons']},
+ passeombre:{n:'Passe-Ombre',pv:12,def:2,mai:11,ecl:5,inst:11,c:'#b59cf0',sp:['lameombre','pasombre','echange']}};
 const RACES={humain:{n:'Humain',t:'Inventeur : 1 fois par phase d’exploration, sans action, fabrique un gadget (1 à la fois) ou améliore un consommable du sac'},
  marque:{n:'Marqué',t:'Révélations : seul à pouvoir étudier les Curiosités du Voile (bonus pour le groupe jusqu’à la fin de la mission)'},
  mah:{n:'Mah',t:'Boost d’épice : 1 fois par combat et 1 fois par phase d’exploration, sans action : +1 Éclat et +3 PV ; en combat, +1 case par déplacement pendant 2 rounds'},
@@ -196,7 +196,7 @@ const EQUIP=['talisman','bottes','pierre','bourse'];
 
 /* ================= Jeu à deux (docs/duo.md) ================= */
 // Relever un héros, règle « Ensemble », familiers équipiers, Curiosités ouvertes à tous.
-const DUO={relever:()=>TUNE.relever??true,ensemble:()=>TUNE.ensemble??2,fam:()=>TUNE.famUnit===false?null:Object.assign({pv:4,lien:2,def:1},TUNE.famUnit||{}),ouvert:()=>TUNE.ouvert??true,signes:()=>TUNE.signes??2};
+const DUO={relever:()=>TUNE.relever??true,ensemble:()=>TUNE.ensemble??2,fam:()=>TUNE.famUnit===false?null:Object.assign({pv:4,lien:2,def:1},TUNE.famUnit||{}),ouvert:()=>TUNE.ouvert??true,signes:()=>TUNE.signes??2,famFree:()=>TUNE.famFree??true,famBlock:()=>TUNE.famBlock??false,garde:()=>TUNE.garde??true,epines:()=>TUNE.epines??6,dmgUp:()=>TUNE.dmgUp??1};
 const famOf=(h)=>G.units.find((u)=>u.side==='f'&&u.owner===h.id);
 const famOk=(h)=>!DUO.fam()||!!(famOf(h)&&famOf(h).pv>0);
 
@@ -236,7 +236,7 @@ function reach(u,mp){
  while(q.length){q.sort((a,b)=>a[2]-b[2]);const[x,y,c]=q.shift();
   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;const ch=cell(nx,ny);if(ch==='#')continue;
    const sc=stepCost(u,ch);if(sc>=99)continue;const nc=c+sc;if(nc>mp)continue;
-   const o=unitAt(nx,ny);if(o&&o.side!==u.side&&!glider(u)&&!(u.side==='h'&&o.side==='f'))continue;
+   const o=unitAt(nx,ny);if(o&&o.side!==u.side&&!glider(u)&&!(u.side==='h'&&o.side==='f')&&!(u.side==='c'&&o.side==='f'&&!DUO.famBlock()))continue;
    if(u.side==='c'&&G.blocks.includes(key(nx,ny)))continue;
    if(!res.has(key(nx,ny))||res.get(key(nx,ny))>nc){res.set(key(nx,ny),nc);q.push([nx,ny,nc]);}}}
  for(const k of [...res.keys()]){const[x,y]=k.split(',').map(Number);const o=unitAt(x,y);if((o&&o!==u)||(k!==key(u.x,u.y)&&!canStand(u,cell(x,y))))res.delete(k);}
@@ -253,11 +253,11 @@ function roll(score,label){const r=d(20);const ok=r===1||(r!==20&&r<=score);log(
 /* ================= Mise en place ================= */
 function newGame(cfg,bmode){
  const n=cfg.length;
- G={tile:'t1',from:null,mode:'explore',round:0,charge:(TUNE.start??32),log:[],units:[],order:[],turn:0,acts:0,sel:null,pending:null,deck:shuffle(DECK0.slice()),searched:{},flowers:0,
+ G={tile:'t1',from:null,mode:'explore',round:0,charge:(TUNE.start??34),log:[],units:[],order:[],turn:0,acts:0,sel:null,pending:null,deck:shuffle(DECK0.slice()),searched:{},flowers:0,
   armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,rapport:{eau:false,borne:false,lumiere:false,predateur:false},stats:{tiles:[],fights:[],kills:{},items:[],secrets:0,talents:{}},phase:0,revel:[],lastFail:null,offer:null,
   brume:{mode:bmode==='joueur'?'joueur':'auto',pts:0,gained:0,spent:0,ev:(TUNE.bEv??3),evT:{}},bphase:null,roots:null,thick:false,canDive:false};
  cfg.forEach((h,i)=>{const C=CLASSES[h.cls];const duo=n===2;
-  const u={id:'h'+i,side:'h',name:h.name||('Héros '+(i+1)),race:h.race,cls:h.cls,fam:h.fam,pv0:C.pv+(duo?(TUNE.duoPV??3):0),def:C.def,mai:C.mai,e0:C.ecl,inst:C.inst,
+  const u={id:'h'+i,side:'h',name:h.name||('Héros '+(i+1)),race:h.race,cls:h.cls,fam:h.fam,pv0:C.pv+(duo?(TUNE.duoPV??0):0),def:C.def,mai:C.mai,e0:C.ecl,inst:C.inst,
    mv:h.race==='oiseau'?4:3,dmgb:duo?(TUNE.duoDmg??0):0,bag:['soin','souffle'],eq:[],x:0,y:0,down:false,free:true,atout:0,famRound:-1,famRest:-1,
    riposte:false,light:0,dodge:false,immune:false,hitb:0,dmgx:false,malus:0,color:C.c,
    spice:0,spiceC:false,spiceE:-1,invE:-1,gadget:null,fouineE:-1,pocheC:false};
@@ -279,8 +279,8 @@ function placeHeroes(side){
 function nearFree(x0,y0){const seen=new Set([key(x0,y0)]);const q=[[x0,y0]];while(q.length){const[x,y]=q.shift();for(const[dx,dy]of[[1,0],[0,1],[0,-1],[-1,0]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(seen.has(k))continue;seen.add(k);const ch=cell(nx,ny);if(ch==='#'||solid(ch)||'OZ'.includes(ch))continue;if(!unitAt(nx,ny))return[nx,ny];q.push([nx,ny]);}}return null;}
 function spawn(kind,x,y){const n=heroes().length;const C=CRE[kind];const f=C.boss?(TUNE.fb??0.6):(TUNE.fc??0.25);
  const useF=TUNE.fc!=null||TUNE.fb!=null||TUNE.sz||TUNE.pvMul;
- const pv=C.fixed?C.pv:(useF?Math.round(C.pv*(TUNE.pvMul||1)*((TUNE.sz&&TUNE.sz[n])||1)*(1+f*(n-2))+1e-9):Math.round(PVT[kind][Math.min(5,Math.max(2,n))-2]*(C.boss?(TUNE.bossMul??TUNE.creMul??1):(TUNE.creMul??1))));
- const u={id:'c'+(G.uid++),side:'c',kind,name:C.name||C.n,pv,pv0:pv,def:C.def,att:C.att+(C.att?(TUNE.att||0):0),dmg:C.dmg,mv:C.mv,fly:!!C.fly,big:!!C.boss,x,y,sleep:0,stuck:0,slow:0,lured:null,blind:0};
+ const pv=C.fixed?C.pv:(useF?Math.round(C.pv*(TUNE.pvMul||1)*((TUNE.sz&&TUNE.sz[n])||1)*(1+f*(n-2))+1e-9):Math.round(PVT[kind][Math.min(5,Math.max(2,n))-2]*(C.boss?(TUNE.bossMul??TUNE.creMul??1.3):(TUNE.creMul??1.3))));
+ const u={id:'c'+(G.uid++),side:'c',kind,name:C.name||C.n,pv,pv0:pv,def:C.def,att:C.att+(C.att?(TUNE.att??2):0),dmg:C.dmg+(C.dmg&&C.att?2*DUO.dmgUp():0),mv:C.mv,fly:!!C.fly,big:!!C.boss,x,y,sleep:0,stuck:0,slow:0,lured:null,blind:0};
  u.name=C.n;G.units.push(u);return u;}
 function freeCells(pred){const out=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const ch=cell(x,y);if(solid(ch)||'OZ'.includes(ch))continue;if(unitAt(x,y))continue;if(pred&&!pred(x,y,ch))continue;out.push([x,y]);}return out;}
 function far(n){const hs=alive('h');return shuffle(freeCells((x,y)=>hs.every((h)=>Math.abs(h.x-x)+Math.abs(h.y-y)>=4))).slice(0,n);}
@@ -333,12 +333,12 @@ function famFollow(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0)return;const R=
  let best=null,bv=1e9;R.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);const dh=Math.abs(x-h.x)+Math.abs(y-h.y);const dc=cs.length?Math.min(...cs.map((u)=>dist({x,y},u))):0;const v=(dh===1?0:50+dh*10)+dc+c*0.1;if(v<bv){bv=v;best=[x,y];}});
  if(best){f.x=best[0];f.y=best[1];}}
 // Héros à terre : son familier fait sa mission seul, sans action, une fois par round
-function famAlone(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0||h.famRound===G.round)return;const F=h.fam;if(!['lynx','hermine','loir','herisson'].includes(F))return;
+function famAlone(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0||h.famRound===G.round)return;const F=h.fam;if(!['lynx','hermine','loir','herisson'].concat(DUO.famFree()?['salamandre','hibou']:[]).includes(F))return;
  const ts=famTargets(Object.assign({},h,{x:f.x,y:f.y}));if(!ts.length)return;h.famRound=G.round;
  const t=F==='loir'?ts.sort((a,b)=>b.att-a.att)[0]:F==='herisson'?ts.sort((a,b)=>Math.min(...alive('h').map((u)=>dist({x:a[0],y:a[1]},u)))-Math.min(...alive('h').map((u)=>dist({x:b[0],y:b[1]},u))))[0]:ts.sort((a,b)=>a.pv-b.pv)[0];
  log(`${f.name} veille sur ${h.name} et agit seul.`,'');
  if(F==='lynx'){heroAttackFam(h,t,'Bond du Lynx');if(t.pv>0)t.lured=h.id;}else if(F==='hermine')heroAttackFam(h,t,'Morsure de l’Hermine');
- else if(F==='loir'){t.sleep=1;log(`La berceuse du Loir endort ${t.name}.`,'good');}else G.blocks.push(key(t[0],t[1]));}
+ else if(F==='loir'){t.sleep=1;log(`La berceuse du Loir endort ${t.name}.`,'good');}else if(F==='salamandre')heroAttackFam(h,t,'Braise de la Salamandre');else if(F==='hibou')t.markR=G.round;else G.blocks.push(key(t[0],t[1]));}
 function startHeroTurn(h){
  G.sel=h.id;G.acts=2;h.e=Math.min(h.e0,h.e+1);if(!TUNE.riposteLong)h.riposte=false;h.dodge=false;h.moved=false;
  if(h.immune){h.immune=false;}
@@ -346,6 +346,7 @@ function startHeroTurn(h){
 function attackScore(h,t){let s=h.mai-h.malus-t.def;
  if(Object.entries(G.force).some(([c,id])=>id===h.id&&byId(c)&&!byId(c).down))s+=2;
  if(Object.values(G.illum).includes(t.id))s+=(TUNE.illum??1);
+ if(t.markR===G.round&&G.mode==='combat')s+=2;
  if(h.hitb){s+=h.hitb;}
  s+=preyBonus(t);
  if(DUO.ensemble()&&G.mode==='combat'&&t.side==='c'&&t.ensR===G.round&&t.ensBy!==h.id)s+=DUO.ensemble();
@@ -406,11 +407,13 @@ function castSpell(h,sid,tgt){
  else if(sid==='echange'){if(tgt.side==='c'&&!roll(attackScore(h,tgt),'Échange d’ombres sur '+tgt.name)){}else{const x=h.x,y=h.y;h.x=tgt.x;h.y=tgt.y;tgt.x=x;tgt.y=y;log(`${h.name} échange sa place avec ${tgt.name}.`,'');}}
  else heroAttack(h,tgt,S.d,S.n);
  afterAction();}
-function famMission(h,tgt){G.acts--;h.famRound=G.round;const F=h.fam;
+function famMission(h,tgt){if(!(DUO.fam()&&DUO.famFree()))G.acts--;h.famRound=G.round;const F=h.fam;
  if(F==='lynx'){heroAttackFam(h,tgt,'Bond du Lynx');if(tgt.pv>0){tgt.lured=h.id;log(`${tgt.name}, furieux, ne voit plus que le Lynx.`,'');}}
  else if(F==='hermine')heroAttackFam(h,tgt,'Morsure de l’Hermine');
  else if(F==='herisson'){G.blocks.push(key(tgt[0],tgt[1]));log('Le Hérisson se roule en boule et bloque une case.','good');}
  else if(F==='loir'){tgt.sleep=1;log(`La berceuse du Loir endort ${tgt.name}.`,'good');}
+ else if(F==='salamandre')heroAttackFam(h,tgt,'Braise de la Salamandre');
+ else if(F==='hibou'){tgt.markR=G.round;log(`Le Hibou tournoie au-dessus de ${tgt.name} : +2 pour la toucher ce round.`,'good');}
  afterAction();}
 function heroAttackFam(h,t,label){if(roll(h.mai-h.malus-t.def+preyBonus(t),label+' sur '+t.name))hurt(t,d(4)+h.dmgb,h);}
 function useAtout(h){const F=h.fam;h.atout++;
@@ -436,6 +439,8 @@ function voilePhase(){
     if(dist(c,f)<=(c.kind==='cracheur'?3:1))creatureAttack(c,f);continue;}}
   if(c.lured){const owner=byId(c.lured);c.lured=null;if(owner&&!owner.down){if(roll(c.att-2,`${c.name} attaque le Lynx de ${owner.name}`)){owner.famRest=G.round+1;log('Le Lynx est touché : il se repose un round.','bad');}continue;}}
   let tgt;
+  const gard=DUO.garde()&&c.kind!=='cracheur'?alive('h').find((u)=>u.cls==='rempart'&&dist(u,c)===1):null;
+  if(gard){creatureAttack(c,gard);c.slow=0;if(c.stuck)c.stuck--;continue;}
   if(c.kind==='blaireau'&&G.round%2===0&&!c.stuck){tgt=hs.slice().sort((a,b)=>a.pv-b.pv)[0];const spot=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[tgt.x+dx,tgt.y+dy]).find(([x,y])=>{const ch=cell(x,y);return !solid(ch)&&!'OZ#'.includes(ch)&&!unitAt(x,y);});
    if(spot){c.x=spot[0];c.y=spot[1];log('Le Blaireau s’enterre et ressort à côté de '+tgt.name+' !','bad');}}
   else if(c.kind==='cracheur'){const inr=hs.filter((h)=>dist(h,c)<=3);if(!inr.length)continue;tgt=inr.sort((a,b)=>dist(a,c)-dist(b,c)||a.pv-b.pv)[0];}
@@ -463,6 +468,7 @@ function creatureAttack(c,t){
  let s=c.att-t.def-(c.blind?3:0)-(c.flare?2:0)-(t.dodge?2:0);
  if(Object.values(G.armor).includes(t.id))s-=(TUNE.armor??2);
  if(c.kind==='cracheur'&&cell(t.x,t.y)==='F')s-=2;
+ if(DUO.epines()&&t.side==='h'&&t.cls==='rempart'&&dist(c,t)===1&&c.kind!=='cracheur'&&!t.riposte){log(`Riposte : ${t.name} rend le coup !`,'good');hurt(c,d(DUO.epines()),t);if(c.pv<=0)return;}
  if(t.riposte&&dist(c,t)===1&&c.kind!=='cracheur'){log(`Riposte de ${t.name} !`,'good');hurt(c,d(4),t);if(c.pv<=0)return;}
  if(roll(s,`${c.name} attaque ${t.name}`)){hurt(t,d(c.dmg),c);
   if(c.kind==='phalene'){G.charge--;log('La Phalène aspire la lumière : −1 charge.','bad');}
@@ -472,7 +478,7 @@ function lureHero(b,farH){
   for(let i=0;i<2;i++){const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[farH.x+dx,farH.y+dy]).filter(([x,y])=>!unitAt(x,y)&&stepCost(farH,cell(x,y))<99&&canStand(farH,cell(x,y))).sort((p,q)=>(F.get(key(p[0],p[1]))??99)-(F.get(key(q[0],q[1]))??99));
    if(opts[0]){farH.x=opts[0][0];farH.y=opts[0][1];}}log(`${farH.name} avance, fasciné, vers la lumière.`,'bad');}}
 function langue(b,t){
- if(roll(b.att-t.def-(Object.values(G.armor).includes(t.id)?(TUNE.armor??2):0)-(t.dodge?2:0)-(b.blind?3:0)-(b.flare?2:0),`Langue du Lumivore sur ${t.name}`)){hurt(t,d(6),b);
+ if(roll(b.att-t.def-(Object.values(G.armor).includes(t.id)?(TUNE.armor??2):0)-(t.dodge?2:0)-(b.blind?3:0)-(b.flare?2:0),`Langue du Lumivore sur ${t.name}`)){hurt(t,d(6+2*DUO.dmgUp()),b);
   if(!t.down&&dist(t,b)>1){const spot=freeCells((x,y)=>dist({x,y},b)===1&&stepCost(t,cell(x,y))<99&&canStand(t,cell(x,y))).sort((p,q)=>(Math.abs(p[0]-t.x)+Math.abs(p[1]-t.y))-(Math.abs(q[0]-t.x)+Math.abs(q[1]-t.y)))[0];
    if(spot){t.x=spot[0];t.y=spot[1];log(`${t.name} est tiré contre le Lumivore !`,'bad');}}}}
 function dive(b){G.phase2=true;G.diving=true;G.canDive=false;G.dark=2;log('Le Lumivore plonge dans le mycélium ! La clairière s’assombrit, des champignons poussent.','bad');
@@ -716,7 +722,7 @@ function clickCell(x,y){
 /* ================= Rendu ================= */
 function render(){
  if(!G||SIM.silent)return;
- $('lfill').style.width=Math.max(0,Math.min(100,G.charge/(TUNE.start??32)*100))+'%';$('lnum').textContent=Math.max(0,G.charge);
+ $('lfill').style.width=Math.max(0,Math.min(100,G.charge/(TUNE.start??34)*100))+'%';$('lnum').textContent=Math.max(0,G.charge);
  $('mode').textContent=G.mode==='combat'?`Combat · round ${G.round}`:'Exploration';
  const T=tile();$('tilename').textContent=T.name;$('tilerole').textContent=T.role+(T.brume?' · −1 charge':'');
  drawBoard();drawBrume();drawActive();drawRoster();drawFoes();
@@ -826,7 +832,9 @@ function groupActions(){const T=tile();let a='';
  a+=btn('Se reposer un tour','−1 charge · +1 Éclat et +3 PV chacun (seul moyen de récupérer en exploration)','rest');
  if(G.peek)a+=`<p class="hint">${esc(G.peek)}</p>`;
  return `<h3 style="margin-top:12px">Le groupe</h3><div class="acts">${a}</div>`;}
-function famTargets(h){const F=h.fam;
+function famTargets(h0){const F=h0.fam;const f=DUO.fam()&&famOf(h0);const h=f&&f.pv>0?Object.assign({},h0,{x:f.x,y:f.y}):h0;
+ if(DUO.famFree()&&F==='salamandre')return alive('c').filter((c)=>dist(c,h)<=3&&!(c.kind==='lumivore'&&G.diving));
+ if(DUO.famFree()&&F==='hibou')return alive('c').filter((c)=>dist(c,h)<=6&&!(c.kind==='lumivore'&&G.diving));
  if(F==='lynx'||F==='hermine')return alive('c').filter((c)=>dist(c,h)<=4&&!(c.kind==='lumivore'&&G.diving));
  if(F==='loir')return alive('c').filter((c)=>dist(c,h)<=4&&!c.big&&c.kind!=='leurre'&&c.kind!=='vesse');
  if(F==='herisson')return freeCells((x,y)=>Math.abs(x-h.x)+Math.abs(y-h.y)<=4);
@@ -879,6 +887,8 @@ function aiCombatStep(){
   if(!h.aiMoved&&dist(h,p)>1){const R=reach(h,mvOf(h));let best=null,bv=1e9;R.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);const dd=Math.abs(x-p.x)+Math.abs(y-p.y);if(dd===0)return;const v=dd*10+c;if(v<bv){bv=v;best=[x,y];}});
    if(best&&(best[0]!==h.x||best[1]!==h.y)){h.x=best[0];h.y=best[1];G.acts--;h.aiMoved=true;log(`${h.name} court vers ${p.name}.`,'');afterAction();return;}}}}
  if(famOk(h)&&aiAtout(h)){useAtout(h);return;}
+ if(DUO.fam()&&DUO.famFree()&&famOk(h)&&h.famRound!==G.round&&h.famRest<G.round&&h.fam!=='herisson'){const ts=famTargets(h);if(ts.length){const F=h.fam;const t=F==='loir'?ts.filter((c)=>!c.sleep).sort((a,b)=>b.att-a.att)[0]:F==='hibou'?ts.sort((a,b)=>(b.big?1:0)-(a.big?1:0)||a.pv-b.pv)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];if(t){famMission(h,t);return;}}}
+ if(DUO.fam()&&DUO.famFree()&&famOk(h)&&h.fam==='herisson'&&h.famRound!==G.round){const cs=alive('c');if(cs.length){const ts=famTargets(h).filter(([x,y])=>Math.abs(x-h.x)+Math.abs(y-h.y)===1);const t=ts.sort((a,b)=>Math.min(...cs.map((c)=>dist({x:a[0],y:a[1]},c)))-Math.min(...cs.map((c)=>dist({x:b[0],y:b[1]},c))))[0];if(t){famMission(h,t);return;}}}
  if(canSpice(h)&&(h.pv0-h.pv>=3||h.e<=h.e0-2||G.round>=2)){spiceBoost(h);return;}
  if(h.gadget&&aiGadget(h))return;
  if(h.pv<=0.4*h.pv0){const it=['soinplus','soin','seveplus','seve'].find((i)=>h.bag.includes(i));if(it){useItem(h,it);return;}}
@@ -887,7 +897,7 @@ function aiCombatStep(){
  if(h.e>=1){
   if(h.cls==='tisseur'){const hurtA=alive('h').filter((u)=>u.pv<=0.5*u.pv0&&dist(u,h)<=4).sort((a,b)=>a.pv-b.pv)[0];if(hurtA){castSpell(h,'lienvie',hurtA);return;}
    if(!G.force[h.id]||!byId(G.force[h.id])||byId(G.force[h.id]).down){const al=alive('h').filter((u)=>u!==h&&dist(u,h)<=4).sort((a,b)=>CLASSES[b.cls].mai-CLASSES[a.cls].mai)[0];if(al&&alive('c').length>=2){castSpell(h,'lienforce',al);return;}}}
-  if(h.cls==='rempart'){const adj=alive('c').filter((c)=>dist(c,h)===1).length;if(adj>=(TUNE.riposteLong?1:2)&&!h.riposte){castSpell(h,'riposte',h);return;}
+  if(h.cls==='rempart'){const adj=alive('c').filter((c)=>dist(c,h)===1).length;if(!DUO.epines()&&adj>=(TUNE.riposteLong?1:2)&&!h.riposte){castSpell(h,'riposte',h);return;}
    if(!G.armor[h.id]||!byId(G.armor[h.id])||byId(G.armor[h.id]).down){const al=alive('h').filter((u)=>dist(u,h)<=1).sort((a,b)=>a.def-b.def)[0];if(al){castSpell(h,'armure',al);return;}}}
   if(h.cls==='pisteur'&&!G.illum[h.id]){const big=alive('c').find((c)=>(c.kind==='blaireau'||c.kind==='lumivore')&&dist(c,h)<=6&&!G.diving);if(big){castSpell(h,'cible',big);return;}}}
  const atk=bestAttack(h);if(atk&&atk[2]>0.2){castSpell(h,atk[0],atk[1]);return;}

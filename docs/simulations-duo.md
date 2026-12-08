@@ -1,4 +1,6 @@
-# Simulations du jeu à deux — mission 1 (v1, 2026-12-08)
+# Simulations du jeu à deux — mission 1 (v1 et v2, 2026-12-08)
+
+> **La v2 (§6) remplace la v1** : c'est le réglage actuel du jeu.
 
 > Script : [`tools/simulation/duo.js`](../tools/simulation/duo.js) (résultats bruts : `duo_resultats.json`).
 > Règles testées : celles de [duo.md](duo.md), codées dans `jeu/index.html`.
@@ -89,3 +91,66 @@ ramène la mission au niveau voulu.
 - **Raccourci** : réduire d'1 charge le coût de la saulaie, ou rendre le détour plus long.
 - Ces trois chantiers se règlent ensemble : une fois le combat rendu plus dangereux, il faudra
   revoir le coût en charges pour garder environ 82 % de victoires.
+
+## 6. v2 : combats plus durs, Rempart sac à PV, familiers utiles
+
+Demandes : plus de bonus « à 2 héros » (les +3 PV vont dans les PV de base), des combats plus
+compliqués, un Rempart sac à PV, des familiers vraiment utiles.
+
+### Ce qui change par rapport à la v1
+
+| Sujet | v2 |
+|---|---|
+| PV de base | +3 pour toutes les classes (Tisseur 12, Lamesort 13, Pisteur 12, Élémentaliste 10, Passe-Ombre 12). Plus de bonus « à 2 héros ». |
+| Rempart | **24 PV**. **Garde** : une créature à son contact doit l'attaquer. **Riposte passive** : d6 à chaque créature qui l'attaque au contact. |
+| Familiers | Mission **gratuite une fois par round**, depuis leur case. Ils **ne bloquent plus** les créatures. Salamandre : Braise d4 à 3 cases ; Hibou : +2 pour toucher une créature à 6 cases. |
+| Créatures | +2 en attaque, dégâts d'un cran au-dessus, PV ×1,3. |
+| Lumignon | 34 charges au départ (32 avant). |
+
+### Comment on y est arrivé (150 parties par paire et par chemin)
+
+- **Familiers libres seuls** : 95 % de victoires. Ils deviennent très utiles, la mission trop facile.
+- **Créatures plus résistantes (PV ×1,4 à ×1,8)** : la mission se durcit, mais seulement par la
+  lanterne (les combats durent plus longtemps). Mauvaise piste.
+- **Créatures qui frappent plus fort (+2 en attaque, dégâts d'un cran)** et PV ×1,2 à ×1,3 : les héros
+  sont vraiment en danger. C'est la bonne piste.
+- **Rempart** : passer de 15 à 28 PV ne change presque rien (72 % → 77 %) : un Rempart qui encaisse
+  sans faire de dégâts laisse les combats traîner. Ce qui le relève, c'est de **rendre les coups** :
+  avec 24 PV et une riposte d6 permanente, il passe à 85-88 %.
+
+### Résultat v2 (500 parties par paire et par chemin, 15 000 parties)
+
+| Mesure | v1 | **v2** |
+|---|---|---|
+| Victoire | 85 % | **85 %** |
+| Raccourci / détour | 76 % / 94 % | **85 % / 85 %** |
+| Échecs par la lanterne / par les héros | 14 % / 1 % | **8 % / 7 %** |
+| PV le plus bas atteint par un héros (moyenne) | 50 % | **30 %** |
+| Parties où un héros passe sous 25 % de ses PV | 18 % | **53 %** |
+| Héros encore à terre à la fin | 2 % | 16 % |
+| Familiers épuisés par partie | 1,4 | 2,0 |
+
+- **Paires** : de 77 % (Tisseur + Passe-Ombre, Élémentaliste + Passe-Ombre) à 92 % (Rempart + Pisteur).
+  Toutes dans la cible de 70 à 90 %, sauf deux un peu au-dessus (91 et 92 %).
+- **Classes** : Passe-Ombre 80 %, Élémentaliste 84 %, Lamesort 85 %, Tisseur 86 %, Pisteur 87 %, Rempart 88 %.
+- **Races** : 84 à 85 %. Aucune différence.
+- **Familiers** : Hérisson 78 %, Hibou 83 %, Salamandre 85 %, Lynx 86 %, Loir 88 %, Hermine 90 %.
+
+### Utilité des familiers
+
+| Réglage v2 | Victoire | Un héros sous 25 % |
+|---|---|---|
+| Avec familiers (mission gratuite) | 85 % | 53 % |
+| Familiers sur le plateau, mission payée par une action du héros | 69 % | 67 % |
+| Sans familiers sur le plateau | 45 % | 92 % |
+
+Les familiers valent environ **40 points de victoire** : ils comptent maintenant autant qu'un équipier.
+
+### À suivre
+
+- **Passe-Ombre** (80 %) : la classe la plus basse ; ses paires avec Tisseur et Élémentaliste sont à 77 %.
+- **Hérisson** (78 %) contre **Hermine** (90 %) : 12 points d'écart. Le Hérisson est le seul familier
+  sans attaque ; sa mission (bloquer une case) ou son atout est à revoir.
+- **Rempart** : il lui faut un 3e sort de départ, puisque Riposte devient passive ; son arbre est à
+  réécrire (branche Riposte).
+- Les créatures modifiées (+2 en attaque, dégâts, PV ×1,3) sont à reporter dans le bestiaire.

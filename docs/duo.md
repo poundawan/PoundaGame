@@ -21,7 +21,10 @@
 | Doublons | **Tout unique** : les deux héros ont une classe, une race et un familier différents. Donc **15 paires** de classes à équilibrer. Validé le 2026-12-08. |
 | Tuiles | **On garde 8 × 8 cases.** Validé le 2026-12-08. |
 | Races du jeu de base | **4 races : Humains, Marqués, Mah, Astréens.** Les **Loutres** et le **peuple-oiseau** sont mis de côté pour une **extension future** (§7 bis). Validé le 2026-12-08. |
-| Familiers | Les 6 sont gardés pour l'instant ; leur revue est à faire (§6). |
+| Familiers | Les 6 sont gardés pour l'instant. Ils doivent avoir une **vraie utilité** : mission gratuite à chaque round, ils ne servent plus de murs (§6). Validé le 2026-12-08. |
+| PV de base | Les +3 PV accordés à 2 héros **sont intégrés aux PV de base** des classes : il n'y a plus de bonus « à 2 héros ». Validé le 2026-12-08. |
+| Combats | **Plus durs** : la défaite doit pouvoir venir des combats, pas seulement de la lanterne (§8). Validé le 2026-12-08. |
+| Rempart | **Un sac à PV** qui rend les coups (§4). Validé le 2026-12-08. |
 | Textes | **Écrits pour un binôme** : « Vous êtes deux », choix à deux voix (« l'un de vous… l'autre… »), sans nommer race ni classe (§9). Validé le 2026-12-08. |
 
 ## 2. Principe directeur : la paire, pas le groupe
@@ -62,7 +65,7 @@ la v0.1, avec ce document en entrée).
 
 | Classe | Problème à deux | Direction |
 |---|---|---|
-| **Rempart** | Provoquer et protéger n'a d'intérêt qu'avec plusieurs alliés ; déjà jugé trop faible ; peu de dégâts. | Recentrer sur « protéger **le** partenaire » (Armure de force, Interposition) et sur l'**encaissement qui rend les coups** : la riposte devient sa vraie source de dégâts dès le niveau 1. Défi (racine) attire les créatures, mais doit aussi rapporter quelque chose (riposte renforcée contre les créatures provoquées). |
+| **Rempart** | Provoquer et protéger n'a d'intérêt qu'avec plusieurs alliés ; déjà jugé trop faible ; peu de dégâts. | **Sac à PV** (décidé, v2 des simulations) : **24 PV**. **Garde** : une créature au contact du Rempart doit l'attaquer. **Riposte devient passive** : chaque créature qui l'attaque au contact subit d6, sans Éclat. Il lui reste Coup de bouclier et Armure de force ; un 3e sort de départ est à trouver. Dans l'arbre, « Riposte d6 » (Lisière B) et la branche Riposte sont à réécrire. |
 | **Tisseur** | Pur soutien : 22 effets d'« allié » dans l'arbre, peu de dégâts. | Le **Lien de vie** qui blesse ou soigne devient son sort d'attaque principal. La branche Entrave doit pouvoir **gagner un combat seule** (immobiliser, affaiblir, drainer). Les liens peuvent se lancer **sur soi**. Les effets de zone sur les alliés deviennent des effets « toi et ton partenaire ». |
 | **Lamesort** | Fragile s'il est seul au contact sans tank. | Un peu de survie propre : parade, ou soin léger quand il frappe. |
 | **Pisteur** | Peu de soucis : dégâts et contrôle. | Garder ; vérifier qu'il survit quand les créatures arrivent au contact (pièges défensifs, repli). |
@@ -87,8 +90,19 @@ Ce qui fait l'identité du jeu à deux. Proposition *(à tester)* :
 
 ## 6. Les familiers prennent de la place
 
-Avec 2 héros, il y a 4 figurines sur le plateau. **Décision : le familier est un vrai équipier.**
-Règles de travail *(à tester)* :
+Avec 2 héros, il y a 4 figurines sur le plateau. **Décision : le familier est un vrai équipier,
+avec une vraie utilité.** Règles de travail (v2, simulées) :
+
+- **Mission gratuite** : chaque familier fait sa mission **une fois par round, sans action** de son héros,
+  depuis sa propre case.
+- **Il ne bloque pas** : les créatures traversent sa case (elles ne peuvent pas s'y arrêter). Le Hérisson
+  reste le seul à bloquer une case, avec sa mission.
+- **Missions de combat pour tous** : la **Salamandre** lance une Braise (d4 à 3 cases) ; le **Hibou**
+  marque une créature à 6 cases (+2 pour la toucher jusqu'à la fin du round). Leurs missions
+  d'exploration (fouille à distance, Vigie) restent.
+- Sans familiers, la mission tombe de 85 % à 45 % de victoires : ils comptent autant qu'un héros.
+
+Règles de la v1, toujours valables :
 
 - Le familier a **sa propre case** (il ne partage plus celle de son héros) et **ses propres PV** :
   **4 + 2 par niveau de Lien** (6 en Lisière). Défense 1. Les créatures peuvent l'attaquer.
@@ -132,6 +146,9 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
 
 ## 8. Équilibrage et rythme
 
+- **Créatures plus dures** (v2, simulée) : +2 en attaque, dés de dégâts d'un cran au-dessus
+  (Chenille d6, Phalène d6, Cracheur d6, Blaireau d10, Langue du Lumivore d8), PV ×1,3 par rapport à la
+  colonne « 2 héros » du bestiaire. Le Lumignon part avec **34 charges**.
 - **Brume** : budget fixé pour 2 héros. On part de **4 points par combat** *(à tester)* ; la question
   du budget selon le nombre d'Explorateurs disparaît.
 - **Créatures** : peu de créatures, chacune plus intéressante. Les essaims (5 Chenilles au Chaos de
@@ -146,7 +163,9 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
 
 Détails : [simulations-duo.md](simulations-duo.md). Avec toutes les règles ci-dessus, la mission 1 passe
 de 84 % à 93 % de victoires ; en supprimant le bonus de +1 aux dégâts à 2 héros, elle revient à **85 %**.
-Trois problèmes ressortent :
+Trois problèmes ressortaient de la v1, corrigés en v2 (combats plus durs, Rempart sac à PV, familiers
+à mission gratuite) : la v2 donne **85 %** de victoires, les deux chemins à égalité, et les échecs
+se partagent entre la lanterne (8 %) et les héros (7 %). Problèmes de la v1 :
 
 - **le combat ne menace presque plus les héros** (les familiers bloquent et encaissent) : toute la
   difficulté vient de la lanterne ;
