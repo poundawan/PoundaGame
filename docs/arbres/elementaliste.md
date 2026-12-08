@@ -10,6 +10,18 @@ Les éléments (feu, givre, foudre, pierre) ne sont qu'une saveur de la classe.
 **Sorts de départ (niveau 1)** : Étincelle, Flocon, Décharge, Gravillons. C'est une **exception
 au cadre** (3 sorts) : voir les questions ouvertes.
 
+
+## Jeu à deux : nœud duo (proposition à valider)
+
+> **Jeu à deux (2026-12-08, [duo.md](../duo.md))** : au niveau 1, PV 10, Défense 0, Maîtrise 12, Éclats 7, Instinct 10 (les +3 PV du jeu à deux font partie des PV de base). Piste d'autonomie : plus de contrôle défensif (givre, mur de pierre) en échange d'un peu de dégâts (duo.md §4).
+> Les nœuds de l'arbre ci-dessous ne sont pas encore revus pour le jeu à deux.
+
+Chaque arbre reçoit un **nœud duo** à la Lisière (1 PP), qui marche avec n'importe quelle classe partenaire
+et remplace une passerelle ou une aptitude peu utile à deux (duo.md §5). Le nœud remplacé reste à choisir
+dans la conversation de la classe.
+
+- **Convergence** — Passif : un sort sur une créature que son partenaire a touchée ce round coûte 1 Éclat de moins (minimum 1). Exemple tiré de duo.md §5.
+
 ## Les branches
 
 | Branche | Nom FR / EN | Style de jeu | Voies |

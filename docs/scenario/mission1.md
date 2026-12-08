@@ -42,7 +42,7 @@ Un ruisseau d’eau noire et glacée coupe la forêt en deux. Il est trop profon
 
 ### 4. Le Chaos de pierres
 
-Des blocs de roche énormes, couverts de lierre, s’entassent comme si un géant les avait jetés là. Entre eux, des couloirs étroits. Au centre, à moitié enfouie dans la mousse, une forme ne ressemble à aucun rocher : une arche de pierre taillée, fermée par une dalle lisse, et à côté, une borne basse couverte de signes usés. Personne ne vous a parlé de ça. Quand le Lumignon s’approche, les signes s’éclairent d’une lueur pâle. Et des fissures de la roche, des chenilles luisantes commencent à sortir…
+Des blocs de roche énormes, couverts de lierre, s’entassent comme si un géant les avait jetés là. Entre eux, des couloirs étroits. Au centre, à moitié enfouie dans la mousse, une forme ne ressemble à aucun rocher : une arche de pierre taillée, fermée par une dalle lisse, et à côté, une borne basse couverte de signes usés. Personne ne vous a parlé de ça. Quand le Lumignon s’approche, les signes s’éclairent d’une lueur pâle. Et des fissures de la roche, des chenilles luisantes commencent à sortir. Au-dessus des blocs, une grande phalène pâle tourne lentement autour de votre lumière…
 
 ### 5. Saulaie brumeuse
 
@@ -72,6 +72,19 @@ l'Astréen le voit sans fouiller. De même, tout héros peut étudier une Curios
 - Tuile 5 : la racine qui plonge, l'écho → passage secret de la Racine-Mère ; point de fouille au centre, entre les racines.
 - Tuile 6 : la terre labourée et le grognement → Blaireau ; le renflement trop régulier → coffre.
 - Tuile 7 : fleurs fanées, arbres vidés de leur couleur → un mangeur de lumière.
+
+## Rencontres (réglées pour deux Explorateurs)
+
+Peu de créatures, chacune plus dangereuse (voir [duo.md](../duo.md) §8). L'application place les créatures ;
+les valeurs sont celles du bestiaire de la bible.
+
+| Tuile | Rencontre |
+|---|---|
+| 2. Les fougères | Événement de la Brume possible : 3 Chenilles de lueur |
+| 4. Le Chaos de pierres | 2 Chenilles de lueur et 1 Phalène mange-lumière, qui sortent des fissures (au lieu de l'essaim de 5 Chenilles) |
+| 5. La saulaie (raccourci) | 2 Phalènes et une brume épaisse |
+| 6. La champignonnière (détour) | le Blaireau des souches, 2 Cracheurs de spores et 1 Vesse-de-loup |
+| 7. La clairière | le Lumivore et son leurre ; 2 Cracheurs poussent à mi-PV |
 
 ## Rapport de reconnaissance (+3 XP par information, pour chaque héros debout)
 

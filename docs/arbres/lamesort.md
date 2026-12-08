@@ -13,6 +13,18 @@ Sorts de départ :
 - **Marteau** : 1 Éclat, d6, repousse de 2 cases, la cible perd son prochain déplacement (« sonnée ») ;
 - **Lance** : 1 Éclat, d6 aux créatures alignées sur 2 cases.
 
+
+## Jeu à deux : nœud duo (proposition à valider)
+
+> **Jeu à deux (2026-12-08, [duo.md](../duo.md))** : au niveau 1, PV 13, Défense 2, Maîtrise 12, Éclats 5, Instinct 9 (les +3 PV du jeu à deux font partie des PV de base). Piste d'autonomie : un peu de survie propre, parade ou soin léger en frappant (duo.md §4).
+> Les nœuds de l'arbre ci-dessous ne sont pas encore revus pour le jeu à deux.
+
+Chaque arbre reçoit un **nœud duo** à la Lisière (1 PP), qui marche avec n'importe quelle classe partenaire
+et remplace une passerelle ou une aptitude peu utile à deux (duo.md §5). Le nœud remplacé reste à choisir
+dans la conversation de la classe.
+
+- **Tenaille** — Passif : quand il attaque au corps à corps une créature adjacente à son partenaire ou au familier de son partenaire, son attaque fait un cran de dé de plus.
+
 ## 1. Branches et racine
 
 | Branche | FR | EN | Style de jeu | Voie 1 | Voie 2 |

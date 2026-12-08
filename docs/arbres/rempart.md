@@ -16,6 +16,15 @@ Sorts de départ : **Coup de bouclier** (1 Éclat, jet, corps à corps, d6), **A
 (1 Éclat, auto, soi ou allié adjacent, +2 Défense tout le combat, une seule active),
 **Riposte** (1 Éclat, auto, soi : jusqu'à son prochain tour, chaque attaquant au corps à corps subit d4).
 
+
+## Jeu à deux : nœud duo (proposition à valider)
+
+Chaque arbre reçoit un **nœud duo** à la Lisière (1 PP), qui marche avec n'importe quelle classe partenaire
+et remplace une passerelle ou une aptitude peu utile à deux (duo.md §5). Le nœud remplacé reste à choisir
+dans la conversation de la classe.
+
+- **Rempart du binôme** — Passif : quand son Armure de force est sur son partenaire, la prochaine attaque réussie du partenaire fait un cran de dé de plus (d6 → d8). Exemple tiré de duo.md §5.
+
 ## 1. Branches et racine
 
 | | Branche FR / EN | Style de jeu | Voie 1 | Voie 2 |

@@ -12,6 +12,18 @@ Défense 1, Maîtrise 12, Éclats 5, Instinct 11 (plafond 18). Sorts de départ 
 tout le groupe, une cible à la fois) et **Piège runique** (1 Éclat, case à 3, d8 et la créature
 ne bouge plus 1 round).
 
+
+## Jeu à deux : nœud duo (proposition à valider)
+
+> **Jeu à deux (2026-12-08, [duo.md](../duo.md))** : au niveau 1, PV 12, Défense 1, Maîtrise 12, Éclats 5, Instinct 11 (les +3 PV du jeu à deux font partie des PV de base). Vérifier qu'il survit quand les créatures arrivent au contact (duo.md §4).
+> Les nœuds de l'arbre ci-dessous ne sont pas encore revus pour le jeu à deux.
+
+Chaque arbre reçoit un **nœud duo** à la Lisière (1 PP), qui marche avec n'importe quelle classe partenaire
+et remplace une passerelle ou une aptitude peu utile à deux (duo.md §5). Le nœud remplacé reste à choisir
+dans la conversation de la classe.
+
+- **Marque de chasse** — Passif : Cible illuminée lancée sur une créature que son partenaire a touchée ce round ne coûte pas d'Éclat.
+
 ## 1. Les branches et la racine
 
 | | Branche FR / EN | Style de jeu | Voies (Pénombre → Cœur) |

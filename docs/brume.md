@@ -18,7 +18,7 @@ En mode auto, l'appli suit exactement les mêmes règles, budget compris.
 
 ## 2. Les points d'invocation
 
-- À **chaque combat**, la Brume reçoit **5 points d'invocation**.
+- À **chaque combat**, la Brume reçoit **4 points d'invocation** (jeu à deux, 2026-12-08 ; 5 avant le recentrage).
 - Les points non dépensés **sont gardés** et s'ajoutent à ceux du combat suivant.
 - Coût selon le rang de la créature :
 
@@ -45,7 +45,7 @@ qui correspond aux rencontres actuelles (déjà équilibrées par les simulation
 | Champignonnière | 1 Cracheur + 1 Vesse | 2 Cracheurs + 1 Vesse + Blaireau | 4 |
 | Clairière du Lumivore | Lumivore + Leurre | + 2 Cracheurs en phase 2 | 2 |
 
-Avec 5 points par combat, une Brume qui suit les conseils garde des points à chaque combat
+Avec 4 points par combat (5 avant le recentrage à deux), une Brume qui suit les conseils garde des points à chaque combat
 (environ 6 en fin de mission). Une Brume qui dépense tout rend la mission nettement plus dure.
 Le bon nombre de points sera fixé par les tests.
 

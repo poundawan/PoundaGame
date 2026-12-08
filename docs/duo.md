@@ -177,15 +177,15 @@ se partagent entre la lanterne (10 %) et les héros (8 %). Problèmes de la v1 :
 ## 9. Documents à mettre à jour
 
 - ✅ `concept.md` (format, Brume, questions ouvertes) et `brume.md` (variante).
-- ⬜ `scenario/regles-script.md` : passer de « toute combinaison de 2 à 5 Explorateurs » à
-  « deux Explorateurs » (« Vous êtes deux »). Décidé : les textes s'adressent à un **binôme**,
-  avec des choix à deux voix (« l'un de vous… l'autre… »), toujours sans nommer race ni classe.
-  À faire dans la conversation « Règles des scripts », seule à modifier ce document.
+- ✅ `scenario/regles-script.md` : textes pour un binôme (« Vous êtes deux », choix à deux voix), Brume
+  jouée par l'appli, peuple-oiseau et Loutres hors du jeu de base, secrets ouverts à tous, pas d'essaim
+  de plus de 3 créatures. Mis à jour ici à la demande du 2026-12-08 : à signaler à la conversation
+  « Règles des scripts ».
 - ✅ `scenario/mission1.md` : introduction (« Vous êtes deux »), 2 essais aux signes, indices ouverts à tous.
-  Reste : rencontres du Chaos de pierres à revoir avec les nouvelles créatures.
+  Rencontres réglées pour deux (2 Chenilles et 1 Phalène au Chaos de pierres, au lieu de 5 Chenilles).
 - ✅ `progression.md` : §6 (campagne à 2 héros, nœud duo, remplacer un héros du duo), §7 (la Brume
   n'est plus prioritaire), §10 (le brief de classe demande le nœud duo).
-- ⬜ Arbres des 6 classes : autonomie (§4) et nœud de duo (§5).
+- 🟨 Arbres des 6 classes : nœud duo proposé dans chaque `docs/arbres/*.md` (à valider). Reste : autonomie (§4) et choix du nœud remplacé, dans la conversation de chaque classe.
 - ✅ `jeu/index.html` : relever un héros, règle « Ensemble », familiers équipiers (§6), Curiosités
   ouvertes (§7), 2 essais aux signes, Brume à 4 points, plus de +1 aux dégâts à 2 héros, Loutres et
   peuple-oiseau retirés du choix. Classes et familiers uniques dans l'écran de préparation (2 à 4 héros, 2 par défaut).
@@ -196,7 +196,7 @@ se partagent entre la lanterne (10 %) et les héros (8 %). Problèmes de la v1 :
   des familiers, sorts du Rempart et du Passe-Ombre, sujet « Recentrage : 2 joueurs en coop » (s75) et
   sujets liés, tâches t16 (fait) et t23 à t26. `suivi.json` réexporté.
 - ✅ Version jouable en ligne republiée (v0.4).
-- ⬜ Livret de règles v0.1 : à mettre à jour (tâche t24).
+- ✅ Livret de règles (Doc en ligne) : mis à jour pour le jeu à deux (tâche t24).
 
 ## 10. Ordre de travail proposé
 

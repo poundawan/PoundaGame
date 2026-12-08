@@ -8,9 +8,9 @@
    "reflechir": 6
   },
   "taches": {
-   "a_faire": 12,
-   "en_cours": 4,
-   "fait": 15
+   "a_faire": 10,
+   "en_cours": 5,
+   "fait": 16
   }
  },
  "taches": [
@@ -87,24 +87,6 @@
    "maj": "2026-12-01"
   },
   {
-   "id": "t23",
-   "titre": "Écrire le nœud duo de chaque arbre",
-   "detail": "Recentrage 2 joueurs : chaque arbre de classe reçoit un nœud qui joue avec le partenaire (règle Ensemble). À faire dans la conversation de chaque classe.",
-   "statut": "a_faire",
-   "priorite": "haute",
-   "qui": "Ensemble",
-   "maj": "2026-12-08"
-  },
-  {
-   "id": "t24",
-   "titre": "Mettre le livret de règles à jour pour 2 joueurs",
-   "detail": "Relever, règle Ensemble, familiers équipiers, curiosités et secrets ouverts à tous, 4 races, nouvelles valeurs des créatures et des classes (docs/duo.md).",
-   "statut": "a_faire",
-   "priorite": "haute",
-   "qui": "Claude",
-   "maj": "2026-12-08"
-  },
-  {
    "id": "t25",
    "titre": "Retravailler les familiers",
    "detail": "Les 6 sont gardés pour l'instant. Leurs missions et atouts à revoir maintenant qu'ils attaquent tous (le Lynx et le Hérisson font déjà équipier). Écart actuel : 80 % (Hérisson) à 87 % (Hermine).",
@@ -157,6 +139,15 @@
    "priorite": "moyenne",
    "qui": "Ensemble",
    "maj": "2026-12-01"
+  },
+  {
+   "id": "t23",
+   "titre": "Écrire le nœud duo de chaque arbre",
+   "detail": "Propositions écrites le 2026-12-08 dans docs/arbres/*.md, à valider (un nœud duo par classe). Reste à choisir le nœud remplacé dans chaque arbre.",
+   "statut": "en_cours",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-12-08"
   },
   {
    "id": "t01",
@@ -247,6 +238,15 @@
    "priorite": "haute",
    "qui": "Claude",
    "maj": "2026-11-29"
+  },
+  {
+   "id": "t24",
+   "titre": "Mettre le livret de règles à jour pour 2 joueurs",
+   "detail": "Fait le 2026-12-08 : le livret (Doc en ligne) couvre le jeu à deux : relever, règle Ensemble, familiers équipiers, curiosités et secrets ouverts à tous, 4 races, nouvelles valeurs des créatures, des classes et des sorts, 33 charges.",
+   "statut": "fait",
+   "priorite": "haute",
+   "qui": "Claude",
+   "maj": "2026-12-08"
   },
   {
    "id": "tf1",

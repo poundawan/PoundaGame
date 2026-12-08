@@ -17,6 +17,15 @@ Bible : collection `data/projet/arbres`, un document par nœud (`passeombre-raci
 au même schéma que les autres classes (`noeud`, `palier`, `palier_ordre`, `branche`, `voie`, `type`, `pp`,
 `cout`, `prerequis`…), plus un champ `arbres_types` qui donne le niveau du nœud dans chaque arbre type.
 
+
+## Jeu à deux : nœud duo (proposition à valider)
+
+Chaque arbre reçoit un **nœud duo** à la Lisière (1 PP), qui marche avec n'importe quelle classe partenaire
+et remplace une passerelle ou une aptitude peu utile à deux (duo.md §5). Le nœud remplacé reste à choisir
+dans la conversation de la classe.
+
+- **Ombres jumelles** — Passif : quand il fait un Échange d'ombres avec son partenaire, celui-ci gagne un déplacement gratuit (3 cases) à son prochain tour. Inspiré de l'exemple de duo.md §5, adapté à l'Échange qui remplace désormais le déplacement.
+
 ## Règle de l'arbre : les cases d'ombre
 
 Une **case d'ombre** est une case adjacente à un obstacle ou à une créature. L'appli les montre.

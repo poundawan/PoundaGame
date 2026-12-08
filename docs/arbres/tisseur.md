@@ -5,6 +5,18 @@
 
 Rappel de la classe : soutien, magie des liens de lumière (soigne, renforce, entrave). Sorts de départ : Lien de vie, Lien de force, Lien léger. Plafond d'Éclats : 11.
 
+
+## Jeu à deux : nœud duo (proposition à valider)
+
+> **Jeu à deux (2026-12-08, [duo.md](../duo.md))** : au niveau 1, PV 12, Défense 1, Maîtrise 11, Éclats 6, Instinct 11 (les +3 PV du jeu à deux font partie des PV de base). Les liens doivent pouvoir se lancer sur soi (duo.md §4).
+> Les nœuds de l'arbre ci-dessous ne sont pas encore revus pour le jeu à deux.
+
+Chaque arbre reçoit un **nœud duo** à la Lisière (1 PP), qui marche avec n'importe quelle classe partenaire
+et remplace une passerelle ou une aptitude peu utile à deux (duo.md §5). Le nœud remplacé reste à choisir
+dans la conversation de la classe.
+
+- **Fil partagé** — Passif : quand son partenaire a touché une créature ce round, le Lien de vie du Tisseur sur cette créature inflige d6 + 1 ; s'il soigne le partenaire juste après l'avoir renforcé, il soigne d6 + 1.
+
 ## Branches
 
 | Branche | Nom FR / EN | Style de jeu | Voies |
