@@ -1,6 +1,6 @@
-# Simulations du jeu à deux — mission 1 (v1 et v2, 2026-12-08)
+# Simulations du jeu à deux — mission 1 (v1 à v3, 2026-12-08)
 
-> **La v2 (§6) remplace la v1** : c'est le réglage actuel du jeu.
+> **La v3 (§7) est le réglage actuel du jeu.** La v1 et la v2 restent pour mémoire.
 
 > Script : [`tools/simulation/duo.js`](../tools/simulation/duo.js) (résultats bruts : `duo_resultats.json`).
 > Règles testées : celles de [duo.md](duo.md), codées dans `jeu/index.html`.
@@ -154,3 +154,46 @@ Les familiers valent environ **40 points de victoire** : ils comptent maintenant
 - **Rempart** : il lui faut un 3e sort de départ, puisque Riposte devient passive ; son arbre est à
   réécrire (branche Riposte).
 - Les créatures modifiées (+2 en attaque, dégâts, PV ×1,3) sont à reporter dans le bestiaire.
+
+## 7. v3 : créatures qui visent le plus proche, tous les familiers attaquent
+
+Demandes : les créatures n'attaquent plus le Rempart d'office, elles visent **la cible la plus proche**
+(héros ou familier) ; c'est le sort **Défi** de son arbre qui les force à l'affronter. **Tous les
+familiers ont une attaque.**
+
+| Sujet | v3 |
+|---|---|
+| Rempart | 24 PV, Riposte passive d6. **Plus de Garde.** |
+| Cible des créatures | La plus proche, héros ou familier, puis la plus blessée. |
+| Familiers | Chacun a une **attaque** : Braise d4 (3 cases), Serres d4 (6 cases, marque), Bond d4 (attire), Morsure d6, Piquants d4 (3 cases), Coup de queue d4. À chaque round, sans action : l'attaque ou la mission spéciale. |
+| Créatures | PV ×1,4 (au lieu de ×1,3), le reste comme en v2. |
+
+Étapes (150 parties par paire et par chemin) : retirer la Garde et donner une attaque à tous les
+familiers fait passer la mission de 86 % à 87 % ; le Rempart reste à 87 %, la Garde n'était donc pas
+nécessaire. Le Hérisson restait à 80 % avec des piquants au contact seulement : à 3 cases, il passe à 85 %.
+Les PV des créatures à ×1,4 ramènent la mission à 82 %.
+
+### Résultat v3 (500 parties par paire et par chemin, 15 000 parties)
+
+| Mesure | v2 | **v3** |
+|---|---|---|
+| Victoire | 85 % | **82 %** |
+| Raccourci / détour | 85 % / 85 % | **82 % / 82 %** |
+| Échecs par la lanterne / par les héros | 8 % / 7 % | **10 % / 8 %** |
+| Parties où un héros passe sous 25 % de ses PV | 53 % | 50 % |
+| Héros encore à terre à la fin | 16 % | 19 % |
+| Familiers épuisés par partie | 2,0 | 2,6 |
+
+- **Paires** : de 75 % (Tisseur + Passe-Ombre, Élémentaliste + Passe-Ombre) à 92 % (Tisseur + Pisteur).
+  Toutes dans la cible de 70 à 90 %, sauf Tisseur + Pisteur (92 %).
+- **Classes** : Passe-Ombre 77 %, Rempart 81 %, Élémentaliste 82 %, Lamesort 83 %, Tisseur 84 %, Pisteur 86 %.
+- **Races** : 81 à 83 %.
+- **Familiers** : Hérisson 79 %, Lynx 80 %, Salamandre 82 %, Hibou 83 %, Loir 84 %, Hermine 86 %.
+
+### À suivre
+
+- **Passe-Ombre** (77 %) : la classe la plus basse, dans les 6 paires les plus faibles.
+- **Défi** n'est pas simulé : la simulation joue des héros de niveau 1. Il faudra le tester avec les
+  niveaux 2 et plus.
+- **Rempart** : 3e sort de départ à trouver (Riposte est passive), branche Riposte de l'arbre à réécrire.
+- Reporter les créatures modifiées dans le bestiaire.

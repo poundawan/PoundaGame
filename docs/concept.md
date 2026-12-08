@@ -89,7 +89,7 @@ Les **Loutres** et le **peuple-oiseau** sont mis de côté pour une extension fu
 
 | Classe | Rôle | Magie |
 |---|---|---|
-| Rempart *(nom à revoir)* | Tank, **sac à PV** (24 PV) : les créatures à son contact doivent l'attaquer, et il rend chaque coup | Barrières de force |
+| Rempart *(nom à revoir)* | Tank, **sac à PV** (24 PV) : il rend chaque coup reçu au contact ; son sort Défi force les créatures à l'affronter | Barrières de force |
 | Tisseur | Soutien : soigne, renforce, entrave | Liens de lumière |
 | Lamesort | Corps à corps | Armes de lumière qui changent de forme |
 | Pisteur | Distance, pièges | Traits guidés et marques |
@@ -100,8 +100,8 @@ Les **Loutres** et le **peuple-oiseau** sont mis de côté pour une extension fu
 
 Salamandre de cendre, Hibou bleu, Lynx de nuit, Hermine des brumes, Hérisson de pierre,
 Loir des songes. Chacun a **une mission** (1 action : il va jusqu'à 4 cases, même dans le noir)
-et **un atout** (1 fois par combat, sans action). C'est un vrai équipier : il a sa case et ses PV,
-les créatures peuvent l'attaquer, et en combat il fait sa mission **à chaque round, sans action**
+et **un atout** (1 fois par combat, sans action). C'est un vrai équipier : il a sa case, ses PV et
+**une attaque** ; en combat, il attaque ou fait sa mission **à chaque round, sans action**
 ([duo.md](duo.md) §6).
 
 ## 5. La Brume, le rôle adverse

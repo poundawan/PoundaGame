@@ -196,7 +196,7 @@ const EQUIP=['talisman','bottes','pierre','bourse'];
 
 /* ================= Jeu à deux (docs/duo.md) ================= */
 // Relever un héros, règle « Ensemble », familiers équipiers, Curiosités ouvertes à tous.
-const DUO={relever:()=>TUNE.relever??true,ensemble:()=>TUNE.ensemble??2,fam:()=>TUNE.famUnit===false?null:Object.assign({pv:4,lien:2,def:1},TUNE.famUnit||{}),ouvert:()=>TUNE.ouvert??true,signes:()=>TUNE.signes??2,famFree:()=>TUNE.famFree??true,famBlock:()=>TUNE.famBlock??false,garde:()=>TUNE.garde??true,epines:()=>TUNE.epines??6,dmgUp:()=>TUNE.dmgUp??1};
+const DUO={relever:()=>TUNE.relever??true,ensemble:()=>TUNE.ensemble??2,fam:()=>TUNE.famUnit===false?null:Object.assign({pv:4,lien:2,def:1},TUNE.famUnit||{}),ouvert:()=>TUNE.ouvert??true,signes:()=>TUNE.signes??2,famFree:()=>TUNE.famFree??true,famBlock:()=>TUNE.famBlock??false,garde:()=>TUNE.garde??false,famAtk:()=>TUNE.famAtk??true,epines:()=>TUNE.epines??6,dmgUp:()=>TUNE.dmgUp??1};
 const famOf=(h)=>G.units.find((u)=>u.side==='f'&&u.owner===h.id);
 const famOk=(h)=>!DUO.fam()||!!(famOf(h)&&famOf(h).pv>0);
 
@@ -279,7 +279,7 @@ function placeHeroes(side){
 function nearFree(x0,y0){const seen=new Set([key(x0,y0)]);const q=[[x0,y0]];while(q.length){const[x,y]=q.shift();for(const[dx,dy]of[[1,0],[0,1],[0,-1],[-1,0]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(seen.has(k))continue;seen.add(k);const ch=cell(nx,ny);if(ch==='#'||solid(ch)||'OZ'.includes(ch))continue;if(!unitAt(nx,ny))return[nx,ny];q.push([nx,ny]);}}return null;}
 function spawn(kind,x,y){const n=heroes().length;const C=CRE[kind];const f=C.boss?(TUNE.fb??0.6):(TUNE.fc??0.25);
  const useF=TUNE.fc!=null||TUNE.fb!=null||TUNE.sz||TUNE.pvMul;
- const pv=C.fixed?C.pv:(useF?Math.round(C.pv*(TUNE.pvMul||1)*((TUNE.sz&&TUNE.sz[n])||1)*(1+f*(n-2))+1e-9):Math.round(PVT[kind][Math.min(5,Math.max(2,n))-2]*(C.boss?(TUNE.bossMul??TUNE.creMul??1.3):(TUNE.creMul??1.3))));
+ const pv=C.fixed?C.pv:(useF?Math.round(C.pv*(TUNE.pvMul||1)*((TUNE.sz&&TUNE.sz[n])||1)*(1+f*(n-2))+1e-9):Math.round(PVT[kind][Math.min(5,Math.max(2,n))-2]*(C.boss?(TUNE.bossMul??TUNE.creMul??1.4):(TUNE.creMul??1.4))));
  const u={id:'c'+(G.uid++),side:'c',kind,name:C.name||C.n,pv,pv0:pv,def:C.def,att:C.att+(C.att?(TUNE.att??2):0),dmg:C.dmg+(C.dmg&&C.att?2*DUO.dmgUp():0),mv:C.mv,fly:!!C.fly,big:!!C.boss,x,y,sleep:0,stuck:0,slow:0,lured:null,blind:0};
  u.name=C.n;G.units.push(u);return u;}
 function freeCells(pred){const out=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const ch=cell(x,y);if(solid(ch)||'OZ'.includes(ch))continue;if(unitAt(x,y))continue;if(pred&&!pred(x,y,ch))continue;out.push([x,y]);}return out;}
@@ -333,7 +333,8 @@ function famFollow(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0)return;const R=
  let best=null,bv=1e9;R.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);const dh=Math.abs(x-h.x)+Math.abs(y-h.y);const dc=cs.length?Math.min(...cs.map((u)=>dist({x,y},u))):0;const v=(dh===1?0:50+dh*10)+dc+c*0.1;if(v<bv){bv=v;best=[x,y];}});
  if(best){f.x=best[0];f.y=best[1];}}
 // Héros à terre : son familier fait sa mission seul, sans action, une fois par round
-function famAlone(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0||h.famRound===G.round)return;const F=h.fam;if(!['lynx','hermine','loir','herisson'].concat(DUO.famFree()?['salamandre','hibou']:[]).includes(F))return;
+function famAlone(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0||h.famRound===G.round)return;
+ if(DUO.famAtk()){const ts=famAtkTargets(h);if(!ts.length)return;h.famRound=G.round;const t=ts.sort((a,b)=>a.pv-b.pv)[0];const[nm,,die]=FATK[h.fam];log(`${f.name} veille sur ${h.name} et attaque seul.`,'');heroAttackFam(h,t,nm,die);if(h.fam==='lynx'&&t.pv>0)t.lured=h.id;return;}const F=h.fam;if(!['lynx','hermine','loir','herisson'].concat(DUO.famFree()?['salamandre','hibou']:[]).includes(F))return;
  const ts=famTargets(Object.assign({},h,{x:f.x,y:f.y}));if(!ts.length)return;h.famRound=G.round;
  const t=F==='loir'?ts.sort((a,b)=>b.att-a.att)[0]:F==='herisson'?ts.sort((a,b)=>Math.min(...alive('h').map((u)=>dist({x:a[0],y:a[1]},u)))-Math.min(...alive('h').map((u)=>dist({x:b[0],y:b[1]},u))))[0]:ts.sort((a,b)=>a.pv-b.pv)[0];
  log(`${f.name} veille sur ${h.name} et agit seul.`,'');
@@ -415,7 +416,15 @@ function famMission(h,tgt){if(!(DUO.fam()&&DUO.famFree()))G.acts--;h.famRound=G.
  else if(F==='salamandre')heroAttackFam(h,tgt,'Braise de la Salamandre');
  else if(F==='hibou'){tgt.markR=G.round;log(`Le Hibou tournoie au-dessus de ${tgt.name} : +2 pour la toucher ce round.`,'good');}
  afterAction();}
-function heroAttackFam(h,t,label){if(roll(h.mai-h.malus-t.def+preyBonus(t),label+' sur '+t.name))hurt(t,d(4)+h.dmgb,h);}
+function heroAttackFam(h,t,label,die){if(roll(h.mai-h.malus-t.def+preyBonus(t),label+' sur '+t.name))hurt(t,d(die||4)+h.dmgb,h);}
+// Attaque de familier (jeu à deux) : chacun a la sienne, en plus de sa mission spéciale
+const FATK={salamandre:['Braise',3,4],hibou:['Serres',6,4],lynx:['Bond',4,4],hermine:['Morsure',4,6],herisson:['Piquants',3,4],loir:['Coup de queue',4,4]};
+function famAtkTargets(h){const f=famOf(h);if(!f||f.pv<=0)return [];const r=h.fam==='herisson'&&TUNE.herR?TUNE.herR:FATK[h.fam][1];return alive('c').filter((c)=>dist(c,f)<=r&&!(c.kind==='lumivore'&&G.diving));}
+function famAttack(h,t){if(!(DUO.fam()&&DUO.famFree()))G.acts--;h.famRound=G.round;const F=h.fam;const[nm,,die]=FATK[F];
+ heroAttackFam(h,t,`${nm} (${FAMS[F].n})`,die);
+ if(F==='lynx'&&t.pv>0){t.lured=h.id;log(`${t.name}, furieux, ne voit plus que le Lynx.`,'');}
+ if(F==='hibou'&&t.pv>0){t.markR=G.round;log(`Le Hibou tournoie au-dessus de ${t.name} : +2 pour la toucher ce round.`,'good');}
+ afterAction();}
 function useAtout(h){const F=h.fam;h.atout++;
  if(F==='salamandre'){alive('c').filter((c)=>dist(c,h)<=2).forEach((c)=>{c.blind=1;});log('Éclat aveuglant de la Salamandre : −3 à l’attaque des créatures proches ce round.','good');}
  if(F==='hibou'){h.hitb=2;log('Le Hibou pique : +2 à la prochaine attaque.','good');}
@@ -444,7 +453,7 @@ function voilePhase(){
   if(c.kind==='blaireau'&&G.round%2===0&&!c.stuck){tgt=hs.slice().sort((a,b)=>a.pv-b.pv)[0];const spot=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[tgt.x+dx,tgt.y+dy]).find(([x,y])=>{const ch=cell(x,y);return !solid(ch)&&!'OZ#'.includes(ch)&&!unitAt(x,y);});
    if(spot){c.x=spot[0];c.y=spot[1];log('Le Blaireau s’enterre et ressort à côté de '+tgt.name+' !','bad');}}
   else if(c.kind==='cracheur'){const inr=hs.filter((h)=>dist(h,c)<=3);if(!inr.length)continue;tgt=inr.sort((a,b)=>dist(a,c)-dist(b,c)||a.pv-b.pv)[0];}
-  else{const fp=(u)=>u.side==='f'?(TUNE.famPen??2):0; /* la Brume vise les héros ; un familier seulement s'il est 2 cases plus près */tgt=hs.slice().sort((a,b)=>dist(a,c)+fp(a)-dist(b,c)-fp(b)||a.pv-b.pv)[0];
+  else{const fp=(u)=>u.side==='f'?(TUNE.famPen??0):0; /* les créatures attaquent la cible la plus proche, héros ou familier */tgt=hs.slice().sort((a,b)=>dist(a,c)+fp(a)-dist(b,c)-fp(b)||a.pv-b.pv)[0];
    if(dist(c,tgt)>1&&!c.stuck){const mp=Math.max(0,c.mv-(c.slow?1:0));const R=reach(c,mp);const F=bfsField(tgt.x,tgt.y,c);let best=null,bv=1e9;
     R.forEach((cost,k)=>{const[x,y]=k.split(',').map(Number);const v=(F.has(k)?F.get(k):40+Math.abs(x-tgt.x)+Math.abs(y-tgt.y))*10+cost;if(v<bv){bv=v;best=[x,y];}});
     if(best){c.x=best[0];c.y=best[1];const tr=G.traps.findIndex((t)=>t.x===c.x&&t.y===c.y);
@@ -887,8 +896,12 @@ function aiCombatStep(){
   if(!h.aiMoved&&dist(h,p)>1){const R=reach(h,mvOf(h));let best=null,bv=1e9;R.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);const dd=Math.abs(x-p.x)+Math.abs(y-p.y);if(dd===0)return;const v=dd*10+c;if(v<bv){bv=v;best=[x,y];}});
    if(best&&(best[0]!==h.x||best[1]!==h.y)){h.x=best[0];h.y=best[1];G.acts--;h.aiMoved=true;log(`${h.name} court vers ${p.name}.`,'');afterAction();return;}}}}
  if(famOk(h)&&aiAtout(h)){useAtout(h);return;}
- if(DUO.fam()&&DUO.famFree()&&famOk(h)&&h.famRound!==G.round&&h.famRest<G.round&&h.fam!=='herisson'){const ts=famTargets(h);if(ts.length){const F=h.fam;const t=F==='loir'?ts.filter((c)=>!c.sleep).sort((a,b)=>b.att-a.att)[0]:F==='hibou'?ts.sort((a,b)=>(b.big?1:0)-(a.big?1:0)||a.pv-b.pv)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];if(t){famMission(h,t);return;}}}
- if(DUO.fam()&&DUO.famFree()&&famOk(h)&&h.fam==='herisson'&&h.famRound!==G.round){const cs=alive('c');if(cs.length){const ts=famTargets(h).filter(([x,y])=>Math.abs(x-h.x)+Math.abs(y-h.y)===1);const t=ts.sort((a,b)=>Math.min(...cs.map((c)=>dist({x:a[0],y:a[1]},c)))-Math.min(...cs.map((c)=>dist({x:b[0],y:b[1]},c))))[0];if(t){famMission(h,t);return;}}}
+ if(DUO.fam()&&DUO.famFree()&&DUO.famAtk()&&famOk(h)&&h.famRound!==G.round){const F=h.fam;
+  if(F==='loir'){const sl=famTargets(h).filter((c)=>!c.sleep&&c.att>=13).sort((a,b)=>b.att-a.att)[0];if(sl){famMission(h,sl);return;}}
+  const ts=famAtkTargets(h);if(ts.length){const t=F==='hibou'?ts.sort((a,b)=>(b.big?1:0)-(a.big?1:0)||a.pv-b.pv)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];famAttack(h,t);return;}
+  if(F==='herisson'){const cs=alive('c');const tt=famTargets(h).filter(([x,y])=>Math.abs(x-h.x)+Math.abs(y-h.y)===1).sort((a,b)=>Math.min(...cs.map((c)=>dist({x:a[0],y:a[1]},c)))-Math.min(...cs.map((c)=>dist({x:b[0],y:b[1]},c))))[0];if(tt&&cs.length){famMission(h,tt);return;}}}
+ if(DUO.fam()&&DUO.famFree()&&!DUO.famAtk()&&famOk(h)&&h.famRound!==G.round&&h.famRest<G.round&&h.fam!=='herisson'){const ts=famTargets(h);if(ts.length){const F=h.fam;const t=F==='loir'?ts.filter((c)=>!c.sleep).sort((a,b)=>b.att-a.att)[0]:F==='hibou'?ts.sort((a,b)=>(b.big?1:0)-(a.big?1:0)||a.pv-b.pv)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];if(t){famMission(h,t);return;}}}
+ if(DUO.fam()&&DUO.famFree()&&!DUO.famAtk()&&famOk(h)&&h.fam==='herisson'&&h.famRound!==G.round){const cs=alive('c');if(cs.length){const ts=famTargets(h).filter(([x,y])=>Math.abs(x-h.x)+Math.abs(y-h.y)===1);const t=ts.sort((a,b)=>Math.min(...cs.map((c)=>dist({x:a[0],y:a[1]},c)))-Math.min(...cs.map((c)=>dist({x:b[0],y:b[1]},c))))[0];if(t){famMission(h,t);return;}}}
  if(canSpice(h)&&(h.pv0-h.pv>=3||h.e<=h.e0-2||G.round>=2)){spiceBoost(h);return;}
  if(h.gadget&&aiGadget(h))return;
  if(h.pv<=0.4*h.pv0){const it=['soinplus','soin','seveplus','seve'].find((i)=>h.bag.includes(i));if(it){useItem(h,it);return;}}
@@ -1051,7 +1064,7 @@ function showSetup(){
  $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.3 : les règles figées de la bible, les talents de race et la Brume, les dés lancés automatiquement.</p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">La Brume <select id="bm" style="width:auto"><option value="auto">jouée par l’appli</option><option value="joueur">jouée par un joueur</option></select></label><p class="hint" id="bmh"></p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4,5].map((n)=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label>
- <div class="setup">${rows}</div><p class="hint">Chaque héros a une race différente. À 2 héros : +3 PV chacun. Jeu à deux : on relève son partenaire (2 actions à côté de lui), +2 pour toucher une créature déjà attaquée ce round par l’autre héros, et chaque familier est un équipier (6 PV, épuisé jusqu’au prochain repos). Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
+ <div class="setup">${rows}</div><p class="hint">Chaque héros a une race différente. À 2 héros : +3 PV chacun. Jeu à deux : on relève son partenaire (2 actions à côté de lui), +2 pour toucher une créature déjà attaquée ce round par l’autre héros, et chaque familier est un équipier : 6 PV, une attaque ou sa mission à chaque round sans action, épuisé jusqu’au prochain repos. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="go">Entrer dans le Voile</button><button type="button" class="btn" id="simfull">Simuler la partie<small>l’IA joue, tu regardes tout</small></button><button type="button" class="btn" id="simfast">Simulation rapide<small>résultat et résumé, puis replay</small></button><label class="btn" for="rpfile" style="cursor:pointer">Ouvrir un replay<small>fichier .json téléchargé</small></label><input type="file" id="rpfile" accept=".json,application/json" hidden></div><p class="hint" id="rperr"></p>`;
  $('overlay').hidden=false;
  // Une race par héros : une race déjà choisie n'est plus proposée aux autres joueurs
