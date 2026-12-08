@@ -20,6 +20,8 @@
 | Races | **Curiosités et secrets ouverts à tous** ; Marqués et Astréens le font mieux (§7). Validé le 2026-12-08. |
 | Doublons | **Tout unique** : les deux héros ont une classe, une race et un familier différents. Donc **15 paires** de classes à équilibrer. Validé le 2026-12-08. |
 | Tuiles | **On garde 8 × 8 cases.** Validé le 2026-12-08. |
+| Races du jeu de base | **4 races : Humains, Marqués, Mah, Astréens.** Les **Loutres** et le **peuple-oiseau** sont mis de côté pour une **extension future** (§7 bis). Validé le 2026-12-08. |
+| Familiers | Les 6 sont gardés pour l'instant ; leur revue est à faire (§6). |
 | Textes | **Écrits pour un binôme** : « Vous êtes deux », choix à deux voix (« l'un de vous… l'autre… »), sans nommer race ni classe (§9). Validé le 2026-12-08. |
 
 ## 2. Principe directeur : la paire, pas le groupe
@@ -112,6 +114,22 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
 - Les tests « une tentative par héros » (signes de la borne) passent à **2 tentatives par héros**,
   ou à une tentative par héros et par repos.
 
+## 7 bis. Races mises de côté
+
+- **Loutres** (Fouineuses) et **peuple-oiseau** (Vol plané) quittent le jeu de base et sont gardés pour
+  une **extension future**. Ils ne sont plus mentionnés dans les textes ni proposés dans l'appli ;
+  leurs prompts et illustrations restent dans `descriptions-races.md` et `illustrations/gemini/`.
+- Conséquences :
+  - la règle « Déplacement 4 » n'existe plus dans le jeu de base : tous les héros ont Déplacement 3 ;
+  - le plafond d'Instinct 18 ne vaut plus que pour le Pisteur et les Marqués (`progression.md`, plafonds) ;
+  - la fouille améliorée et la nage n'ont plus de porteur : la Salamandre (fouille à distance) reste
+    la seule aide à la fouille ;
+  - les noms à trouver (peuple-oiseau, Loutres) ne sont plus urgents.
+- **Point à surveiller : les Astréens.** Les secrets étant ouverts à tous (§7), il ne leur reste que
+  « le faire mieux » et la direction de l'objectif. Leur talent est à renforcer pour valoir celui des
+  autres races (par exemple : 1 fois par mission, révéler la tuile suivante avant d'y entrer, ou
+  +1 Éclat de réserve plus marqué).
+
 ## 8. Équilibrage et rythme
 
 - **Brume** : budget fixé pour 2 héros. On part de **4 points par combat** *(à tester)* ; la question
@@ -136,7 +154,7 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
   §7 (la Brume n'est plus prioritaire).
 - ⬜ Arbres des 6 classes : autonomie (§4) et nœud de duo (§5).
 - ⬜ `jeu/index.html` : relever un héros, règle « Ensemble », familiers équipiers (§6), races (§7),
-  classes et familiers uniques, Brume à 4 points.
+  classes et familiers uniques, Brume à 4 points, Loutres et peuple-oiseau retirés du choix.
   Déjà fait : l'IA peut prendre le détour par la champignonnière à 2 héros, et la partie se lance à
   2 héros par défaut.
 

@@ -11,7 +11,7 @@ Rappels déjà validés, inchangés :
   (au choix du joueur). Tous les 5 niveaux : +1 Éclat. Tous les 10 niveaux : +1 Défense.
 - Plafonds :
   - Maîtrise 16 ;
-  - Instinct 16 (18 pour le Pisteur, les Marqués et les Loutres) ;
+  - Instinct 16 (18 pour le Pisteur et les Marqués ; les Loutres, mises de côté, l'avaient aussi) ;
   - Défense 8 (10 pour le Rempart) ;
   - Éclats 10 (12 pour l'Élémentaliste, 11 pour le Tisseur, +1 pour les Astréens).
 - 3 sorts au niveau 1. Les autres s'apprennent dans l'arbre.
@@ -238,7 +238,7 @@ deux classes, palier par palier : **10 %** au plus.
   derrière les héros. Faut-il la multiplier selon la profondeur ?
 - **Fusion des Marqués** : la Fusion arrive pour tous au Lien 3. Le palier Cœur du Voile
   des Marqués devient donc « Fusion sans épuisement » : à confirmer.
-- **Autres paliers de race** : ceux des Mah, du peuple-oiseau, des Loutres et des Astréens
+- **Autres paliers de race** : ceux des Mah et des Astréens (peuple-oiseau et Loutres : mis de côté pour une extension)
   aux niveaux 6, 11 et 16.
 - **Règle de choix des nœuds** de la Brume en mode auto.
 - **Budget d'invocation** et **XP des créatures** par profondeur, à fixer par simulation.

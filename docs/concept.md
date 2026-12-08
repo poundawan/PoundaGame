@@ -48,7 +48,7 @@ pas un brouillard noir ; révéler une tuile lui rend ses couleurs. Pas de viole
 ### Caractéristiques
 - Fixées par la **classe** : PV, Défense (0 à 6 au départ), Maîtrise (toucher), Instinct
   (exploration), Éclats (réserve de magie).
-- Fixées par la **race** : Déplacement (3 cases, 4 pour le peuple-oiseau) et Souffle (3 pour tous).
+- Communes à tous : Déplacement 3 cases et Souffle 3.
 
 ### Deux modes
 - **Exploration** : pas de tours. On agit librement sur la tuile (fouiller, interagir, se reposer),
@@ -74,16 +74,16 @@ Le joueur choisit librement sa **race**, sa **classe** et son **familier**. Chaq
 pouvoir tenir seule : toutes les paires de classes doivent pouvoir réussir une mission ([duo.md](duo.md) §4). Tout passe par la magie ;
 les éléments ne sont qu'une saveur de l'Élémentaliste.
 
-### 6 races (un talent chacune, utilisé quand le joueur le veut)
+### 4 races (un talent chacune, utilisé quand le joueur le veut)
 
 | Race | Talent |
 |---|---|
 | Humains | **Inventeur** : gadgets (fusée éclairante, filet lesté, onguent) ou consommables améliorés |
-| Marqués | **Révélations** : seuls à étudier les Curiosités du Voile ; le talent s'éveille par paliers |
+| Marqués | **Révélations** : étudient les Curiosités du Voile sans test ; le talent s'éveille par paliers |
 | Mah | **Boost d'épice** : +1 Éclat et +3 PV, +1 case en combat pendant 2 rounds |
-| Peuple-oiseau *(nom à trouver)* | **Vol plané** : Déplacement 4, survole obstacles et créatures |
-| Loutres *(nom à trouver)* | **Fouineuses** : Seconde chance ou Bonne pioche en fouille, Poches profondes ; nage |
-| Astréens | **Boussole céleste** : voient les secrets de chaque tuile et la direction de l'objectif |
+| Astréens | **Boussole céleste** : voient les secrets de chaque tuile et la direction de l'objectif (talent à renforcer) |
+
+Les **Loutres** et le **peuple-oiseau** sont mis de côté pour une extension future ([duo.md](duo.md) §7 bis).
 
 ### 6 classes
 
@@ -170,7 +170,7 @@ Textes : [scenario/mission1.md](scenario/mission1.md) ; tuiles : [tuiles/mission
 
 ## 11. Questions ouvertes
 
-- **Noms** : titre du jeu, nom du monde, peuple-oiseau, Loutres, Rempart, Passe-Ombre.
+- **Noms** : titre du jeu, nom du monde, Rempart, Passe-Ombre (peuple-oiseau et Loutres : pour l'extension).
 - **But du jeu et durée de vie** : que devient la campagne si l'on peut faire reculer le Voile ?
 - **Jeu à deux** : héros relevés, combinaisons en duo, autonomie des classes, rôle des familiers
   (voir [duo.md](duo.md)).
