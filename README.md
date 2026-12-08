@@ -9,7 +9,7 @@ qui sert de **Maître du Jeu autonome** (ou d'assistant pour un MJ incarné).
 ## Documentation
 
 - [Document de concept](docs/concept.md)
-- [Le jeu à deux : recentrage](docs/duo.md)
+- [Le jeu à deux : recentrage](docs/duo.md) · [simulations du jeu à deux](docs/simulations-duo.md)
 - [La Brume jouée (règles de travail)](docs/brume.md)
 - [Arbres de progression : le cadre commun](docs/progression.md)
 - [Simulations des arbres de progression](docs/simulations-arbres.md)

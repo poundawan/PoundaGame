@@ -142,6 +142,17 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
 - **Simulations** : `sim11` simule des groupes de 4. Une nouvelle simulation joue **toutes les paires**,
   aux niveaux 1, 5, 10, 15 et 20.
 
+## 8 bis. Premières simulations (2026-12-08)
+
+Détails : [simulations-duo.md](simulations-duo.md). Avec toutes les règles ci-dessus, la mission 1 passe
+de 84 % à 93 % de victoires ; en supprimant le bonus de +1 aux dégâts à 2 héros, elle revient à **85 %**.
+Trois problèmes ressortent :
+
+- **le combat ne menace presque plus les héros** (les familiers bloquent et encaissent) : toute la
+  difficulté vient de la lanterne ;
+- **le Rempart reste trop faible** (73 % ; Rempart + Tisseur à 63 %) ;
+- **le raccourci est bien plus dur que le détour** (76 % contre 94 %).
+
 ## 9. Documents à mettre à jour
 
 - ✅ `concept.md` (format, Brume, questions ouvertes) et `brume.md` (variante).
@@ -153,8 +164,9 @@ Avec 2 héros, la plupart des parties n'ont ni Marqué ni Astréen : leur conten
 - ⬜ `progression.md` : §6 (nouveau héros en cours de campagne : remplacer un héros du duo),
   §7 (la Brume n'est plus prioritaire).
 - ⬜ Arbres des 6 classes : autonomie (§4) et nœud de duo (§5).
-- ⬜ `jeu/index.html` : relever un héros, règle « Ensemble », familiers équipiers (§6), races (§7),
-  classes et familiers uniques, Brume à 4 points, Loutres et peuple-oiseau retirés du choix.
+- ✅ `jeu/index.html` : relever un héros, règle « Ensemble », familiers équipiers (§6), Curiosités
+  ouvertes (§7), 2 essais aux signes, Brume à 4 points, plus de +1 aux dégâts à 2 héros, Loutres et
+  peuple-oiseau retirés du choix. Reste : classes et familiers uniques dans l'écran de préparation.
   Déjà fait : l'IA peut prendre le détour par la champignonnière à 2 héros, et la partie se lance à
   2 héros par défaut.
 

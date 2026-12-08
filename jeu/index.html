@@ -194,6 +194,12 @@ const ITEMS={soinplus:'Potion de soin améliorée (+9 PV)',seveplus:'Sève de lu
  talisman:'Talisman d’écorce (+1 Défense)',bottes:'Bottes de mousse (+1 case)',pierre:'Pierre-focus (+1 Maîtrise)',bourse:'Bourse à éclats (+1 Éclat de réserve)'};
 const EQUIP=['talisman','bottes','pierre','bourse'];
 
+/* ================= Jeu à deux (docs/duo.md) ================= */
+// Relever un héros, règle « Ensemble », familiers équipiers, Curiosités ouvertes à tous.
+const DUO={relever:()=>TUNE.relever??true,ensemble:()=>TUNE.ensemble??2,fam:()=>TUNE.famUnit===false?null:Object.assign({pv:4,lien:2,def:1},TUNE.famUnit||{}),ouvert:()=>TUNE.ouvert??true,signes:()=>TUNE.signes??2};
+const famOf=(h)=>G.units.find((u)=>u.side==='f'&&u.owner===h.id);
+const famOk=(h)=>!DUO.fam()||!!(famOf(h)&&famOf(h).pv>0);
+
 /* ================= Outils ================= */
 let G=null;
 const $=(id)=>document.getElementById(id);
@@ -230,7 +236,7 @@ function reach(u,mp){
  while(q.length){q.sort((a,b)=>a[2]-b[2]);const[x,y,c]=q.shift();
   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;const ch=cell(nx,ny);if(ch==='#')continue;
    const sc=stepCost(u,ch);if(sc>=99)continue;const nc=c+sc;if(nc>mp)continue;
-   const o=unitAt(nx,ny);if(o&&o.side!==u.side&&!glider(u))continue;
+   const o=unitAt(nx,ny);if(o&&o.side!==u.side&&!glider(u)&&!(u.side==='h'&&o.side==='f'))continue;
    if(u.side==='c'&&G.blocks.includes(key(nx,ny)))continue;
    if(!res.has(key(nx,ny))||res.get(key(nx,ny))>nc){res.set(key(nx,ny),nc);q.push([nx,ny,nc]);}}}
  for(const k of [...res.keys()]){const[x,y]=k.split(',').map(Number);const o=unitAt(x,y);if((o&&o!==u)||(k!==key(u.x,u.y)&&!canStand(u,cell(x,y))))res.delete(k);}
@@ -251,11 +257,13 @@ function newGame(cfg,bmode){
   armor:{},force:{},illum:{},traps:[],blocks:[],dark:0,phase2:false,diving:false,visited:{},carnet:[],xp:{},altar:false,over:null,chest:false,peek:null,uid:1,rapport:{eau:false,borne:false,lumiere:false,predateur:false},stats:{tiles:[],fights:[],kills:{},items:[],secrets:0,talents:{}},phase:0,revel:[],lastFail:null,offer:null,
   brume:{mode:bmode==='joueur'?'joueur':'auto',pts:0,gained:0,spent:0,ev:(TUNE.bEv??3),evT:{}},bphase:null,roots:null,thick:false,canDive:false};
  cfg.forEach((h,i)=>{const C=CLASSES[h.cls];const duo=n===2;
-  const u={id:'h'+i,side:'h',name:h.name||('Héros '+(i+1)),race:h.race,cls:h.cls,fam:h.fam,pv0:C.pv+(duo?3:0),def:C.def,mai:C.mai,e0:C.ecl,inst:C.inst,
-   mv:h.race==='oiseau'?4:3,dmgb:duo?1:0,bag:['soin','souffle'],eq:[],x:0,y:0,down:false,free:true,atout:0,famRound:-1,famRest:-1,
+  const u={id:'h'+i,side:'h',name:h.name||('Héros '+(i+1)),race:h.race,cls:h.cls,fam:h.fam,pv0:C.pv+(duo?(TUNE.duoPV??3):0),def:C.def,mai:C.mai,e0:C.ecl,inst:C.inst,
+   mv:h.race==='oiseau'?4:3,dmgb:duo?(TUNE.duoDmg??0):0,bag:['soin','souffle'],eq:[],x:0,y:0,down:false,free:true,atout:0,famRound:-1,famRest:-1,
    riposte:false,light:0,dodge:false,immune:false,hitb:0,dmgx:false,malus:0,color:C.c,
    spice:0,spiceC:false,spiceE:-1,invE:-1,gadget:null,fouineE:-1,pocheC:false};
-  u.pv=u.pv0;u.e=u.e0;G.units.push(u);G.xp[u.id]=0;});
+  u.pv=u.pv0;u.e=u.e0;G.units.push(u);G.xp[u.id]=0;
+  const FU=DUO.fam();if(FU&&h.fam){const pv=FU.pv+FU.lien*1;G.units.push({id:'f'+i,side:'f',owner:u.id,fam:h.fam,name:FAMS[h.fam].n+' de '+u.name,pv,pv0:pv,def:FU.def,x:0,y:0,down:false,color:C.c});}});
+ G.stats.raised=0;G.stats.famKo=0;
  G.sel='h0';
  logIntro();
  
@@ -266,17 +274,19 @@ function placeHeroes(side){
  while(q.length&&spots.length<hs.length){const[x,y]=q.shift();const k=key(x,y);if(seen.has(k))continue;seen.add(k);
   const ch=cell(x,y);if(ch==='#'||solid(ch)||'OZ'.includes(ch))continue;if(!unitAt(x,y))spots.push([x,y]);
   for(const[dx,dy]of[[1,0],[0,1],[0,-1],[-1,0]])q.push([x+dx,y+dy]);}
- hs.forEach((h,i)=>{if(spots[i]){h.x=spots[i][0];h.y=spots[i][1];}});}
+ hs.forEach((h,i)=>{if(spots[i]){h.x=spots[i][0];h.y=spots[i][1];}});
+ G.units.filter((u)=>u.side==='f'&&u.pv>0).forEach((f)=>{const o=byId(f.owner);const c=nearFree(o.x,o.y);if(c){f.x=c[0];f.y=c[1];}});}
+function nearFree(x0,y0){const seen=new Set([key(x0,y0)]);const q=[[x0,y0]];while(q.length){const[x,y]=q.shift();for(const[dx,dy]of[[1,0],[0,1],[0,-1],[-1,0]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(seen.has(k))continue;seen.add(k);const ch=cell(nx,ny);if(ch==='#'||solid(ch)||'OZ'.includes(ch))continue;if(!unitAt(nx,ny))return[nx,ny];q.push([nx,ny]);}}return null;}
 function spawn(kind,x,y){const n=heroes().length;const C=CRE[kind];const f=C.boss?(TUNE.fb??0.6):(TUNE.fc??0.25);
  const useF=TUNE.fc!=null||TUNE.fb!=null||TUNE.sz||TUNE.pvMul;
- const pv=C.fixed?C.pv:(useF?Math.round(C.pv*(TUNE.pvMul||1)*((TUNE.sz&&TUNE.sz[n])||1)*(1+f*(n-2))+1e-9):PVT[kind][Math.min(5,Math.max(2,n))-2]);
+ const pv=C.fixed?C.pv:(useF?Math.round(C.pv*(TUNE.pvMul||1)*((TUNE.sz&&TUNE.sz[n])||1)*(1+f*(n-2))+1e-9):Math.round(PVT[kind][Math.min(5,Math.max(2,n))-2]*(C.boss?(TUNE.bossMul??TUNE.creMul??1):(TUNE.creMul??1))));
  const u={id:'c'+(G.uid++),side:'c',kind,name:C.name||C.n,pv,pv0:pv,def:C.def,att:C.att+(C.att?(TUNE.att||0):0),dmg:C.dmg,mv:C.mv,fly:!!C.fly,big:!!C.boss,x,y,sleep:0,stuck:0,slow:0,lured:null,blind:0};
  u.name=C.n;G.units.push(u);return u;}
 function freeCells(pred){const out=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const ch=cell(x,y);if(solid(ch)||'OZ'.includes(ch))continue;if(unitAt(x,y))continue;if(pred&&!pred(x,y,ch))continue;out.push([x,y]);}return out;}
 function far(n){const hs=alive('h');return shuffle(freeCells((x,y)=>hs.every((h)=>Math.abs(h.x-x)+Math.abs(h.y-y)>=4))).slice(0,n);}
 function enterTile(id,side){
  if(G.stats){const L=G.stats.tiles[G.stats.tiles.length-1];if(L)L.out=G.charge;G.stats.tiles.push({id,inn:G.charge,out:null});}
- G.units=G.units.filter((u)=>u.side==='h');G.tile=id;G.from=side;G.blocks=[];G.traps=[];G.peek=null;
+ G.units=G.units.filter((u)=>u.side==='h'||u.side==='f');G.tile=id;G.from=side;G.blocks=[];G.traps=[];G.peek=null;
  const T=TILES[id];placeHeroes(side);G.visited[id]=true;
  log(`— ${T.name} —`,'');log(T.story,'story');
  if(T.secret){const ast=alive('h').some((h)=>h.race==='astreen');
@@ -299,18 +309,36 @@ function enterTile(id,side){
 /* ================= Combat ================= */
 function startCombat(){
  G.mode='combat';G.round=1;G.armor={};G.force={};G.illum={};
- const hs=alive('h');G.offer=null;G.lastFail=null;hs.forEach((h)=>{h.spiceC=false;h.pocheC=false;h.spice=0;h.atout=0;h.famRest=-1;h.famRound=-1;h.ini=d(6);h.riposte=false;h.light=0;h.dodge=false;h.immune=false;h.hitb=0;h.dmgx=false;});
+ const hs=alive('h');G.offer=null;G.lastFail=null;heroes().forEach((h)=>{h.raisedC=false;});hs.forEach((h)=>{h.spiceC=false;h.pocheC=false;h.spice=0;h.atout=0;h.famRest=-1;h.famRound=-1;h.ini=d(6);h.riposte=false;h.light=0;h.dodge=false;h.immune=false;h.hitb=0;h.dmgx=false;});
  hs.sort((a,b)=>a.ini-b.ini||b.inst-a.inst||b.mai-a.mai||b.pv-a.pv);
  G.order=hs.map((h)=>h.id);G.stats.fights.push({tile:G.tile,foes:alive('c').map((c)=>c.name),rounds:0,down:0});log('Combat ! Initiative au d6 : '+hs.map((h)=>`${h.name} ${h.ini}`).join(', ')+'.','bad');
  G.brume.pts+=bGain();G.brume.gained+=bGain();G.turn=-1;
  if(BJ()){G.bphase={step:'setup'};log('La Brume prépare ses créatures…','bad');return;}
  autoInvoke(CONS[tile().fight]||[]);nextHero();}
+function canRaise(h,p){return DUO.relever()&&p&&p!==h&&p.down&&!(G.mode==='combat'&&p.raisedC);}
+function raise(h,p){p.down=false;p.pv=Math.ceil(p.pv0/2);if(G.mode==='combat')p.raisedC=true;G.stats.raised++;
+ if(unitAt(p.x,p.y)){const c=nearFree(p.x,p.y);if(c){p.x=c[0];p.y=c[1];}}
+ log(`${h.name} relève ${p.name} (${p.pv}/${p.pv0} PV).`,'good');
+ if(G.mode==='combat'){G.acts=0;afterAction();}else{h.free=false;render();}}
 function curHero(){return G.mode==='combat'?byId(G.order[G.turn]):byId(G.sel);}
 function nextHero(){
  G.pending=null;
+ {const prev=G.turn>=0?byId(G.order[G.turn]):null;if(prev&&!prev.down)famFollow(prev);}
  while(true){if(!alive('h').length){checkEnd();return;}G.turn++;
   if(G.turn>=G.order.length){if(BJ()){startBrumePhase();return;}voilePhase();if(G.over||G.mode!=='combat')return;G.round++;G.turn=0;}
-  const h=byId(G.order[G.turn]);if(h&&!h.down){startHeroTurn(h);return;}}}
+  const h=byId(G.order[G.turn]);if(h&&!h.down){startHeroTurn(h);return;}
+  if(h&&h.down)famAlone(h);if(G.over||G.mode!=='combat')return;}}
+// Le familier se place à côté de son héros, du côté des créatures (déplacement gratuit de 3 cases)
+function famFollow(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0)return;const R=reach(Object.assign({},f,{mv:3,race:null}),3);const cs=alive('c');
+ let best=null,bv=1e9;R.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);const dh=Math.abs(x-h.x)+Math.abs(y-h.y);const dc=cs.length?Math.min(...cs.map((u)=>dist({x,y},u))):0;const v=(dh===1?0:50+dh*10)+dc+c*0.1;if(v<bv){bv=v;best=[x,y];}});
+ if(best){f.x=best[0];f.y=best[1];}}
+// Héros à terre : son familier fait sa mission seul, sans action, une fois par round
+function famAlone(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0||h.famRound===G.round)return;const F=h.fam;if(!['lynx','hermine','loir','herisson'].includes(F))return;
+ const ts=famTargets(Object.assign({},h,{x:f.x,y:f.y}));if(!ts.length)return;h.famRound=G.round;
+ const t=F==='loir'?ts.sort((a,b)=>b.att-a.att)[0]:F==='herisson'?ts.sort((a,b)=>Math.min(...alive('h').map((u)=>dist({x:a[0],y:a[1]},u)))-Math.min(...alive('h').map((u)=>dist({x:b[0],y:b[1]},u))))[0]:ts.sort((a,b)=>a.pv-b.pv)[0];
+ log(`${f.name} veille sur ${h.name} et agit seul.`,'');
+ if(F==='lynx'){heroAttackFam(h,t,'Bond du Lynx');if(t.pv>0)t.lured=h.id;}else if(F==='hermine')heroAttackFam(h,t,'Morsure de l’Hermine');
+ else if(F==='loir'){t.sleep=1;log(`La berceuse du Loir endort ${t.name}.`,'good');}else G.blocks.push(key(t[0],t[1]));}
 function startHeroTurn(h){
  G.sel=h.id;G.acts=2;h.e=Math.min(h.e0,h.e+1);if(!TUNE.riposteLong)h.riposte=false;h.dodge=false;h.moved=false;
  if(h.immune){h.immune=false;}
@@ -320,11 +348,13 @@ function attackScore(h,t){let s=h.mai-h.malus-t.def;
  if(Object.values(G.illum).includes(t.id))s+=(TUNE.illum??1);
  if(h.hitb){s+=h.hitb;}
  s+=preyBonus(t);
+ if(DUO.ensemble()&&G.mode==='combat'&&t.side==='c'&&t.ensR===G.round&&t.ensBy!==h.id)s+=DUO.ensemble();
  if(h.cls==='rempart'&&TUNE.ramp&&G.mode==='combat')s+=Math.min(TUNE.ramp,G.round-1);
  return s;}
 function hurt(t,n,src){
  if(t.side==='h'){if(t.immune){log(`${t.name} est protégé par la boule de piquants de son Hérisson : aucun dégât.`,'good');return;}
-  t.pv-=n;if(G.stats){G.stats.dmgTaken=(G.stats.dmgTaken||0)+n;const r=Math.max(0,t.pv)/t.pv0;G.stats.minR=Math.min(G.stats.minR??1,r);if(r<=0.25)G.stats.close=(G.stats.close||0)+1;}log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'bad');if(t.pv<=0){t.pv=0;t.down=true;log(`${t.name} est à terre !`,'bad');}return;}
+  t.pv-=n;if(G.stats){G.stats.dmgTaken=(G.stats.dmgTaken||0)+n;const r=Math.max(0,t.pv)/t.pv0;G.stats.minR=Math.min(G.stats.minR??1,r);if(r<=0.25)G.stats.close=(G.stats.close||0)+1;}log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'bad');if(t.pv<=0){t.pv=0;t.down=true;log(`${t.name} est à terre !`+(DUO.relever()&&!t.raisedC?' Son partenaire peut le relever.':''),'bad');}return;}
+ if(t.side==='f'){t.pv-=n;log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'bad');if(t.pv<=0){t.pv=0;G.stats.famKo++;log(`${t.name} est épuisé : il se met à l’abri jusqu’au prochain repos.`,'bad');}return;}
  t.pv-=n;log(`${t.name} perd ${n} PV (${Math.max(0,t.pv)}/${t.pv0}).`,'good');
  if(t.pv<=0)kill(t,src);
  else if(t.kind==='lumivore'&&!G.phase2&&t.pv<=t.pv0/2){if(BJ()){if(!G.canDive){G.canDive=true;log('Le Lumivore, blessé, pourrait plonger dans le mycélium…','bad');}}else dive(t);}}
@@ -334,7 +364,7 @@ function kill(t,src){t.pv=0;log(`${t.name} est vaincu.`,'good');
  if(t.kind==='blaireau')gainItem(drawEquip(),src&&src.side==='h'?src:alive('h')[0],'Le Blaireau laisse');
  if(t.kind==='leurre')log('Le leurre s’éteint : le Lumivore ne peut plus voler votre lumière.','good');
  if(t.kind==='lumivore'){noteRapport('predateur');G.units.filter((u)=>u.side==='c').forEach((u)=>{u.pv=0;});gainItem(drawEquip(),alive('h')[0],'Le Lumivore laisse');gainItem(drawEquip(),alive('h')[1]||alive('h')[0],'Le Lumivore laisse');}
- G.units=G.units.filter((u)=>u.side==='h'||u.pv>0);
+ G.units=G.units.filter((u)=>u.side==='h'||u.side==='f'||u.pv>0);
  Object.keys(G.illum).forEach((k)=>{if(G.illum[k]===t.id)delete G.illum[k];});
  checkEnd();}
 function checkEnd(){
@@ -352,7 +382,7 @@ function endCombat(){G.bphase=null;const F=G.stats.fights[G.stats.fights.length-
 function spend(h,c){h.e-=c;G.acts--;}
 function afterAction(){if(G.over)return render();if(G.mode!=='combat')return render();const h=curHero();if(!h||h.down||G.acts<=0)nextHero();render();}
 function heroAttack(h,t,die,label){
- const s=attackScore(h,t);if(roll(s,`${label} de ${h.name} sur ${t.name}`)){
+ const s=attackScore(h,t);if(G.mode==='combat'&&t.ensR!==G.round){t.ensR=G.round;t.ensBy=h.id;}if(roll(s,`${label} de ${h.name} sur ${t.name}`)){
   let dm=d(die)+h.dmgb+(h.cls==='rempart'&&TUNE.ramp&&G.mode==='combat'?Math.min(TUNE.ramp,G.round-1):0);if(h.dmgx){dm+=d(4);h.dmgx=false;log('Morsure de l’Hermine : +d4.','');}
   h.hitb=0;hurt(t,dm,h);return true;}h.hitb=0;return false;}
 function castSpell(h,sid,tgt){
@@ -401,13 +431,15 @@ function voilePhase(){
   if(c.kind==='vesse'||c.kind==='leurre')continue;
   if(c.sleep){c.sleep=0;log(`${c.name} dort.`,'');continue;}
   if(c.kind==='lumivore'){bossTurn(c,leurre);continue;}
-  const hs=alive('h');if(!hs.length)return;
+  const hs=alive('h').concat(DUO.fam()?alive('f'):[]);if(!alive('h').length)return;
+  if(c.lured&&DUO.fam()){const f=famOf(byId(c.lured));c.lured=null;if(f&&f.pv>0){if(dist(c,f)>1&&!c.stuck){const R=reach(c,c.mv);const FF=bfsField(f.x,f.y,c);let best=null,bv=1e9;R.forEach((cost,k)=>{const v=(FF.get(k)??99)*10+cost;if(v<bv){bv=v;best=k.split(',').map(Number);}});if(best){c.x=best[0];c.y=best[1];}}
+    if(dist(c,f)<=(c.kind==='cracheur'?3:1))creatureAttack(c,f);continue;}}
   if(c.lured){const owner=byId(c.lured);c.lured=null;if(owner&&!owner.down){if(roll(c.att-2,`${c.name} attaque le Lynx de ${owner.name}`)){owner.famRest=G.round+1;log('Le Lynx est touché : il se repose un round.','bad');}continue;}}
   let tgt;
   if(c.kind==='blaireau'&&G.round%2===0&&!c.stuck){tgt=hs.slice().sort((a,b)=>a.pv-b.pv)[0];const spot=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[tgt.x+dx,tgt.y+dy]).find(([x,y])=>{const ch=cell(x,y);return !solid(ch)&&!'OZ#'.includes(ch)&&!unitAt(x,y);});
    if(spot){c.x=spot[0];c.y=spot[1];log('Le Blaireau s’enterre et ressort à côté de '+tgt.name+' !','bad');}}
   else if(c.kind==='cracheur'){const inr=hs.filter((h)=>dist(h,c)<=3);if(!inr.length)continue;tgt=inr.sort((a,b)=>dist(a,c)-dist(b,c)||a.pv-b.pv)[0];}
-  else{tgt=hs.slice().sort((a,b)=>dist(a,c)-dist(b,c)||a.pv-b.pv)[0];
+  else{const fp=(u)=>u.side==='f'?(TUNE.famPen??2):0; /* la Brume vise les héros ; un familier seulement s'il est 2 cases plus près */tgt=hs.slice().sort((a,b)=>dist(a,c)+fp(a)-dist(b,c)-fp(b)||a.pv-b.pv)[0];
    if(dist(c,tgt)>1&&!c.stuck){const mp=Math.max(0,c.mv-(c.slow?1:0));const R=reach(c,mp);const F=bfsField(tgt.x,tgt.y,c);let best=null,bv=1e9;
     R.forEach((cost,k)=>{const[x,y]=k.split(',').map(Number);const v=(F.has(k)?F.get(k):40+Math.abs(x-tgt.x)+Math.abs(y-tgt.y))*10+cost;if(v<bv){bv=v;best=[x,y];}});
     if(best){c.x=best[0];c.y=best[1];const tr=G.traps.findIndex((t)=>t.x===c.x&&t.y===c.y);
@@ -447,15 +479,15 @@ function dive(b){G.phase2=true;G.diving=true;G.canDive=false;G.dark=2;log('Le Lu
  if(!BJ()){const n=CONS.boss2.length;let k=0;tile().g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='*'&&!unitAt(x,y)&&k<n&&G.brume.pts>=cost('cracheur')){k++;invoke('cracheur',x,y);}}));}}
 function bossTurn(b,leurre){
  if(G.diving){G.diving=false;log('Le Lumivore reste sous le mycélium…','');return;}
- const hs=alive('h');if(!hs.length)return;
+ const hs=alive('h');if(!hs.length)return;const tg=hs.concat(DUO.fam()?alive('f'):[]);
  if(leurre&&leurre.pv>0){const farH=hs.slice().sort((a,c)=>dist(c,b)-dist(a,b))[0];lureHero(b,farH);}
- const inr=hs.filter((h)=>dist(h,b)<=4);if(!inr.length){log('Le Lumivore guette, immobile.','');return;}
+ const inr=tg.filter((h)=>dist(h,b)<=4);if(!inr.length){log('Le Lumivore guette, immobile.','');return;}
  langue(b,inr.sort((a,c)=>a.pv-c.pv)[0]);}
 
 /* ================= La Brume : invocations, joueur Brume, événements ================= */
 const BJ=()=>!!(G&&G.brume&&G.brume.mode==='joueur'&&!SIM.auto);
 const cost=(k)=>RANG[RANG_OF[k]].c;
-const bGain=()=>TUNE.bGain??5;
+const bGain=()=>TUNE.bGain??4; // jeu à deux : 4 points par combat (à tester)
 function invokeCells(){const hs=alive('h');return freeCells((x,y,ch)=>(G.phase2&&ch==='*')||hs.every((h)=>dist({x,y},h)>=3));}
 function invoke(kind,x,y){G.brume.pts-=cost(kind);G.brume.spent+=cost(kind);const u=spawn(kind,x,y);
  const F=G.stats.fights[G.stats.fights.length-1];if(F&&G.mode==='combat')F.foes.push(u.name);
@@ -579,7 +611,7 @@ const RAPPORT={eau:['L’eau du ruisseau','claire et potable : un camp pourra vi
 const RAPPORT_XP=3;
 function noteRapport(k){if(!G.rapport||G.rapport[k])return;G.rapport[k]=true;log(`📜 Rapport de reconnaissance : ${RAPPORT[k][0]}, ${RAPPORT[k][1]}.`,'good');}
 function doEau(h){h.free=false;log(`${h.name} prélève et goûte l’eau du ruisseau.`,'story');noteRapport('eau');render();}
-function doSignes(h){G.tried=G.tried||{};G.tried['signes|'+h.id]=true;
+function doSignes(h){G.tried=G.tried||{};G.tried['signes|'+h.id]=(G.tried['signes|'+h.id]||0)+1;
  if(roll(instOf(h),`${h.name} recopie les signes de la borne (Instinct)`))noteRapport('borne');else log('Les signes se brouillent sous les yeux… un autre peut essayer.','');render();}
 
 /* ================= Exploration ================= */
@@ -611,7 +643,7 @@ function offerDraw(){const O=G.offer;if(!O||O.cards.length>1)return;const ot=byI
 function offerKeep(i){const O=G.offer;if(!O)return;G.offer=null;O.cards.forEach((c,j)=>{if(j!==i)G.deck.unshift(c);});gainItem(O.cards[i],byId(O.hid),'Trouvé');render();}
 function resolveOffer(){if(G.offer)offerKeep(0);}
 const VAL={bourse:6,talisman:6,pierre:6,bottes:5,cristal:4,soin:4,eclat:3,seve:3,souffle:3,bulle:1};
-function itemVal(c){return c==='curio'?(alive('h').some((u)=>u.race==='marque')?4:0):(VAL[c]||2);}
+function itemVal(c){return c==='curio'?((DUO.ouvert()||alive('h').some((u)=>u.race==='marque'))?4:0):(VAL[c]||2);}
 // Boost d'épice (Mah)
 function canSpice(h){return h.race==='mah'&&(G.mode==='combat'?!h.spiceC:h.spiceE!==G.phase);}
 function spiceBoost(h){if(!canSpice(h))return;if(G.mode==='combat'){h.spiceC=true;h.spice=2;}else h.spiceE=G.phase;tal('epice');
@@ -630,12 +662,15 @@ function useGadget(h,t){const g=h.gadget;if(!g)return;h.gadget=null;tal('g_'+g);
  render();}
 // Révélations (Marqués)
 function curioHolder(h){return [h].concat(alive('h')).find((u)=>u.bag.includes('curio'));}
-function study(h){if(h.race!=='marque'||G.mode!=='explore')return;const o=curioHolder(h);if(!o)return;o.bag.splice(o.bag.indexOf('curio'),1);h.free=false;tal('revel');
- const left=Object.keys(REVEL).filter((k)=>!G.revel.includes(k));const k=left.length?left[Math.floor(Math.random()*left.length)]:'respire';
+function canStudy(h){return G.mode==='explore'&&!!curioHolder(h)&&(h.race==='marque'||(DUO.ouvert()&&h.studyE!==G.phase));}
+function study(h){if(!canStudy(h))return;const o=curioHolder(h);
+ if(h.race!=='marque'){h.studyE=G.phase;h.free=false;if(!roll(instOf(h)-3,`${h.name} étudie une Curiosité du Voile (Instinct Difficile)`)){log('La Curiosité garde son secret… pour l’instant.','');render();return;}}
+ o.bag.splice(o.bag.indexOf('curio'),1);h.free=false;tal('revel');
+ const left=shuffle(Object.keys(REVEL).filter((k)=>!G.revel.includes(k)));const pref=['respire','faille','yeux','seve'];const pick=h.race==='marque'?left.slice(0,2).sort((a,b)=>pref.indexOf(a)-pref.indexOf(b)):left;const k=pick.length?pick[0]:'respire';
  if(left.length)G.revel.push(k);if(k==='respire')G.charge+=2;
  log(`${h.name} étudie une Curiosité du Voile : Révélation, « ${REVEL[k].n} » : ${REVEL[k].txt}${k==='respire'?'':' jusqu’à la fin de la mission'}.`,'good');render();}
 function tal(k){if(G.stats)G.stats.talents[k]=(G.stats.talents[k]||0)+1;}
-function useItem(h,it){if(it==='curio'){if(h.race==='marque')study(h);return;}
+function useItem(h,it){if(it==='curio'){study(h);return;}
  const i=h.bag.indexOf(it);if(i<0)return;h.bag.splice(i,1);
  if(it==='soin'||it==='soinplus'){const v=it==='soin'?6:9;h.pv=Math.min(h.pv0,h.pv+v);log(`${h.name} boit une ${ITEMS[it].split(' (')[0].toLowerCase()} (+${v} PV).`,'good');}
  if(it==='souffle'){h.e=h.e0;log(`${h.name} boit une potion de second souffle : Éclats au maximum.`,'good');}
@@ -653,7 +688,7 @@ function advance(dir){
  alive('h').forEach((h)=>{h.free=true;});
  log(`Le groupe part vers le ${DIRN[dir]} (−${cost} charge${cost>1?'s':''}).`,'');
  if(checkEnd())return render();enterTile(to,OPP[dir]);if(!checkEnd())render();else render();}
-function rest(){resolveOffer();G.charge--;if(G.roots){G.roots=null;log('Pendant le repos, les racines se retirent.','');}const pv=(TUNE.restPV??3)+(G.revel.includes('seve')?1:0);alive('h').forEach((h)=>{h.e=Math.min(h.e0,h.e+1);h.pv=Math.min(h.pv0,h.pv+pv);h.free=true;});log(`Le groupe se repose un tour : +1 Éclat et +${pv} PV chacun, −1 charge.`,'');checkEnd();render();}
+function rest(){resolveOffer();G.charge--;if(G.roots){G.roots=null;log('Pendant le repos, les racines se retirent.','');}const pv=(TUNE.restPV??3)+(G.revel.includes('seve')?1:0);alive('h').forEach((h)=>{h.e=Math.min(h.e0,h.e+1);h.pv=Math.min(h.pv0,h.pv+pv);h.free=true;});G.units.filter((u)=>u.side==='f').forEach((f)=>{if(f.pv<=0){const o=byId(f.owner);const c=nearFree(o.x,o.y);if(c){f.x=c[0];f.y=c[1];}}f.pv=f.pv0;});log(`Le groupe se repose un tour : +1 Éclat et +${pv} PV chacun, −1 charge.`,'');checkEnd();render();}
 
 /* ================= Interaction plateau ================= */
 function setPending(p){G.pending=p;render();}
@@ -724,7 +759,8 @@ function boardSVG(){
  if(P_){const me=P_.who?byId(P_.who):h;if(P_.type==='move')P_.cells.forEach((v,k)=>{const[x,y]=k.split(',').map(Number);if(me&&x===me.x&&y===me.y)return;s+=`<rect x="${P+x*S+3}" y="${P+y*S+3}" width="${S-6}" height="${S-6}" rx="8" fill="#f2c14b" opacity=".38" pointer-events="none"/>`;});
   else P_.targets.forEach((t)=>{const cs=Array.isArray(t)?[t]:cellsOf(t);cs.forEach(([x,y])=>{s+=`<rect x="${P+x*S+3}" y="${P+y*S+3}" width="${S-6}" height="${S-6}" rx="8" fill="none" stroke="#ffd97a" stroke-width="4" pointer-events="none"/>`;});});}
  // unités
- G.units.forEach((u)=>{if(u.pv<=0&&u.side==='c')return;const px=P+u.x*S,py=P+u.y*S;
+ G.units.forEach((u)=>{if(u.pv<=0&&(u.side==='c'||u.side==='f'))return;const px=P+u.x*S,py=P+u.y*S;
+  if(u.side==='f'){s+=`<g pointer-events="none"><circle cx="${px+30}" cy="${py+30}" r="14" fill="#10170f" stroke="${u.color}" stroke-width="4"/><text x="${px+30}" y="${py+35}" text-anchor="middle" font-size="13">🐾</text><rect x="${px+12}" y="${py+50}" width="36" height="4" rx="2" fill="#3a2a28"/><rect x="${px+12}" y="${py+50}" width="${36*Math.max(0,u.pv)/u.pv0}" height="4" rx="2" fill="#8fd694"/></g>`;return;}
   if(u.side==='h'){if(u.down)return;const cur=h&&h.id===u.id;s+=`<g pointer-events="none"><circle cx="${px+30}" cy="${py+30}" r="${cur?24:21}" fill="${u.color}" stroke="${cur?'#ffd97a':'#10170f'}" stroke-width="${cur?4:2}"/><text x="${px+30}" y="${py+36}" text-anchor="middle" font-size="17" font-weight="800" fill="#10170f">${esc(u.name.slice(0,2))}</text>`+
    (Object.values(G.armor).includes(u.id)?`<circle cx="${px+30}" cy="${py+30}" r="27" fill="none" stroke="#9fb7d9" stroke-width="2"/>`:'')+
    `<rect x="${px+8}" y="${py+52}" width="44" height="5" rx="2" fill="#3a2a28"/><rect x="${px+8}" y="${py+52}" width="${44*Math.max(0,u.pv)/u.pv0}" height="5" rx="2" fill="#8fd694"/></g>`;}
@@ -838,7 +874,11 @@ function aiMoveCell(h){
 function aiCombatStep(){
  const h=curHero();if(!h||h.down){nextHero();return;}
  if(G.acts<=0){nextHero();return;}
- if(aiAtout(h)){useAtout(h);return;}
+ {const p=heroes().find((u)=>canRaise(h,u));if(p&&alive('c').length){
+  if(dist(h,p)===1&&G.acts===2){raise(h,p);return;}
+  if(!h.aiMoved&&dist(h,p)>1){const R=reach(h,mvOf(h));let best=null,bv=1e9;R.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);const dd=Math.abs(x-p.x)+Math.abs(y-p.y);if(dd===0)return;const v=dd*10+c;if(v<bv){bv=v;best=[x,y];}});
+   if(best&&(best[0]!==h.x||best[1]!==h.y)){h.x=best[0];h.y=best[1];G.acts--;h.aiMoved=true;log(`${h.name} court vers ${p.name}.`,'');afterAction();return;}}}}
+ if(famOk(h)&&aiAtout(h)){useAtout(h);return;}
  if(canSpice(h)&&(h.pv0-h.pv>=3||h.e<=h.e0-2||G.round>=2)){spiceBoost(h);return;}
  if(h.gadget&&aiGadget(h))return;
  if(h.pv<=0.4*h.pv0){const it=['soinplus','soin','seveplus','seve'].find((i)=>h.bag.includes(i));if(it){useItem(h,it);return;}}
@@ -851,7 +891,7 @@ function aiCombatStep(){
    if(!G.armor[h.id]||!byId(G.armor[h.id])||byId(G.armor[h.id]).down){const al=alive('h').filter((u)=>dist(u,h)<=1).sort((a,b)=>a.def-b.def)[0];if(al){castSpell(h,'armure',al);return;}}}
   if(h.cls==='pisteur'&&!G.illum[h.id]){const big=alive('c').find((c)=>(c.kind==='blaireau'||c.kind==='lumivore')&&dist(c,h)<=6&&!G.diving);if(big){castSpell(h,'cible',big);return;}}}
  const atk=bestAttack(h);if(atk&&atk[2]>0.2){castSpell(h,atk[0],atk[1]);return;}
- const F=h.fam;if(['lynx','hermine','loir'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round){const ts=famTargets(h);if(ts.length){const t=F==='loir'?ts.sort((a,b)=>b.att-a.att)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];famMission(h,t);return;}}
+ const F=h.fam;if(famOk(h)&&['lynx','hermine','loir'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round){const ts=famTargets(h);if(ts.length){const t=F==='loir'?ts.sort((a,b)=>b.att-a.att)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];famMission(h,t);return;}}
  if(!h.immune&&!h.aiMoved){const c=aiMoveCell(h);if(c){h.x=c[0];h.y=c[1];G.acts--;h.aiMoved=true;log(`${h.name} se déplace.`,'');afterAction();return;}}
  nextHero();render();}
 function aiGadget(h){const g=h.gadget;
@@ -861,19 +901,20 @@ function aiGadget(h){const g=h.gadget;
  return false;}
 function aiExploreStep(){
  const T=tile();const hs=alive('h');
+ {const p=heroes().find((u)=>u.down);if(p&&DUO.relever()&&hs.length){raise(hs[0],p);return;}}
  if(G.offer){const O=G.offer;if(O.cards.length===1&&itemVal(O.cards[0])<4){offerDraw();return;}const vs=O.cards.map(itemVal);offerKeep(vs.indexOf(Math.max(...vs)));return;}
  {const L=G.lastFail;const ot=fouineuse();if(L&&ot&&L.tile===G.tile&&!G.searched[G.tile+key(L.x,L.y)]){secondChance(ot);return;}}
  for(const h of hs){
   if(canSpice(h)&&(h.pv0-h.pv>=3||h.e<h.e0)){spiceBoost(h);return;}
   if(canInvent(h)){if(!h.gadget){craft(h,h.pv<=0.6*h.pv0?'onguent':(TUNE.aiGadget||'fusee'));return;}const it=['soin','seve','eclat'].find((i)=>h.bag.includes(i));if(it){upgrade(h,it);return;}}
   if(h.gadget==='onguent'&&aiGadget(h))return;
-  if(h.race==='marque'&&curioHolder(h)){study(h);return;}
+  if(canStudy(h)){study(h);return;}
   if(searchPoints(h.id).length){doSearch(h,false);return;}
   if(h.fam==='salamandre'&&searchPoints('g'+h.id).length){doSearch(h,true);return;}
   if(T.g.some((r)=>r.includes('A'))&&((G.tile==='t4'&&!G.altar)||(G.tile==='t1'&&!G.altarT1))){G.sel=h.id;const b={dataset:{act:'altar'}};h.free=false;if(G.tile==='t1'){G.altarT1=true;log('La borne s’allume une dernière fois.','story');}else{G.altar=true;log('Les signes de la borne s’embrasent : la brume recule et révèle deux chemins, au nord et à l’est. La porte reste scellée.','story');}render();return;}
   if(G.tile==='t6'&&G.flowers<4){h.free=false;G.flowers++;G.charge+=2;log(`${h.name} cueille une fleur-lanterne : +2 charges.`,'good');noteRapport('lumiere');render();return;}
   if(G.tile==='t3'&&!G.rapport.eau){doEau(h);return;}
-  if(G.tile==='t4'&&!G.rapport.borne&&!(G.tried||{})['signes|'+h.id]){doSignes(h);return;}
+  if(G.tile==='t4'&&!G.rapport.borne&&((G.tried||{})['signes|'+h.id]||0)<DUO.signes()){doSignes(h);return;}
   if(h.cls==='tisseur'&&h.e>=1){const t=hs.filter((u)=>u.pv<=0.7*u.pv0).sort((a,b)=>a.pv/a.pv0-b.pv/b.pv0)[0];if(t){h.e--;h.free=false;const v=d(6);t.pv=Math.min(t.pv0,t.pv+v);log(`${h.name} tisse un Lien de vie vers ${t.name} : +${v} PV.`,'good');render();return;}}
   if(h.pv<=0.5*h.pv0){const it=['seveplus','seve'].find((i)=>h.bag.includes(i));if(it){useItem(h,it);return;}}}
  const ex=Object.keys(T.exits);if(!ex.length)return;
@@ -975,7 +1016,7 @@ async function exportVideo(){
 /* Accès pour les tests automatisés : joue une partie complète sans affichage */
 window.PG_HEADLESS=function(cfg,route){const keep=G;SIM.forceRoute=route||null;SIM.silent=true;SIM.auto=true;SIM.noSnap=true;newGame(cfg);let n=0;while(aiStep()&&n<5000)n++;
  const r={over:G.over||'bloque',cause:G.over==='victoire'?'':(alive('h').length?'lanterne':'heros'),charge:Math.max(0,G.charge),route:G.visited.t6?'detour':'raccourci',last:G.tile,
-  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,talents:G.stats.talents,revel:G.revel.length,rapport:G.rapport?Object.values(G.rapport).filter(Boolean).length:0,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n,bPts:G.brume.pts,bSpent:G.brume.spent};
+  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,talents:G.stats.talents,revel:G.revel.length,rapport:G.rapport?Object.values(G.rapport).filter(Boolean).length:0,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n,bPts:G.brume.pts,bSpent:G.brume.spent,raised:G.stats.raised||0,famKo:G.stats.famKo||0};
  SIM.silent=false;SIM.auto=false;SIM.noSnap=false;SIM.forceRoute=null;G=keep;return r;};
 function showSummary(){
  const win=G.over==='victoire';const hs=heroes();const st=G.stats;
@@ -993,14 +1034,14 @@ function showSummary(){
 
 /* ================= Écrans ================= */
 function showSetup(){
- const races=Object.keys(RACES),cls=Object.keys(CLASSES),fams=Object.keys(FAMS);
- const def=[['Aube','humain','rempart','herisson'],['Brin','marque','tisseur','loir'],['Cyr','oiseau','elementaliste','salamandre'],['Dune','loutre','pisteur','hibou'],['Éole','astreen','lamesort','hermine']];
+ const races=['humain','marque','mah','astreen'],cls=Object.keys(CLASSES),fams=Object.keys(FAMS);
+ const def=[['Aube','humain','rempart','herisson'],['Brin','marque','tisseur','loir'],['Cyr','mah','elementaliste','salamandre'],['Dune','astreen','pisteur','hibou'],['Éole','humain','lamesort','lynx']];
  const opt=(arr,M,v)=>arr.map((k)=>`<option value="${k}" ${k===v?'selected':''}>${esc(M[k].n)}</option>`).join('');
  let rows='';for(let i=0;i<5;i++){const d0=def[i];rows+=`<div class="srow" id="row${i}"><input id="nm${i}" value="${d0[0]}" maxlength="14" aria-label="Nom du héros ${i+1}"><select id="ra${i}" aria-label="Race">${opt(races,RACES,d0[1])}</select><select id="cl${i}" aria-label="Classe">${opt(cls,CLASSES,d0[2])}</select><select id="fa${i}" aria-label="Familier">${opt(fams,FAMS,d0[3])}</select></div>`;}
  $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.3 : les règles figées de la bible, les talents de race et la Brume, les dés lancés automatiquement.</p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">La Brume <select id="bm" style="width:auto"><option value="auto">jouée par l’appli</option><option value="joueur">jouée par un joueur</option></select></label><p class="hint" id="bmh"></p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4,5].map((n)=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label>
- <div class="setup">${rows}</div><p class="hint">Chaque héros a une race différente. À 2 héros : +1 aux dégâts et +3 PV chacun. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
+ <div class="setup">${rows}</div><p class="hint">Chaque héros a une race différente. À 2 héros : +3 PV chacun. Jeu à deux : on relève son partenaire (2 actions à côté de lui), +2 pour toucher une créature déjà attaquée ce round par l’autre héros, et chaque familier est un équipier (6 PV, épuisé jusqu’au prochain repos). Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="go">Entrer dans le Voile</button><button type="button" class="btn" id="simfull">Simuler la partie<small>l’IA joue, tu regardes tout</small></button><button type="button" class="btn" id="simfast">Simulation rapide<small>résultat et résumé, puis replay</small></button><label class="btn" for="rpfile" style="cursor:pointer">Ouvrir un replay<small>fichier .json téléchargé</small></label><input type="file" id="rpfile" accept=".json,application/json" hidden></div><p class="hint" id="rperr"></p>`;
  $('overlay').hidden=false;
  // Une race par héros : une race déjà choisie n'est plus proposée aux autres joueurs
