@@ -913,10 +913,32 @@ function aiCombatStep(){
   if(h.cls==='rempart'){const adj=alive('c').filter((c)=>dist(c,h)===1).length;if(!DUO.epines()&&adj>=(TUNE.riposteLong?1:2)&&!h.riposte){castSpell(h,'riposte',h);return;}
    if(!G.armor[h.id]||!byId(G.armor[h.id])||byId(G.armor[h.id]).down){const al=alive('h').filter((u)=>dist(u,h)<=1).sort((a,b)=>a.def-b.def)[0];if(al){castSpell(h,'armure',al);return;}}}
   if(h.cls==='pisteur'&&!G.illum[h.id]){const big=alive('c').find((c)=>(c.kind==='blaireau'||c.kind==='lumivore')&&dist(c,h)<=6&&!G.diving);if(big){castSpell(h,'cible',big);return;}}}
+ if(h.cls==='passeombre'&&(TUNE.poAI??true)&&aiOmbre(h))return;
  const atk=bestAttack(h);if(atk&&atk[2]>0.2){castSpell(h,atk[0],atk[1]);return;}
  const F=h.fam;if(famOk(h)&&['lynx','hermine','loir'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round){const ts=famTargets(h);if(ts.length){const t=F==='loir'?ts.sort((a,b)=>b.att-a.att)[0]:ts.sort((a,b)=>a.pv-b.pv)[0];famMission(h,t);return;}}
  if(!h.immune&&!h.aiMoved){const c=aiMoveCell(h);if(c){h.x=c[0];h.y=c[1];G.acts--;h.aiMoved=true;log(`${h.name} se déplace.`,'');afterAction();return;}}
  nextHero();render();}
+// Passe-Ombre : utiliser Échange d'ombres et Pas d'ombre (placement). Seule l'approche est active par défaut :
+// en simulation, fuir ou échanger avec le partenaire lui fait perdre plus qu'il ne gagne (docs/simulations-duo.md §9).
+function poCell(h,want){ // case libre à 4 cases ou moins, à distance « want » de la créature visée, sans créature au contact
+ const cs=alive('c').filter((c)=>!(c.kind==='lumivore'&&G.diving));if(!cs.length)return null;
+ let best=null,bv=1e9;freeCells((x,y)=>Math.abs(x-h.x)+Math.abs(y-h.y)<=4&&!(x===h.x&&y===h.y)).forEach(([x,y])=>{const p={x,y};
+  if(cs.some((c)=>dist(p,c)<=1&&c.kind!=='vesse'))return;const dt=want?dist(p,want):Math.min(...cs.map((c)=>dist(p,c)));if(dt>2)return;
+  const v=(2-dt)*3+(cell(x,y)==='F'?-1:0)+Math.abs(x-h.x)*0.01;if(v<bv){bv=v;best=[x,y];}});return best;}
+function aiOmbre(h){
+ const cs=alive('c').filter((c)=>!(c.kind==='lumivore'&&G.diving));if(!cs.length)return false;
+ const st=(G.stats.po=G.stats.po||{echange:0,fuite:0,approche:0});
+ // 1. Échange : sortir le partenaire blessé du contact
+ const p=alive('h').find((u)=>u!==h);
+ if(!(TUNE.poNo1??true)&&p&&h.e>=1&&h.poSwap!==G.round&&dist(h,p)<=4&&p.pv/p.pv0<=0.4&&h.pv/h.pv0>=p.pv/p.pv0+0.25&&cs.some((c)=>dist(c,p)===1&&c.att>0)){
+  h.poSwap=G.round;st.echange++;castSpell(h,'echange',p);return true;}
+ // 2. Pas d'ombre : fuir quand il est entouré ou blessé au contact, en gardant de quoi frapper
+ const adj=cs.filter((c)=>dist(c,h)===1&&c.att>0).length;
+ if(!(TUNE.poNo2??true)&&h.e>=2&&(adj>=2||(adj>=1&&h.pv/h.pv0<=0.5))){const c=poCell(h,null);if(c){st.fuite++;castSpell(h,'pasombre',c);return true;}}
+ // 3. Pas d'ombre : rejoindre la portée 2 quand la marche ne suffit pas
+ if(!TUNE.poNo3&&h.e>=2&&G.acts===2&&!cs.some((c)=>dist(c,h)<=2)){const R=reach(h,mvOf(h));let ok=false;R.forEach((v,k)=>{const[x,y]=k.split(',').map(Number);if(cs.some((c)=>dist({x,y},c)<=2))ok=true;});
+  if(!ok){const tgt=cs.slice().sort((a,b)=>a.pv-b.pv)[0];const c=poCell(h,tgt);if(c){st.approche++;castSpell(h,'pasombre',c);return true;}}}
+ return false;}
 function aiGadget(h){const g=h.gadget;
  if(g==='fusee'&&alive('c').filter((c)=>dist(c,h)<=2&&c.att>0).length>=2){useGadget(h,h);return true;}
  if(g==='filet'){const t=gadgetTargets(h).filter((c)=>dist(c,h)>1).sort((a,b)=>b.att-a.att)[0];if(t&&t.att>=12){useGadget(h,t);return true;}}
@@ -1039,7 +1061,7 @@ async function exportVideo(){
 /* Accès pour les tests automatisés : joue une partie complète sans affichage */
 window.PG_HEADLESS=function(cfg,route){const keep=G;SIM.forceRoute=route||null;SIM.silent=true;SIM.auto=true;SIM.noSnap=true;newGame(cfg);let n=0;while(aiStep()&&n<5000)n++;
  const r={over:G.over||'bloque',cause:G.over==='victoire'?'':(alive('h').length?'lanterne':'heros'),charge:Math.max(0,G.charge),route:G.visited.t6?'detour':'raccourci',last:G.tile,
-  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,talents:G.stats.talents,revel:G.revel.length,rapport:G.rapport?Object.values(G.rapport).filter(Boolean).length:0,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n,bPts:G.brume.pts,bSpent:G.brume.spent,raised:G.stats.raised||0,famKo:G.stats.famKo||0};
+  down:heroes().filter((h)=>h.down).length,minR:G.stats.minR??1,close:G.stats.close||0,dmg:G.stats.dmgTaken||0,potions:heroes().reduce((a,h)=>a+(h.bag.includes('soin')?0:1),0),items:G.stats.items.length,secrets:G.stats.secrets,talents:G.stats.talents,revel:G.revel.length,rapport:G.rapport?Object.values(G.rapport).filter(Boolean).length:0,fights:G.stats.fights.map((f)=>[f.tile,f.rounds]),actions:n,bPts:G.brume.pts,bSpent:G.brume.spent,raised:G.stats.raised||0,famKo:G.stats.famKo||0,po:G.stats.po||null};
  SIM.silent=false;SIM.auto=false;SIM.noSnap=false;SIM.forceRoute=null;G=keep;return r;};
 function showSummary(){
  const win=G.over==='victoire';const hs=heroes();const st=G.stats;

@@ -1,6 +1,6 @@
 # Simulations du jeu à deux — mission 1 (v1 à v4, 2026-12-08)
 
-> **La v4 (§8) est le réglage actuel du jeu.** Les versions précédentes restent pour mémoire.
+> **La v4 (§8) est le réglage actuel du jeu** ; le §9 analyse le Passe-Ombre. Les versions précédentes restent pour mémoire.
 
 > Script : [`tools/simulation/duo.js`](../tools/simulation/duo.js) (résultats bruts : `duo_resultats.json`).
 > Règles testées : celles de [duo.md](duo.md), codées dans `jeu/index.html`.
@@ -227,3 +227,36 @@ Retenu : le plus petit changement qui suffit, **Coup de bouclier d8 et Maîtrise
 - **Passe-Ombre** (77 %) reste la classe la plus basse.
 - **Défi** à simuler avec des héros de niveau 2 et plus.
 - Reporter dans le bestiaire et dans la fiche du Rempart les valeurs modifiées.
+
+## 9. Le Passe-Ombre joue-t-il ses sorts de placement ?
+
+Le Passe-Ombre (77 %) est la classe la plus basse. Jusqu'ici, l'IA ne lançait jamais **Pas d'ombre**
+(téléportation à 4 cases) ni **Échange d'ombres** (échange de place) : il ne jouait que **Lame d'ombre**
+(d6 à 2 cases), sa seule attaque. On a appris à l'IA trois usages :
+
+1. **Échange pour sauver** : si le partenaire est sous 40 % de ses PV et au contact d'une créature, et
+   que le Passe-Ombre est en meilleure santé, il prend sa place.
+2. **Fuite** : entouré de 2 créatures, ou blessé au contact, il se téléporte à 2 cases des créatures
+   (bonne portée pour Lame d'ombre), sans créature à son contact.
+3. **Approche** : si aucune créature n'est à 2 cases et que la marche ne suffit pas, il se téléporte
+   à 2 cases de la créature la plus faible.
+
+| IA du Passe-Ombre (300 à 500 parties par paire et par chemin) | Passe-Ombre | Mission |
+|---|---|---|
+| Sans placement (avant) | 77 % | 81 % |
+| Les trois usages | **74 %** | 80 % |
+| Échange seul | 75 % | 81 % |
+| Fuite seule | **73 %** | 81 % |
+| Approche seule (gardée dans l'IA) | **78 %** | 82 % |
+
+Usages par partie avec les trois : 0,3 échange, 0,8 fuite, 0,6 approche.
+
+**Conclusion : le problème vient de la conception, pas seulement de la simulation.** Ses sorts de placement
+coûtent une action et un Éclat sans faire de dégâts :
+
+- **fuir** ne sert presque à rien : les créatures le rattrapent au round suivant (3 à 5 cases de
+  déplacement), et il a perdu une attaque ;
+- **échanger** sauve le partenaire, mais met le Passe-Ombre (12 PV, Défense 2) au contact à sa place ;
+- seule **l'approche** aide un peu, sur les tuiles pleines de rochers.
+
+L'IA garde l'approche seule. Il faut maintenant renforcer la classe elle-même (étape 2).

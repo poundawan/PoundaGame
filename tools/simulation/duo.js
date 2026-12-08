@@ -23,7 +23,7 @@ const FILE = path.resolve(path.join(__dirname, '../../jeu/index.html'));
           const ra = two(RA), fa = two(FA);
           const cfg = [{name:'A',cls:C[i],race:ra[0],fam:fa[0]},{name:'B',cls:C[j],race:ra[1],fam:fa[1]}];
           const r = window.PG_HEADLESS(cfg, route);
-          out.push({cls:[C[i],C[j]],races:ra,fams:fa,route,w:r.over==='victoire'?1:0,cause:r.cause,down:r.down,charge:r.charge,rapport:r.rapport,raised:r.raised||0,famKo:r.famKo||0,minR:r.minR,rounds:r.fights.map(f=>f[1]||0)});
+          out.push({cls:[C[i],C[j]],races:ra,fams:fa,route,w:r.over==='victoire'?1:0,cause:r.cause,down:r.down,charge:r.charge,rapport:r.rapport,raised:r.raised||0,famKo:r.famKo||0,minR:r.minR,po:r.po,rounds:r.fights.map(f=>f[1]||0)});
         }
       return out;
     }, [V, N]);
@@ -35,6 +35,7 @@ const FILE = path.resolve(path.join(__dirname, '../../jeu/index.html'));
     console.log(`  échecs : lanterne ${pct(res.map(r=>r.cause==='lanterne'?1:0))} % · héros ${pct(res.map(r=>r.cause==='heros'?1:0))} % · ≥1 héros à terre à la fin ${pct(res.map(r=>r.down>0?1:0))} %`);
     console.log(`  relevés par partie ${avg(res.map(r=>r.raised))} · familiers épuisés par partie ${avg(res.map(r=>r.famKo))} · charge finale (victoires) ${avg(res.filter(r=>r.w).map(r=>r.charge))} · rapport ${avg(res.map(r=>r.rapport))}/4`);
     console.log(`  PV le plus bas atteint par un héros : ${Math.round(100*avg(res.map(r=>r.minR)))/1} % en moyenne · parties où un héros passe sous 25 % : ${pct(res.map(r=>r.minR<=0.25?1:0))} %`);
+    const po=res.filter(r=>r.cls.includes('passeombre'));if(po.length){const sum=(k)=>(po.reduce((a,r)=>a+((r.po&&r.po[k])||0),0)/po.length).toFixed(2);console.log(`  Passe-Ombre, par partie : Échange pour sauver ${sum('echange')} · Pas d'ombre pour fuir ${sum('fuite')} · pour approcher ${sum('approche')}`);}
     const pairs = {};
     res.forEach(r => { const k = r.cls.join('+'); (pairs[k] = pairs[k] || []).push(r.w); });
     const sorted = Object.entries(pairs).map(([k, a]) => [k, pct(a)]).sort((a, b) => a[1] - b[1]);
