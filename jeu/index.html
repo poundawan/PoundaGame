@@ -128,7 +128,7 @@ const OPP={E:'O',O:'E',N:'S',S:'N'};
 const DIRN={E:'est',O:'ouest',N:'nord',S:'sud'};
 const COL={'.':'#a9c98a',T:'#2f5b3a',R:'#8d8a80',M:'#9b8f7a',F:'#6fa25a',D:'#8a6a45',W:'#7fb8d6',O:'#3f7fa8',P:'#c9a24a',A:'#d9b35a',L:'#f2c14b',S:'#a9c98a',K:'#a9c98a',V:'#a9c98a',H:'#d8d1bc',Z:'#355446',G:'#a9c98a','*':'#c8d7e8'};
 const CLASSES={
- rempart:{n:'Rempart',pv:24,def:3,mai:10,ecl:4,inst:9,c:'#9fb7d9',sp:['bouclier','armure','riposte']},
+ rempart:{n:'Rempart',pv:24,def:3,mai:11,ecl:4,inst:9,c:'#9fb7d9',sp:['bouclier','armure','riposte']},
  tisseur:{n:'Tisseur',pv:12,def:1,mai:11,ecl:6,inst:11,c:'#f2d07a',sp:['lienvie','lienforce','lienleger']},
  lamesort:{n:'Lamesort',pv:13,def:2,mai:12,ecl:5,inst:9,c:'#f08a6c',sp:['lame','marteau','lance']},
  pisteur:{n:'Pisteur',pv:12,def:1,mai:12,ecl:5,inst:11,c:'#9ed38a',sp:['arc','cible','piege']},
@@ -154,7 +154,7 @@ const FAMS={salamandre:{n:'Salamandre',m:'Faufilée : se glisse sous les pierres
  herisson:{n:'Hérisson',m:'Gardien : bloque une case à 4 cases jusqu’à la fin du round',a:'Boule de piquants : aucun dégât ce round, mais ne bouge plus'},
  loir:{n:'Loir',m:'Berceuse : endort une créature à 4 cases 1 round (pas le boss)',a:'Rêve partagé : lui et un allié à 2 cases regagnent 1 Éclat'}};
 const SP={
- bouclier:{n:'Coup de bouclier',c:1,r:1,t:'foe',d:6,txt:'corps à corps, d6'},
+ bouclier:{n:'Coup de bouclier',c:1,r:1,t:'foe',d:8,txt:'corps à corps, d8'},
  armure:{n:'Armure de force',c:1,r:1,t:'allyself',txt:'+2 Défense tout le combat (une seule active)'},
  riposte:{n:'Riposte',c:1,r:0,t:'self',txt:'jusqu’à ton prochain tour, tout attaquant au contact subit d4'},
  lienvie:{n:'Lien de vie',c:1,r:4,t:'any',d:6,txt:'soigne d6 un allié ou inflige d6 à une créature'},
@@ -196,7 +196,7 @@ const EQUIP=['talisman','bottes','pierre','bourse'];
 
 /* ================= Jeu à deux (docs/duo.md) ================= */
 // Relever un héros, règle « Ensemble », familiers équipiers, Curiosités ouvertes à tous.
-const DUO={relever:()=>TUNE.relever??true,ensemble:()=>TUNE.ensemble??2,fam:()=>TUNE.famUnit===false?null:Object.assign({pv:4,lien:2,def:1},TUNE.famUnit||{}),ouvert:()=>TUNE.ouvert??true,signes:()=>TUNE.signes??2,famFree:()=>TUNE.famFree??true,famBlock:()=>TUNE.famBlock??false,garde:()=>TUNE.garde??false,famAtk:()=>TUNE.famAtk??true,epines:()=>TUNE.epines??6,dmgUp:()=>TUNE.dmgUp??1};
+const DUO={relever:()=>TUNE.relever??true,ensemble:()=>TUNE.ensemble??2,fam:()=>TUNE.famUnit===false?null:Object.assign({pv:4,lien:2,def:1},TUNE.famUnit||{}),ouvert:()=>TUNE.ouvert??true,signes:()=>TUNE.signes??2,famFree:()=>TUNE.famFree??true,famBlock:()=>TUNE.famBlock??false,garde:()=>TUNE.garde??false,famAtk:()=>TUNE.famAtk??true,epines:()=>TUNE.epines??0,dmgUp:()=>TUNE.dmgUp??1};
 const famOf=(h)=>G.units.find((u)=>u.side==='f'&&u.owner===h.id);
 const famOk=(h)=>!DUO.fam()||!!(famOf(h)&&famOf(h).pv>0);
 
@@ -478,7 +478,7 @@ function creatureAttack(c,t){
  if(Object.values(G.armor).includes(t.id))s-=(TUNE.armor??2);
  if(c.kind==='cracheur'&&cell(t.x,t.y)==='F')s-=2;
  if(DUO.epines()&&t.side==='h'&&t.cls==='rempart'&&dist(c,t)===1&&c.kind!=='cracheur'&&!t.riposte){log(`Riposte : ${t.name} rend le coup !`,'good');hurt(c,d(DUO.epines()),t);if(c.pv<=0)return;}
- if(t.riposte&&dist(c,t)===1&&c.kind!=='cracheur'){log(`Riposte de ${t.name} !`,'good');hurt(c,d(4),t);if(c.pv<=0)return;}
+ if(t.riposte&&dist(c,t)===1&&c.kind!=='cracheur'){log(`Riposte de ${t.name} !`,'good');hurt(c,d(TUNE.ripD??4),t);if(c.pv<=0)return;}
  if(roll(s,`${c.name} attaque ${t.name}`)){hurt(t,d(c.dmg),c);
   if(c.kind==='phalene'){G.charge--;log('La Phalène aspire la lumière : −1 charge.','bad');}
   if(c.kind==='cracheur'){t.malusNext=2;log(`Les spores troublent ${t.name} : −2 en Maîtrise à son prochain tour.`,'');}}}

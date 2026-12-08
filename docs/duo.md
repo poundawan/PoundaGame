@@ -24,7 +24,7 @@
 | Familiers | Les 6 sont gardés pour l'instant. Ils doivent avoir une **vraie utilité** : mission gratuite à chaque round, ils ne servent plus de murs (§6). Validé le 2026-12-08. |
 | PV de base | Les +3 PV accordés à 2 héros **sont intégrés aux PV de base** des classes : il n'y a plus de bonus « à 2 héros ». Validé le 2026-12-08. |
 | Combats | **Plus durs** : la défaite doit pouvoir venir des combats, pas seulement de la lanterne (§8). Validé le 2026-12-08. |
-| Rempart | **Un sac à PV** qui rend les coups (§4). Les créatures **ne sont pas obligées** de l'attaquer : elles visent la cible la plus proche ; c'est **Défi**, dans son arbre, qui les force à venir l'affronter. Validé le 2026-12-08. |
+| Rempart | **Un sac à PV**, sans riposte automatique, avec un peu plus de dégâts (§4). Les créatures **ne sont pas obligées** de l'attaquer : elles visent la cible la plus proche ; c'est **Défi**, dans son arbre, qui les force à venir l'affronter. Validé le 2026-12-08. |
 | Textes | **Écrits pour un binôme** : « Vous êtes deux », choix à deux voix (« l'un de vous… l'autre… »), sans nommer race ni classe (§9). Validé le 2026-12-08. |
 
 ## 2. Principe directeur : la paire, pas le groupe
@@ -65,7 +65,7 @@ la v0.1, avec ce document en entrée).
 
 | Classe | Problème à deux | Direction |
 |---|---|---|
-| **Rempart** | Provoquer et protéger n'a d'intérêt qu'avec plusieurs alliés ; déjà jugé trop faible ; peu de dégâts. | **Sac à PV** (décidé) : **24 PV**. Pas d'attaque forcée de base : c'est le sort **Défi** (racine de l'arbre, niveau 2 : les créatures à 3 cases doivent l'attaquer à leur prochain tour) qui les fait venir à lui. **Riposte devient passive** : chaque créature qui l'attaque au contact subit d6, sans Éclat. Il lui reste Coup de bouclier et Armure de force ; un 3e sort de départ est à trouver. Dans l'arbre, « Riposte d6 » (Lisière B) et la branche Riposte sont à réécrire. |
+| **Rempart** | Provoquer et protéger n'a d'intérêt qu'avec plusieurs alliés ; déjà jugé trop faible ; peu de dégâts. | **Sac à PV** (décidé) : **24 PV**. Pas d'attaque forcée de base : c'est le sort **Défi** (racine de l'arbre, niveau 2) qui fait venir les créatures à lui. **Pas de riposte automatique** : Riposte reste un sort (1 Éclat, d4) et la branche Riposte de l'arbre est gardée. **Un peu plus de dégâts** : Coup de bouclier **d8** (au lieu de d6) et Maîtrise **11** (au lieu de 10). |
 | **Tisseur** | Pur soutien : 22 effets d'« allié » dans l'arbre, peu de dégâts. | Le **Lien de vie** qui blesse ou soigne devient son sort d'attaque principal. La branche Entrave doit pouvoir **gagner un combat seule** (immobiliser, affaiblir, drainer). Les liens peuvent se lancer **sur soi**. Les effets de zone sur les alliés deviennent des effets « toi et ton partenaire ». |
 | **Lamesort** | Fragile s'il est seul au contact sans tank. | Un peu de survie propre : parade, ou soin léger quand il frappe. |
 | **Pisteur** | Peu de soucis : dégâts et contrôle. | Garder ; vérifier qu'il survit quand les créatures arrivent au contact (pièges défensifs, repli). |

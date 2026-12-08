@@ -89,7 +89,7 @@ Les **Loutres** et le **peuple-oiseau** sont mis de côté pour une extension fu
 
 | Classe | Rôle | Magie |
 |---|---|---|
-| Rempart *(nom à revoir)* | Tank, **sac à PV** (24 PV) : il rend chaque coup reçu au contact ; son sort Défi force les créatures à l'affronter | Barrières de force |
+| Rempart *(nom à revoir)* | Tank, **sac à PV** (24 PV) ; son sort Défi force les créatures à l'affronter | Barrières de force |
 | Tisseur | Soutien : soigne, renforce, entrave | Liens de lumière |
 | Lamesort | Corps à corps | Armes de lumière qui changent de forme |
 | Pisteur | Distance, pièges | Traits guidés et marques |

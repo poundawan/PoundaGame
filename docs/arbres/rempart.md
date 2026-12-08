@@ -8,6 +8,10 @@
 > `arbres/elementaliste`) : le coût 💎 de chaque sort, et des pouvoirs payants et renforcés.
 
 Rappels de la classe (niveau 1) : PV 12, Défense 3 (plafond 10), Maîtrise 10, Éclats 4, Instinct 9.
+
+> **Jeu à deux (2026-12-08, [duo.md](../duo.md) §4)** : au niveau 1, le Rempart passe à **24 PV** et
+> **Maîtrise 11**, et Coup de bouclier fait **d8**. Riposte reste un sort ; la branche Riposte est gardée.
+> Les nœuds de l'arbre ci-dessous ne sont pas encore revus pour le jeu à deux.
 Sorts de départ : **Coup de bouclier** (1 Éclat, jet, corps à corps, d6), **Armure de force**
 (1 Éclat, auto, soi ou allié adjacent, +2 Défense tout le combat, une seule active),
 **Riposte** (1 Éclat, auto, soi : jusqu'à son prochain tour, chaque attaquant au corps à corps subit d4).

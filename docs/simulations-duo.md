@@ -1,6 +1,6 @@
-# Simulations du jeu à deux — mission 1 (v1 à v3, 2026-12-08)
+# Simulations du jeu à deux — mission 1 (v1 à v4, 2026-12-08)
 
-> **La v3 (§7) est le réglage actuel du jeu.** La v1 et la v2 restent pour mémoire.
+> **La v4 (§8) est le réglage actuel du jeu.** Les versions précédentes restent pour mémoire.
 
 > Script : [`tools/simulation/duo.js`](../tools/simulation/duo.js) (résultats bruts : `duo_resultats.json`).
 > Règles testées : celles de [duo.md](duo.md), codées dans `jeu/index.html`.
@@ -197,3 +197,33 @@ Les PV des créatures à ×1,4 ramènent la mission à 82 %.
   niveaux 2 et plus.
 - **Rempart** : 3e sort de départ à trouver (Riposte est passive), branche Riposte de l'arbre à réécrire.
 - Reporter les créatures modifiées dans le bestiaire.
+
+## 8. v4 : le Rempart ne renvoie plus les dégâts automatiquement
+
+Demande : pas de riposte automatique ; on garde la Riposte comme sort et la branche Riposte de l'arbre ;
+on peut augmenter un peu ses dégâts.
+
+| Réglage du Rempart (150 parties par paire et par chemin) | Rempart | Mission |
+|---|---|---|
+| Sans riposte passive (Riposte = sort d4, 1 Éclat) | 67 % | 78 % |
+| + Coup de bouclier d8 | 72 % | 79 % |
+| + Coup de bouclier d10 | 80 % | 81 % |
+| + Coup de bouclier d8 et Riposte d6 | 76 % | 80 % |
+| **+ Coup de bouclier d8 et Maîtrise 11** (retenu) | **80 %** | **82 %** |
+
+Retenu : le plus petit changement qui suffit, **Coup de bouclier d8 et Maîtrise 11** (24 PV, Défense 3).
+
+### Résultat v4 (500 parties par paire et par chemin, 15 000 parties)
+
+- **Victoire 81 %** (raccourci 80 %, détour 83 %). Échecs : lanterne 11 %, héros 8 %. Un héros passe
+  sous 25 % de ses PV dans 48 % des parties.
+- **Paires** : de 76 % (Tisseur + Passe-Ombre, Élémentaliste + Passe-Ombre) à 90 % (Tisseur + Pisteur,
+  Lamesort + Pisteur). Toutes dans la cible de 70 à 90 %.
+- **Classes** : Passe-Ombre 77 %, Rempart 80 %, Élémentaliste 81 %, Tisseur 82 %, Lamesort 82 %, Pisteur 85 %.
+- **Races** : 80 à 82 %. **Familiers** : de 79 % (Hérisson) à 85 % (Hermine).
+
+### À suivre
+
+- **Passe-Ombre** (77 %) reste la classe la plus basse.
+- **Défi** à simuler avec des héros de niveau 2 et plus.
+- Reporter dans le bestiaire et dans la fiche du Rempart les valeurs modifiées.
