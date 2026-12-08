@@ -181,15 +181,22 @@ se partagent entre la lanterne (10 %) et les héros (8 %). Problèmes de la v1 :
   « deux Explorateurs » (« Vous êtes deux »). Décidé : les textes s'adressent à un **binôme**,
   avec des choix à deux voix (« l'un de vous… l'autre… »), toujours sans nommer race ni classe.
   À faire dans la conversation « Règles des scripts », seule à modifier ce document.
-- ⬜ `scenario/mission1.md` : introduction (« Vous êtes deux ») et rencontres du Chaos de pierres.
-- ⬜ `progression.md` : §6 (nouveau héros en cours de campagne : remplacer un héros du duo),
-  §7 (la Brume n'est plus prioritaire).
+- ✅ `scenario/mission1.md` : introduction (« Vous êtes deux »), 2 essais aux signes, indices ouverts à tous.
+  Reste : rencontres du Chaos de pierres à revoir avec les nouvelles créatures.
+- ✅ `progression.md` : §6 (campagne à 2 héros, nœud duo, remplacer un héros du duo), §7 (la Brume
+  n'est plus prioritaire), §10 (le brief de classe demande le nœud duo).
 - ⬜ Arbres des 6 classes : autonomie (§4) et nœud de duo (§5).
 - ✅ `jeu/index.html` : relever un héros, règle « Ensemble », familiers équipiers (§6), Curiosités
   ouvertes (§7), 2 essais aux signes, Brume à 4 points, plus de +1 aux dégâts à 2 héros, Loutres et
-  peuple-oiseau retirés du choix. Reste : classes et familiers uniques dans l'écran de préparation.
+  peuple-oiseau retirés du choix. Classes et familiers uniques dans l'écran de préparation (2 à 4 héros, 2 par défaut).
   Déjà fait : l'IA peut prendre le détour par la champignonnière à 2 héros, et la partie se lance à
   2 héros par défaut.
+
+- ✅ Bible en ligne (2026-12-08) : PV et Maîtrise des classes, créatures (attaque, PV, dégâts), attaques
+  des familiers, sorts du Rempart et du Passe-Ombre, sujet « Recentrage : 2 joueurs en coop » (s75) et
+  sujets liés, tâches t16 (fait) et t23 à t26. `suivi.json` réexporté.
+- ✅ Version jouable en ligne republiée (v0.4).
+- ⬜ Livret de règles v0.1 : à mettre à jour (tâche t24).
 
 ## 10. Ordre de travail proposé
 

@@ -1,46 +1,19 @@
 {
  "description": "Instantané du suivi du projet, exporté de la bible en ligne (tableau de bord), qui reste la référence.",
- "date": "2026-12-01",
+ "date": "2026-12-08",
  "resume": {
   "sujets": {
-   "valide": 54,
+   "valide": 56,
    "plus_tard": 15,
-   "reflechir": 7
+   "reflechir": 6
   },
   "taches": {
-   "a_faire": 9,
+   "a_faire": 12,
    "en_cours": 4,
-   "fait": 14
+   "fait": 15
   }
  },
  "taches": [
-  {
-   "id": "t16",
-   "titre": "Ajuster la force des créatures pour des héros niveau 1",
-   "detail": "Le passage de niveau se fait en fin de mission : toute la mission 1 se joue au niveau 1. À vérifier pendant les tests.",
-   "statut": "a_faire",
-   "priorite": "moyenne",
-   "qui": "Ensemble",
-   "maj": "2026-11-26"
-  },
-  {
-   "id": "t17",
-   "titre": "Cadre de progression des talents de race",
-   "detail": "Cadre fixé (docs/progression.md §5) : les talents de race s'améliorent seuls, hors de l'arbre, aux niveaux 6, 11 et 16. Écrits : Marqués (éveil par paliers) et Humains (Atelier au niveau 6). Reste : paliers des Mah, du peuple-oiseau, des Loutres et des Astréens ; confirmer « Fusion sans épuisement » pour les Marqués.",
-   "statut": "a_faire",
-   "priorite": "moyenne",
-   "qui": "Ensemble",
-   "maj": "2026-12-01"
-  },
-  {
-   "id": "t18",
-   "titre": "Liste définitive des gadgets et améliorations des Humains",
-   "detail": "Talent Inventeur : liste provisoire (fusée éclairante, filet lesté, onguent ; améliorations des consommables). Le Grappin est retiré (doublon avec le vol plané et la nage).",
-   "statut": "a_faire",
-   "priorite": "moyenne",
-   "qui": "Ensemble",
-   "maj": "2026-11-29"
-  },
   {
    "id": "t09",
    "titre": "Trouver les noms",
@@ -69,6 +42,24 @@
    "maj": "2026-11-25"
   },
   {
+   "id": "t17",
+   "titre": "Cadre de progression des talents de race",
+   "detail": "Cadre fixé (docs/progression.md §5) : les talents de race s'améliorent seuls, hors de l'arbre, aux niveaux 6, 11 et 16. Écrits : Marqués (éveil par paliers) et Humains (Atelier au niveau 6). Reste : paliers des Mah, du peuple-oiseau, des Loutres et des Astréens ; confirmer « Fusion sans épuisement » pour les Marqués.",
+   "statut": "a_faire",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-12-01"
+  },
+  {
+   "id": "t18",
+   "titre": "Liste définitive des gadgets et améliorations des Humains",
+   "detail": "Talent Inventeur : liste provisoire (fusée éclairante, filet lesté, onguent ; améliorations des consommables). Le Grappin est retiré (doublon avec le vol plané et la nage).",
+   "statut": "a_faire",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-11-29"
+  },
+  {
    "id": "t20",
    "titre": "Rééquilibrer les arbres des classes",
    "detail": "Décision du 30/11 : on garde les arbres tels quels pour l'instant et on ajuste en construisant les missions. Pistes notées par les simulations v11 (docs/simulations-arbres.md §5) : renforcer le Rempart ; affaiblir l'Élémentaliste à haut niveau et trancher ses 4 sorts de départ ; rapprocher les deux arbres du Pisteur ; rendre utilisable Grand tissage. À confirmer en partie réelle.",
@@ -94,6 +85,42 @@
    "priorite": "basse",
    "qui": "Ensemble",
    "maj": "2026-12-01"
+  },
+  {
+   "id": "t23",
+   "titre": "Écrire le nœud duo de chaque arbre",
+   "detail": "Recentrage 2 joueurs : chaque arbre de classe reçoit un nœud qui joue avec le partenaire (règle Ensemble). À faire dans la conversation de chaque classe.",
+   "statut": "a_faire",
+   "priorite": "haute",
+   "qui": "Ensemble",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "t24",
+   "titre": "Mettre le livret de règles à jour pour 2 joueurs",
+   "detail": "Relever, règle Ensemble, familiers équipiers, curiosités et secrets ouverts à tous, 4 races, nouvelles valeurs des créatures et des classes (docs/duo.md).",
+   "statut": "a_faire",
+   "priorite": "haute",
+   "qui": "Claude",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "t25",
+   "titre": "Retravailler les familiers",
+   "detail": "Les 6 sont gardés pour l'instant. Leurs missions et atouts à revoir maintenant qu'ils attaquent tous (le Lynx et le Hérisson font déjà équipier). Écart actuel : 80 % (Hérisson) à 87 % (Hermine).",
+   "statut": "a_faire",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "t26",
+   "titre": "Tester la mission 1 à deux en vrai",
+   "detail": "Vérifier en partie réelle les réglages des simulations v6 (83 %), surtout le Rempart (79 %, le plus bas) et la tension du Lumignon.",
+   "statut": "a_faire",
+   "priorite": "haute",
+   "qui": "Toi",
+   "maj": "2026-12-08"
   },
   {
    "id": "t06",
@@ -168,6 +195,51 @@
    "maj": "2026-11-26"
   },
   {
+   "id": "t05",
+   "titre": "Définir les familiers",
+   "detail": "Liste des familiers et effet en forme Objet pour chaque classe.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t12",
+   "titre": "Annulé : retoucher le visuel de l'Astréen",
+   "detail": "Annulé le 2026-11-29 : on garde le visuel actuel.",
+   "statut": "fait",
+   "priorite": "basse",
+   "qui": "Toi",
+   "maj": "2026-11-29"
+  },
+  {
+   "id": "t13",
+   "titre": "Générer les visuels des familiers",
+   "detail": "Les 6 familiers sont illustrés.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Toi",
+   "maj": "2026-11-25"
+  },
+  {
+   "id": "t15",
+   "titre": "Générer les visuels des créatures",
+   "detail": "Les 6 créatures de la forêt sont illustrées.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Toi",
+   "maj": "2026-11-26"
+  },
+  {
+   "id": "t16",
+   "titre": "Ajuster la force des créatures pour des héros niveau 1",
+   "detail": "Fait le 2026-12-08 pour 2 héros niveau 1 : créatures +2 à l'attaque, dé de dégâts +1 cran, PV ×1,4, Lumignon 33 charges. 83 % de victoires sur 15 000 parties simulées (docs/simulations-duo.md). À vérifier en partie réelle.",
+   "statut": "fait",
+   "priorite": "moyenne",
+   "qui": "Ensemble",
+   "maj": "2026-12-08"
+  },
+  {
    "id": "t19",
    "titre": "Coder les nouveaux talents de race dans le jeu",
    "detail": "Fait : Inventeur (Humains), Révélations (Marqués, Curiosités), Boost d'épice (Mah), Vol plané (peuple-oiseau), Fouineuses (Loutres), retrait du +1 en fouille ; l'IA utilise les talents. Simulations (5 600 parties) : 85,5 % de victoires contre 83 % avant ; un groupe entièrement Mah monte à 91 %, à surveiller.",
@@ -204,33 +276,6 @@
    "maj": "2026-11-25"
   },
   {
-   "id": "t05",
-   "titre": "Définir les familiers",
-   "detail": "Liste des familiers et effet en forme Objet pour chaque classe.",
-   "statut": "fait",
-   "priorite": "moyenne",
-   "qui": "Ensemble",
-   "maj": "2026-11-25"
-  },
-  {
-   "id": "t13",
-   "titre": "Générer les visuels des familiers",
-   "detail": "Les 6 familiers sont illustrés.",
-   "statut": "fait",
-   "priorite": "moyenne",
-   "qui": "Toi",
-   "maj": "2026-11-25"
-  },
-  {
-   "id": "t15",
-   "titre": "Générer les visuels des créatures",
-   "detail": "Les 6 créatures de la forêt sont illustrées.",
-   "statut": "fait",
-   "priorite": "moyenne",
-   "qui": "Toi",
-   "maj": "2026-11-26"
-  },
-  {
    "id": "tf4",
    "titre": "Générer les visuels des races",
    "detail": "Version 2 avec Gemini, style homogène et balise pour chacun.",
@@ -247,15 +292,6 @@
    "priorite": "moyenne",
    "qui": "Claude",
    "maj": "2026-11-25"
-  },
-  {
-   "id": "t12",
-   "titre": "Annulé : retoucher le visuel de l'Astréen",
-   "detail": "Annulé le 2026-11-29 : on garde le visuel actuel.",
-   "statut": "fait",
-   "priorite": "basse",
-   "qui": "Toi",
-   "maj": "2026-11-29"
   }
  ],
  "sujets": [
@@ -298,11 +334,11 @@
   {
    "id": "s02",
    "categorie": "Format",
-   "sujet": "1 à 6 joueurs",
-   "detail": "Le jeu doit fonctionner en solo comme à six.",
+   "sujet": "1 ou 2 joueurs (recentré sur 2)",
+   "detail": "Recentré le 2026-12-08 sur 2 joueurs en coop ; en solo, un joueur mène les 2 héros. Voir le sujet « Recentrage : 2 joueurs en coop ».",
    "statut": "valide",
    "priorite": "haute",
-   "maj": "2026-11-25"
+   "maj": "2026-12-08"
   },
   {
    "id": "s03",
@@ -479,10 +515,10 @@
    "id": "s22",
    "categorie": "Règles",
    "sujet": "Jouer de 1 à 6 joueurs",
-   "detail": "En solo, un ou deux héros ? Comment l'appli adapte la difficulté.",
-   "statut": "reflechir",
+   "detail": "Décidé le 2026-12-08 : en solo, un joueur mène 2 héros. Le jeu est réglé pour 2 héros ; les parties à 3 et plus ne sont plus une priorité.",
+   "statut": "valide",
    "priorite": "moyenne",
-   "maj": "2026-11-26"
+   "maj": "2026-12-08"
   },
   {
    "id": "s23",
@@ -686,10 +722,10 @@
    "id": "s45",
    "categorie": "Héros",
    "sujet": "Familiers : une mission et un atout (trois formes abandonnées)",
-   "detail": "Les formes Libre, Objet et Fusion sont abandonnées pour simplifier : chaque familier a une mission (1 action) et un atout (1 fois par combat). La Fusion revient au Lien 3.",
+   "detail": "Les formes Libre, Objet et Fusion sont abandonnées pour simplifier : chaque familier a une attaque, une mission et un atout (1 fois par combat). Depuis le 2026-12-08, son attaque ou sa mission se fait à chaque round sans action du héros. La Fusion revient au Lien 3.",
    "statut": "valide",
    "priorite": "haute",
-   "maj": "2026-12-01"
+   "maj": "2026-12-08"
   },
   {
    "id": "s46",
@@ -731,10 +767,10 @@
    "id": "s50",
    "categorie": "Règles",
    "sujet": "Joueur Brume : un joueur incarne la Brume",
-   "detail": "Un joueur peut jouer la Brume : il déclenche les événements, invoque et contrôle les créatures, boss compris. Sinon, l'appli la joue avec les mêmes règles.",
+   "detail": "Variante, plus une priorité depuis le recentrage à 2 joueurs (2026-12-08). Un joueur peut jouer la Brume ; sinon, l'appli la joue avec les mêmes règles.",
    "statut": "valide",
-   "priorite": "haute",
-   "maj": "2026-11-29"
+   "priorite": "basse",
+   "maj": "2026-12-08"
   },
   {
    "id": "s51",
@@ -802,11 +838,11 @@
   {
    "id": "s58",
    "categorie": "Héros",
-   "sujet": "Les 6 races jouables",
-   "detail": "Humains, Marqués, Mah, peuple-oiseau, Loutres, Astréens.",
+   "sujet": "Les 4 races de base (+2 en extension)",
+   "detail": "Humains, Marqués, Mah, Astréens. Les Loutres et le peuple-oiseau sont mis de côté pour une extension future (2026-12-08).",
    "statut": "valide",
    "priorite": "haute",
-   "maj": "2026-11-29"
+   "maj": "2026-12-08"
   },
   {
    "id": "s59",
@@ -839,10 +875,10 @@
    "id": "s63",
    "categorie": "Héros",
    "sujet": "Classe : Rempart (tank)",
-   "detail": "Magie : barrières de force invisibles (boucliers, murs, dômes). Rôle : protéger et provoquer.",
+   "detail": "Magie : barrières de force invisibles. Rôle : sac à PV (24 PV) qui protège. Pas de renvoi automatique des dégâts (la branche Riposte reste) ; Coup de bouclier d8. Les créatures attaquent la cible la plus proche ; Défi, dans son arbre, les force à venir l'affronter (2026-12-08).",
    "statut": "valide",
    "priorite": "haute",
-   "maj": "2026-11-30"
+   "maj": "2026-12-08"
   },
   {
    "id": "s64",
@@ -884,19 +920,19 @@
    "id": "s68",
    "categorie": "Héros",
    "sujet": "Classe : Passe-Ombre (mi-distance, placement)",
-   "detail": "Magie : ombres projetées par la lanterne. Rôle : maître du placement, se déplace et déplace alliés et ennemis.",
+   "detail": "Magie : ombres projetées par la lanterne. Rôle : maître du placement. Depuis le 2026-12-08, Pas d'ombre et Échange d'ombres remplacent son déplacement (0 Éclat) et Lame d'ombre fait d8.",
    "statut": "valide",
    "priorite": "haute",
-   "maj": "2026-11-30"
+   "maj": "2026-12-08"
   },
   {
    "id": "s69",
    "categorie": "Héros",
    "sujet": "Les 6 familiers",
-   "detail": "Salamandre de cendre, Hibou bleu, Lynx de nuit, Hermine des brumes, Hérisson de pierre, Loir des songes (faune européenne).",
+   "detail": "Salamandre de cendre, Hibou bleu, Lynx de nuit, Hermine des brumes, Hérisson de pierre, Loir des songes. Depuis le 2026-12-08, chacun est un vrai équipier : sa case, 6 PV, Défense 1, une attaque à lui, et à chaque round son attaque ou sa mission sans action du héros.",
    "statut": "valide",
    "priorite": "haute",
-   "maj": "2026-11-30"
+   "maj": "2026-12-08"
   },
   {
    "id": "s70",
@@ -910,11 +946,11 @@
   {
    "id": "s71",
    "categorie": "Héros",
-   "sujet": "Le familier partage la case de son héros",
-   "detail": "Le familier reste sur la case de son héros sans bloquer de place, sauf quand il est envoyé en mission.",
+   "sujet": "Le familier a sa propre case (ne bloque pas)",
+   "detail": "Remplacé le 2026-12-08 : le familier occupe sa propre case, mais les créatures peuvent la traverser (sans s'y arrêter). À 0 PV il est épuisé jusqu'au prochain repos.",
    "statut": "valide",
    "priorite": "moyenne",
-   "maj": "2026-12-01"
+   "maj": "2026-12-08"
   },
   {
    "id": "s72",
@@ -942,6 +978,15 @@
    "statut": "valide",
    "priorite": "haute",
    "maj": "2026-11-30"
+  },
+  {
+   "id": "s75",
+   "categorie": "Format",
+   "sujet": "Recentrage : 2 joueurs en coop",
+   "detail": "Le jeu est pensé pour un binôme : 2 héros, chacun avec sa classe, sa race et son familier (tous différents). En solo, un joueur mène les 2 héros. Le joueur Brume devient une variante.",
+   "statut": "valide",
+   "priorite": "haute",
+   "maj": "2026-12-08"
   }
  ]
 }

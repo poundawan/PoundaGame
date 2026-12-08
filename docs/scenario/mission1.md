@@ -4,7 +4,10 @@
 
 Le monde ne compte pas qu'un seul Voile. Comme il existe plusieurs mers et plusieurs océans, il existe plusieurs Voiles, de vastes étendues de brume où personne n'a jamais pu s'aventurer. Une invention change tout : le Lumignon. Vous faites partie des premiers Explorateurs, choisis pour découvrir ce que personne n'a jamais vu.
 
-## Introduction (lue par l'application ; « Vous êtes N » s'adapte au nombre d'Explorateurs)
+## Introduction (lue par l'application, écrite pour un binôme)
+
+> Recentrage à 2 joueurs (2026-12-08, voir [duo.md](../duo.md)) : la mission est écrite pour deux Explorateurs.
+> En solo, un joueur mène les deux héros.
 
 Les Voiles ont toujours été là.
 
@@ -19,7 +22,7 @@ Puis vint Lugdon, la cité des deux fleuves. Sur la Colline des Sages vivent ses
 
 Ce soir, toute la ville s’est rassemblée à la Lisière, là où commence le Voile le plus proche. Depuis plusieurs nuits, une lueur dorée brille au loin, dans la brume, là où aucune lumière ne devrait exister.
 
-Vous êtes N, les premiers Explorateurs. Le grand Lumignon s’élève au-dessus de vos têtes, et chacun de vous porte son lumignon de poche.
+Vous êtes deux, les premiers Explorateurs, et vos familiers marchent à vos côtés. Le grand Lumignon s’élève au-dessus de vos têtes, et chacun de vous porte son lumignon de poche.
 
 Votre mission est une reconnaissance. Enfoncez-vous dans la Lisière, repérez ses chemins, ses ressources et ses dangers, et découvrez d’où vient cette lueur. Ce que vous rapporterez permettra à Lugdon de préparer une expédition bien plus grande : trouver un lieu où bâtir le premier avant-poste au cœur du Voile.
 
@@ -59,6 +62,9 @@ Sous la mousse, un vieux masque de cuir, rongé par le temps : le vestige d’un
 
 ## Indices cachés dans les textes
 
+À deux, ces indices sont ouverts à tous : tout héros peut trouver un passage secret en fouillant (test d'Instinct) ;
+l'Astréen le voit sans fouiller. De même, tout héros peut étudier une Curiosité du Voile ; le Marqué réussit sans test.
+
 - Tuile 1 : « quelque chose de pâle » au pied du chêne, à gauche → point de fouille (masque).
 - Tuile 2 : l'éclat bleuté entre les fougères, au fond → point de fouille (et chenilles possibles).
 - Tuile 3 : l'eau qui disparaît sous la berge → passage secret de la Grotte sous le gué ; l'éclat sur l'autre rive → point de fouille.
@@ -72,6 +78,6 @@ Sous la mousse, un vieux masque de cuir, rongé par le temps : le vestige d’un
 | Information | Comment l'obtenir |
 |---|---|
 | L'eau du ruisseau | Analyser l'eau au gué (tuile 3) |
-| La borne et la porte scellée | Recopier les signes de la borne (tuile 4) : test d'Instinct, une tentative par héros |
+| La borne et la porte scellée | Recopier les signes de la borne (tuile 4) : test d'Instinct, deux tentatives par héros |
 | La lumière du Voile | Trouver un cristal de lumière ou cueillir une fleur-lanterne |
 | Le prédateur de lumière | Vaincre le Lumivore |

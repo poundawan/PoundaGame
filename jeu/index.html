@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mission 1 jouable</title>
+<meta name="claude:search" content="Version jouable de la mission 1 d’un jeu de plateau coopératif fantasy pour deux héros. On prépare l’expédition (race, classe, familier), puis on explore des tuiles carrées dans la brume et on combat des créatures au tour par tour, dés lancés automatiquement. Peut aussi simuler des parties et rejouer un replay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1083,17 +1084,19 @@ function showSetup(){
  const def=[['Aube','humain','rempart','herisson'],['Brin','marque','tisseur','loir'],['Cyr','mah','elementaliste','salamandre'],['Dune','astreen','pisteur','hibou'],['Éole','humain','lamesort','lynx']];
  const opt=(arr,M,v)=>arr.map((k)=>`<option value="${k}" ${k===v?'selected':''}>${esc(M[k].n)}</option>`).join('');
  let rows='';for(let i=0;i<5;i++){const d0=def[i];rows+=`<div class="srow" id="row${i}"><input id="nm${i}" value="${d0[0]}" maxlength="14" aria-label="Nom du héros ${i+1}"><select id="ra${i}" aria-label="Race">${opt(races,RACES,d0[1])}</select><select id="cl${i}" aria-label="Classe">${opt(cls,CLASSES,d0[2])}</select><select id="fa${i}" aria-label="Familier">${opt(fams,FAMS,d0[3])}</select></div>`;}
- $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.3 : les règles figées de la bible, les talents de race et la Brume, les dés lancés automatiquement.</p>
+ $('dialog').innerHTML=`<h2>Préparer l’expédition</h2><p class="hint">Mission 1 de PoundaGame, version de test v0.4, pensée pour 2 héros en coop (en solo, tu mènes les deux) : les règles de la bible, les talents de race et la Brume, les dés lancés automatiquement.</p>
  <label style="display:flex;gap:10px;align-items:center;margin-top:10px">La Brume <select id="bm" style="width:auto"><option value="auto">jouée par l’appli</option><option value="joueur">jouée par un joueur</option></select></label><p class="hint" id="bmh"></p>
- <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4,5].map((n)=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label>
- <div class="setup">${rows}</div><p class="hint">Chaque héros a une race différente. À 2 héros : +3 PV chacun. Jeu à deux : on relève son partenaire (2 actions à côté de lui), +2 pour toucher une créature déjà attaquée ce round par l’autre héros, et chaque familier est un équipier : 6 PV, une attaque ou sa mission à chaque round sans action, épuisé jusqu’au prochain repos. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
+ <label style="display:flex;gap:10px;align-items:center;margin-top:10px">Nombre de héros <select id="nb" style="width:auto">${[2,3,4].map((n)=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label>
+ <div class="setup">${rows}</div><p class="hint">Chaque héros a une race, une classe et un familier différents. Le jeu est réglé pour 2 héros. Jeu à deux : on relève son partenaire (2 actions à côté de lui), +2 pour toucher une créature déjà attaquée ce round par l’autre héros, et chaque familier est un équipier : 6 PV, une attaque ou sa mission à chaque round sans action, épuisé jusqu’au prochain repos. Chaque héros part avec 1 potion de soin et 1 potion de second souffle.</p>
  <div class="acts" style="margin-top:12px"><button type="button" class="btn main" id="go">Entrer dans le Voile</button><button type="button" class="btn" id="simfull">Simuler la partie<small>l’IA joue, tu regardes tout</small></button><button type="button" class="btn" id="simfast">Simulation rapide<small>résultat et résumé, puis replay</small></button><label class="btn" for="rpfile" style="cursor:pointer">Ouvrir un replay<small>fichier .json téléchargé</small></label><input type="file" id="rpfile" accept=".json,application/json" hidden></div><p class="hint" id="rperr"></p>`;
  $('overlay').hidden=false;
- // Une race par héros : une race déjà choisie n'est plus proposée aux autres joueurs
- const syncRaces=(changed)=>{const n=+$('nb').value;const order=[...Array(n).keys()];if(changed!=null){order.splice(order.indexOf(changed),1);order.unshift(changed);}
-  const taken=new Set();order.forEach((i)=>{const sel=$('ra'+i);if(taken.has(sel.value))sel.value=races.find((r)=>!taken.has(r));taken.add(sel.value);});
-  for(let i=0;i<n;i++){const sel=$('ra'+i);[...sel.options].forEach((o)=>{o.disabled=o.value!==sel.value&&[...Array(n).keys()].some((j)=>j!==i&&$('ra'+j).value===o.value);});}};
- for(let i=0;i<5;i++)$('ra'+i).onchange=()=>syncRaces(i);
+ // Une race, une classe et un familier par héros : un choix déjà pris n'est plus proposé aux autres joueurs
+ const syncSel=(pre,list,changed)=>{const n=+$('nb').value;const order=[...Array(n).keys()];if(changed!=null){order.splice(order.indexOf(changed),1);order.unshift(changed);}
+  const taken=new Set();order.forEach((i)=>{const sel=$(pre+i);if(taken.has(sel.value))sel.value=list.find((r)=>!taken.has(r));taken.add(sel.value);});
+  for(let i=0;i<5;i++){const sel=$(pre+i);[...sel.options].forEach((o)=>{o.disabled=i<n&&o.value!==sel.value&&[...Array(n).keys()].some((j)=>j!==i&&$(pre+j).value===o.value);});}};
+ const SELS=[['ra',races],['cl',cls],['fa',fams]];
+ const syncRaces=(changed)=>SELS.forEach(([pre,list])=>syncSel(pre,list,changed));
+ for(let i=0;i<5;i++)SELS.forEach(([pre,list])=>{$(pre+i).onchange=()=>syncSel(pre,list,i);});
  const upd=()=>{const n=+$('nb').value;for(let i=0;i<5;i++)$('row'+i).hidden=i>=n;syncRaces(null);};$('nb').onchange=upd;upd();
  const bmu=()=>{$('bmh').textContent=$('bm').value==='joueur'?'Seul le joueur Brume regarde l’écran : les Explorateurs jouent sur le plateau et lui annoncent leurs actions, il les saisit. Les simulations jouent toujours la Brume par l’appli.':'Les Explorateurs partagent l’écran ; ce que prépare la Brume (points, événements) reste caché.';};$('bm').onchange=bmu;bmu();
  const cfgOf=()=>{const n=+$('nb').value;const cfg=[];for(let i=0;i<n;i++)cfg.push({name:$('nm'+i).value.trim()||('Héros '+(i+1)),race:$('ra'+i).value,cls:$('cl'+i).value,fam:$('fa'+i).value});return cfg;};

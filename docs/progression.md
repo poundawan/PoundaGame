@@ -182,7 +182,11 @@ deux classes, palier par palier : **10 %** au plus.
 
 ## 6. Campagne et table
 
-- **Nouveau héros en cours de campagne** :
+> Recentrage à 2 joueurs (2026-12-08, voir [duo.md](duo.md)) : une campagne se joue avec **2 héros**
+> (en solo, un joueur mène les deux). Chaque arbre reçoit un **nœud duo** qui joue avec le partenaire
+> (règle Ensemble : +2 pour toucher une créature déjà attaquée par l'autre héros ce round).
+
+- **Nouveau héros en cours de campagne** (un héros remplacé dans le binôme) :
   - il commence au **niveau du héros le plus bas, moins 1** ;
   - son arbre est rempli tout de suite ;
   - il gagne **+50 % d'XP** jusqu'à rattraper le groupe ;
@@ -198,6 +202,9 @@ deux classes, palier par palier : **10 %** au plus.
   - pas de compte.
 
 ## 7. La Brume
+
+> Depuis le recentrage à 2 joueurs, le **joueur Brume est une variante**, plus une priorité :
+> par défaut l'appli joue la Brume. Le cadre ci-dessous reste valable pour les deux cas.
 
 - **Niveaux** : même courbe d'XP que les héros (10 × niveau), niveau max 20. Le niveau
   de la Brume ne dépasse jamais celui du héros le plus haut de la campagne.
@@ -267,6 +274,8 @@ deux classes, palier par palier : **10 %** au plus.
 > 3. Le tableau de budget de la classe : somme par palier, comparée aux budgets cibles
 >    (1 / 1,5 / 2 / 2,5 / pouvoir 5).
 > 4. Deux arbres types pour les simulations : un spécialisé et un mélangé.
+> 5. Le **nœud duo** de la classe (recentrage à 2 joueurs, voir `docs/duo.md`) : un effet qui joue
+>    avec le partenaire ou son familier.
 >
 > **À écrire à la fin** : une collection `data/projet/arbres` dans la bible (un document
 > par nœud, champ `classe`), la mise à jour du sujet de la classe, et
