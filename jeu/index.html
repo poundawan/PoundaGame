@@ -170,9 +170,9 @@ const SP={
  flocon:{n:'Flocon',c:1,r:5,t:'foe',d:4,txt:'d4 et −1 déplacement au prochain tour'},
  decharge:{n:'Décharge',c:1,r:5,t:'foe',d:4,txt:'d4, puis d4 à une 2e créature à 2 cases'},
  gravillons:{n:'Gravillons',c:1,r:5,t:'area',d:4,txt:'zone 2 × 2 : d4 à chaque créature touchée'},
- lameombre:{n:'Lame d’ombre',c:1,r:2,t:'foe',d:6,txt:'portée 2, d6'},
- pasombre:{n:'Pas d’ombre',c:1,r:4,t:'tele',txt:'téléportation à 4 cases, à travers tout'},
- echange:{n:'Échange d’ombres',c:1,r:4,t:'swap',txt:'échange ta place avec un allié ou une créature'}};
+ lameombre:{n:'Lame d’ombre',c:1,r:2,t:'foe',d:8,txt:'portée 2, d8'},
+ pasombre:{n:'Pas d’ombre',c:0,r:4,t:'tele',txt:'remplace ton déplacement : téléportation à 4 cases, à travers tout'},
+ echange:{n:'Échange d’ombres',c:0,r:4,t:'swap',txt:'remplace ton déplacement : échange ta place avec un allié ou une créature'}};
 const CRE={chenille:{n:'Chenille de lueur',att:9,def:0,pv:3,dmg:4,mv:3,xp:1,c:'#e8e2ff'},phalene:{n:'Phalène mange-lumière',att:12,def:1,pv:5,dmg:4,mv:5,xp:4,fly:1,c:'#8ea0c8'},
  cracheur:{n:'Cracheur de spores',att:11,def:2,pv:5,dmg:4,mv:0,xp:3,rng:3,c:'#5f9a8c'},vesse:{n:'Vesse-de-loup',att:0,def:0,pv:4,dmg:6,mv:0,xp:2,c:'#e09a5a'},
  blaireau:{n:'Blaireau des souches',att:13,def:3,pv:13,dmg:8,mv:4,xp:6,c:'#6b5a46'},lumivore:{n:'Lumivore',att:12,def:3,pv:23,dmg:6,mv:0,xp:15,boss:1,c:'#2c5a46'},
@@ -341,7 +341,7 @@ function famAlone(h){const f=DUO.fam()&&famOf(h);if(!f||f.pv<=0||h.famRound===G.
  if(F==='lynx'){heroAttackFam(h,t,'Bond du Lynx');if(t.pv>0)t.lured=h.id;}else if(F==='hermine')heroAttackFam(h,t,'Morsure de l’Hermine');
  else if(F==='loir'){t.sleep=1;log(`La berceuse du Loir endort ${t.name}.`,'good');}else if(F==='salamandre')heroAttackFam(h,t,'Braise de la Salamandre');else if(F==='hibou')t.markR=G.round;else G.blocks.push(key(t[0],t[1]));}
 function startHeroTurn(h){
- G.sel=h.id;G.acts=2;h.e=Math.min(h.e0,h.e+1);if(!TUNE.riposteLong)h.riposte=false;h.dodge=false;h.moved=false;
+ G.sel=h.id;G.acts=2;h.e=Math.min(h.e0,h.e+1);if(!TUNE.riposteLong)h.riposte=false;h.dodge=false;h.moved=false;h.poMoved=false;
  if(h.immune){h.immune=false;}
  log(`Tour de ${h.name} (${CLASSES[h.cls].n}) · ${h.e} Éclats.`,'');}
 function attackScore(h,t){let s=h.mai-h.malus-t.def;
@@ -404,8 +404,8 @@ function castSpell(h,sid,tgt){
  else if(sid==='decharge'){heroAttack(h,tgt,4,'Décharge');const o=alive('c').filter((u)=>u!==tgt&&dist(u,tgt)<=2).sort((a,b)=>dist(a,tgt)-dist(b,tgt))[0];if(o){log('L’éclair rebondit…','');heroAttack(h,o,4,'Rebond');}}
  else if(sid==='gravillons'){const[x,y]=tgt;const hit=new Set();[[x,y],[x+1,y],[x,y+1],[x+1,y+1]].forEach(([a,b])=>{const u=unitAt(a,b);if(u&&u.side==='c')hit.add(u);});
    if(!hit.size)log('Les gravillons ne touchent personne.','');[...hit].forEach((u)=>heroAttack(h,u,4,'Gravillons'));}
- else if(sid==='pasombre'){h.x=tgt[0];h.y=tgt[1];h.aiMoved=true;h.moved=true;log(`${h.name} disparaît dans une ombre et réapparaît plus loin.`,'');}
- else if(sid==='echange'){h.aiMoved=true;h.moved=true;if(tgt.side==='c'&&!roll(attackScore(h,tgt),'Échange d’ombres sur '+tgt.name)){}else{const x=h.x,y=h.y;h.x=tgt.x;h.y=tgt.y;tgt.x=x;tgt.y=y;log(`${h.name} échange sa place avec ${tgt.name}.`,'');}}
+ else if(sid==='pasombre'){h.x=tgt[0];h.y=tgt[1];h.aiMoved=true;h.moved=true;h.poMoved=true;log(`${h.name} disparaît dans une ombre et réapparaît plus loin.`,'');}
+ else if(sid==='echange'){h.aiMoved=true;h.moved=true;h.poMoved=true;if(tgt.side==='c'&&!roll(attackScore(h,tgt),'Échange d’ombres sur '+tgt.name)){}else{const x=h.x,y=h.y;h.x=tgt.x;h.y=tgt.y;tgt.x=x;tgt.y=y;log(`${h.name} échange sa place avec ${tgt.name}.`,'');}}
  else heroAttack(h,tgt,S.d,S.n);
  afterAction();}
 function famMission(h,tgt){if(!(DUO.fam()&&DUO.famFree()))G.acts--;h.famRound=G.round;const F=h.fam;
@@ -796,7 +796,7 @@ function drawActive(){
  if(G.mode==='combat'){
   s+=`<p class="hint">Actions restantes : <b>${G.acts}</b> · le familier et son atout comptent à part</p>`;
   a+=btn('Se déplacer',`${mvOf(h)} cases${glider(h)?' · vol plané':''}`,'move',G.acts<1||h.immune);
-  CLASSES[h.cls].sp.forEach((sid)=>{const S=SP[sid];a+=btn(`${S.n} (${S.c}💎)`,S.txt,'sp:'+sid,G.acts<1||h.e<S.c||!targetsFor(h,S,sid).length);});
+  CLASSES[h.cls].sp.forEach((sid)=>{const S=SP[sid];a+=btn(`${S.n} (${S.c}💎)`,S.txt,'sp:'+sid,G.acts<1||h.e<S.c||!targetsFor(h,S,sid).length||((sid==='pasombre'||sid==='echange')&&h.poMoved));});
   const F=h.fam;const famOk=['lynx','hermine','herisson','loir'].includes(F)&&h.famRound!==G.round&&h.famRest<G.round;
   a+=btn(`Mission : ${FAMS[F].n}`,FAMS[F].m,'fam',G.acts<1||!famOk||!famTargets(h).length);
   a+=btn(`Atout : ${FAMS[F].n}`,FAMS[F].a+(h.atout>=1?' (déjà utilisé)':''),'atout',h.atout>=1);

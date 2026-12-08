@@ -70,7 +70,7 @@ la v0.1, avec ce document en entrée).
 | **Lamesort** | Fragile s'il est seul au contact sans tank. | Un peu de survie propre : parade, ou soin léger quand il frappe. |
 | **Pisteur** | Peu de soucis : dégâts et contrôle. | Garder ; vérifier qu'il survit quand les créatures arrivent au contact (pièges défensifs, repli). |
 | **Élémentaliste** | 7 PV, Défense 0 : ne survit que si l'autre tient la ligne ; déjà trop fort à haut niveau. | Plus de contrôle défensif (givre, mur de pierre) en échange d'un peu de dégâts ; quelques PV de plus au départ. |
-| **Passe-Ombre** | Placement, mi-distance : dépend d'un partenaire qui fixe les créatures. | Ses ombres servent aussi à **fuir et esquiver** ; Échange avec le partenaire comme outil central. |
+| **Passe-Ombre** | Placement, mi-distance : une seule petite attaque, et ses sorts de placement lui coûtaient l'Éclat de cette attaque. | **Décidé (2026-12-08)** : **Pas d'ombre** et **Échange d'ombres** sont des déplacements : ils **remplacent sa marche** et ne coûtent **plus d'Éclat** (un seul par tour). **Lame d'ombre passe en d8.** Il passe de 77 % à 85 % de victoires. |
 
 Objectif d'équilibrage : **les 15 paires** de classes (deux héros n'ont jamais la même classe) entre **70 % et 90 %** de victoires sur la mission 1, sans paire
 « obligatoire » *(à tester)*.

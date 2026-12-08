@@ -1,6 +1,6 @@
-# Simulations du jeu à deux — mission 1 (v1 à v4, 2026-12-08)
+# Simulations du jeu à deux — mission 1 (v1 à v5, 2026-12-08)
 
-> **La v4 (§8) est le réglage actuel du jeu** ; le §9 analyse le Passe-Ombre. Les versions précédentes restent pour mémoire.
+> **La v5 (§10) est le réglage actuel du jeu.** Les versions précédentes restent pour mémoire. Les versions précédentes restent pour mémoire.
 
 > Script : [`tools/simulation/duo.js`](../tools/simulation/duo.js) (résultats bruts : `duo_resultats.json`).
 > Règles testées : celles de [duo.md](duo.md), codées dans `jeu/index.html`.
@@ -260,3 +260,38 @@ coûtent une action et un Éclat sans faire de dégâts :
 - seule **l'approche** aide un peu, sur les tuiles pleines de rochers.
 
 L'IA garde l'approche seule. Il faut maintenant renforcer la classe elle-même (étape 2).
+
+## 10. v5 : Passe-Ombre, déplacements gratuits et Lame d'ombre d8
+
+Le Passe-Ombre ne regagne qu'1 Éclat par tour et tous ses sorts coûtaient 1 Éclat : chaque Pas d'ombre
+ou Échange lui coûtait **son attaque du tour**. Décision : ces deux sorts sont des **déplacements**,
+payés par l'action de déplacement, **sans Éclat**, un seul par tour.
+
+| Passe-Ombre (300 parties par paire et par chemin) | Passe-Ombre | Mission |
+|---|---|---|
+| Sorts de déplacement à 1 Éclat | 78 % | 82 % |
+| Sorts de déplacement payés par le déplacement (0 Éclat) | 79 % | 82 % |
+| idem, et en plus fuir quand il est entouré | 75 % | 81 % |
+| idem, et en plus échanger pour sauver le partenaire | 77 % | 82 % |
+| **0 Éclat + Lame d'ombre d8** (retenu) | **85 %** | 85 % |
+| 0 Éclat + Lame d'ombre d8, portée 3 | 88 % | 85 % |
+| 0 Éclat + Lame d'ombre d8 + Maîtrise 12 | 89 % | 85 % |
+
+La règle des déplacements gratuits est plus juste, mais ne suffit pas : il se tenait déjà à distance en
+marchant. Ce qui lui manquait, ce sont les dégâts.
+
+### Résultat v5 (500 parties par paire et par chemin, 15 000 parties)
+
+- **Victoire 84 %** (raccourci 84 %, détour 85 %). Échecs : lanterne 9 %, héros 7 %. Un héros passe
+  sous 25 % de ses PV dans 44 % des parties.
+- **Paires** : de 76 % (Rempart + Élémentaliste) à 91 % (Tisseur + Pisteur).
+- **Classes** : Rempart 81 %, Lamesort 84 %, Élémentaliste 84 %, Tisseur 85 %, Passe-Ombre 85 %, Pisteur 87 %.
+  Les 6 classes tiennent en 6 points.
+- **Races** : 83 à 85 %. **Familiers** : de 81 % (Hérisson) à 88 % (Hermine).
+
+### À suivre
+
+- La mission est un peu au-dessus de la cible (84 % pour environ 82 %) : petit réglage commun à faire
+  (charges du Lumignon ou PV des créatures).
+- Le Rempart redevient la classe la plus basse (81 %), ses paires avec l'Élémentaliste, le Tisseur et
+  le Lamesort sont à 76-78 %.

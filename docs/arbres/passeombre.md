@@ -5,6 +5,10 @@
 > ([../progression.md](../progression.md)). Maquette : [passeombre.html](passeombre.html).
 
 Valeurs de départ (niveau 1) : PV 9, Défense 2, Maîtrise 11, Éclats 5, Instinct 11.
+
+> **Jeu à deux (2026-12-08, [duo.md](../duo.md) §4)** : PV 12 ; **Pas d'ombre** et **Échange d'ombres**
+> remplacent son déplacement et ne coûtent plus d'Éclat (un seul par tour) ; **Lame d'ombre fait d8**.
+> Les nœuds de l'arbre ci-dessous ne sont pas encore revus pour le jeu à deux.
 Sorts de départ : **Lame d'ombre** (1 Éclat, portée 2, jet, d6), **Pas d'ombre** (1 Éclat,
 téléportation à 4 cases à travers tout), **Échange d'ombres** (1 Éclat, portée 4, échange sa place
 avec la cible ; auto sur un allié, jet sur une créature). Le 4e sort, **Ombre tirée**, s'apprend en Lisière.
